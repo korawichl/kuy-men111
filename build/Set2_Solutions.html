@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8"/>
+<title>เฉลยละเอียด MTH10102 Exam 3 — ชุดที่ 2 (Updated)</title>
+<style>
+@page {
+  size: A4 portrait;
+  margin: 13mm 14mm 15mm 14mm;
+  @bottom-center {
+    content: counter(page) " / " counter(pages);
+    font-family: 'Leelawadee UI', 'Tahoma', sans-serif;
+    font-size: 8.5pt;
+    color: #64748b;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Leelawadee UI', 'Tahoma', 'Segoe UI', sans-serif;
+  font-size: 10pt;
+  line-height: 1.48;
+  color: #0f172a;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+math {
+  font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif;
+  font-size: 10.6pt;
+}
+math[display="block"] {
+  font-size: 11pt;
+  margin: 4px 0;
+}
+.badge {
+  display: inline-block;
+  font-size: 7.5pt;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: #ffffff;
+  vertical-align: middle;
+}
+.badge-ORIGINAL { background: #15803d; }
+.badge-MODIFIED { background: #b45309; }
+.badge-NEW { background: #1d4ed8; }
+.badge-TUTORIAL { background: #6d28d9; }
+.badge-TUTORIAL-1 { background: #6d28d9; }
+.badge-star { background: #0f766e; margin-left: 3px; }
+
+.sol-header {
+  border-bottom: 2px solid #1e293b;
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+}
+.sol-title {
+  font-size: 14pt;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 2px 0;
+}
+.sol-sub {
+  font-size: 9pt;
+  color: #475569;
+  margin: 0;
+}
+.sol-card {
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  background: #ffffff;
+}
+.sol-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f1f5f9;
+  border-bottom: 1px solid #cbd5e1;
+  padding: 5px 10px;
+  break-after: avoid;
+}
+.sol-head-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sol-num { font-weight: 700; font-size: 10.5pt; }
+.sol-src { font-size: 8pt; color: #475569; }
+.sol-prompt {
+  background: #f8fafc;
+  padding: 6px 11px;
+  border-bottom: 1px dashed #cbd5e1;
+  font-size: 9.4pt;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  break-inside: avoid;
+  break-after: avoid;
+}
+.sol-prompt p { margin: 0 0 3px 0; }
+.sol-tech {
+  font-size: 8.4pt;
+  color: #1d4ed8;
+  background: #eff6ff;
+  border-bottom: 1px solid #dbeafe;
+  padding: 3px 11px;
+  font-weight: 600;
+  break-after: avoid;
+}
+.sol-body {
+  padding: 7px 11px;
+  font-size: 9.4pt;
+}
+.sol-body p { margin: 3px 0; }
+.sol-list { margin: 4px 0; padding-left: 18px; }
+.sol-list li { margin-bottom: 3px; }
+.math-block {
+  margin: 4px 0;
+  padding: 2px 6px;
+  overflow-x: auto;
+  break-inside: avoid;
+}
+.ans-box {
+  margin-top: 6px;
+  padding: 5px 10px;
+  background: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  border-radius: 5px;
+  font-size: 9.5pt;
+  color: #064e3b;
+  break-inside: avoid;
+}
+.num-table {
+  border-collapse: collapse;
+  margin: 5px auto;
+  font-size: 8.6pt;
+  break-inside: avoid;
+}
+.num-table th, .num-table td {
+  border: 1px solid #cbd5e1;
+  padding: 3px 8px;
+  text-align: center;
+}
+.num-table th {
+  background: #f1f5f9;
+  font-weight: 700;
+}
+.subq-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+</style>
+</head>
+<body>
+  <div class="sol-header">
+    <div class="sol-title">เฉลยละเอียด MTH10102 Exam 3 — ชุดที่ 2 (Updated)</div>
+    <div class="sol-sub">แสดงวิธีทำครบทุกขั้นตอน พร้อมกราฟแบ่งพื้นที่และการตรวจคำตอบ</div>
+  </div>
+  
+        <div class="sol-card">
+          <div class="sol-head">
+            <div class="sol-head-left">
+              <span class="sol-num">ข้อ 1</span>
+              <span class="badge badge-ORIGINAL">ORIGINAL</span>
+            </div>
+            <span class="sol-src">หน้า 57 และ 58 · 10 คะแนน</span>
+          </div>
+          <div class="sol-prompt">
+            <div style="flex:1">
+                <p><strong>(ข้อละ 5 คะแนน)</strong> จงหา</p>
+                <p class="subq-row">
+                  <span>(ก) <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo largeop="true">∫</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mroot><mrow><mrow><mi>x</mi><mo>+</mo><mn>2</mn></mrow></mrow><mrow><mn>3</mn></mrow></mroot></mrow></mfrac><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow></math></span>
+                  <span>(ข) <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo largeop="true">∫</mo><mfrac><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>9</mn></mrow></mrow></mfrac><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow></math></span>
+                </p>
+            </div>
+          </div>
+          <div class="sol-tech">เทคนิคที่ใช้: (ก) แทนค่าตัวแปร u = x + 2 &nbsp;·&nbsp; (ข) ปรับเศษให้เข้ากับตัวส่วน + สูตร arctan</div>
+          <div class="sol-body">
+            
+                <p><strong>(ก)</strong> ให้ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>u</mi><mo>=</mo><mi>x</mi><mo>+</mo><mn>2</mn></math> จะได้ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mi>u</mi><mo>−</mo><mn>2</mn></math> และ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>d</mi><mi>x</mi><mo>=</mo><mi>d</mi><mi>u</mi></math></p>
+                <div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo largeop="true">∫</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mroot><mrow><mrow><mi>x</mi><mo>+</mo><mn>2</mn></mrow></mrow><mrow><mn>3</mn></mrow></mroot></mrow></mfrac><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow><mo>=</mo><mrow><mo largeop="true">∫</mo><mfrac><mrow><mrow><mi>u</mi><mo>−</mo><mn>2</mn></mrow></mrow><mrow><msup><mrow><mi>u</mi></mrow><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></msup></mrow></mfrac><mspace width="0.22em"/><mi>d</mi><mi>u</mi></mrow><mo>=</mo><mrow><mo largeop="true">∫</mo><mrow><mo>(</mo><msup><mrow><mi>u</mi></mrow><mrow><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></msup><mo>−</mo><mn>2</mn><msup><mrow><mi>u</mi></mrow><mrow><mrow><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></mrow></msup><mo>)</mo></mrow><mspace width="0.22em"/><mi>d</mi><mi>u</mi></mrow><mo>=</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>5</mn></mrow></mfrac><msup><mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow></mrow><mrow><mfrac><mrow><mn>5</mn></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></msup><mo>−</mo><mn>3</mn><msup><mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow></mrow><mrow><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></msup><mo>+</mo><mi>C</mi></math></div>
+                <p><strong>(ข)</strong> บวกลบ 9 ที่ตัวเศษ: <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><mrow><mo>(</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>9</mn><mo>)</mo></mrow><mo>−</mo><mn>9</mn></math></p>
+                <div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo largeop="true">∫</mo><mfrac><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>9</mn></mrow></mrow></mfrac><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow><mo>=</mo><mrow><mo largeop="true">∫</mo><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mn>9</mn></mrow><mrow><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></msup></mrow></mrow></mfrac><mo>)</mo></mrow><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow><mo>=</mo><mi>x</mi><mo>−</mo><mn>9</mn><mo>⋅</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></mfrac><msup><mrow><mi mathvariant="normal">tan</mi></mrow><mrow><mrow><mo>−</mo><mn>1</mn></mrow></mrow></msup><mrow><mo>(</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></mfrac><mo>)</mo></mrow><mo>+</mo><mi>C</mi><mo>=</mo><mi>x</mi><mo>−</mo><mn>3</mn><msup><mrow><mi mathvariant="normal">tan</mi></mrow><mrow><mrow><mo>−</mo><mn>1</mn></mrow></mrow></msup><mrow><mo>(</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></mfrac><mo>)</mo></mrow><mo>+</mo><mi>C</mi></math></div>
+            
+            <div class="ans-box"><strong>คำตอบ:</strong> (ก) <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mn>3</mn></mrow><mrow><mn>5</mn></mrow></mfrac><msup><mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow></mrow><mrow><mfrac><mrow><mn>5</mn></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></msup><mo>−</mo><mn>3</mn><msup><mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow></mrow><mrow><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></msup><mo>+</mo><mi>C</mi></math> &nbsp;·&nbsp; (ข) <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>−</mo><mn>3</mn><msup><mrow><mi mathvariant="normal">tan</mi></mrow><mrow><mrow><mo>−</mo><mn>1</mn></mrow></mrow></msup><mrow><mo>(</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></mfrac><mo>)</mo></mrow><mo>+</mo><mi>C</mi></math></div>
+          </div>
+        </div>
+        
+        <div class="sol-card">
+          <div class="sol-head">
+            <div class="sol-head-left">
+              <span class="sol-num">ข้อ 2</span>
+              <span class="badge badge-ORIGINAL">ORIGINAL</span><span class="badge badge-star">✱</span>
+            </div>
+            <span class="sol-src">หน้า 36 (ต้นฉบับไม่มีวิธีทำ) · 10 คะแนน</span>
+          </div>
+          <div class="sol-prompt">
+            <div style="flex:1">
+                <p>จงหา <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo largeop="true">∫</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msup><mrow><mi mathvariant="normal">sin</mi><mspace width="0.12em"/><mi>x</mi></mrow><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow></math></p>
+            </div>
+          </div>
+          <div class="sol-tech">เทคนิคที่ใช้: Integration by Parts 3 รอบ (หรือวิธีตาราง Tabular Method)</div>
+          <div class="sol-body">
+            
+                <p>ใช้ <strong>Tabular Integration</strong> โดยดิฟพจน์ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>u</mi><mo>=</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msup></math> จนเป็น 0 และอินทิเกรต <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>d</mi><mi>v</mi><mo>=</mo><mrow><mi mathvariant="normal">sin</mi><mspace width="0.12em"/><mi>x</mi></mrow><mi>d</mi><mi>x</mi></math>:</p>
+                <table class="num-table">
+                  <tr><th>เครื่องหมาย</th><th>ดิฟ (u)</th><th>อินทิเกรต (dv)</th><th>ผลคูณในคำตอบ</th></tr>
+                  <tr><td>+</td><td>x³</td><td>−cos x</td><td>−x³ cos x</td></tr>
+                  <tr><td>−</td><td>3x²</td><td>−sin x</td><td>+3x² sin x</td></tr>
+                  <tr><td>+</td><td>6x</td><td>cos x</td><td>+6x cos x</td></tr>
+                  <tr><td>−</td><td>6</td><td>sin x</td><td>−6 sin x</td></tr>
+                  <tr><td></td><td>0</td><td>−cos x</td><td>(หยุด)</td></tr>
+                </table>
+                <div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo largeop="true">∫</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msup><mrow><mi mathvariant="normal">sin</mi><mspace width="0.12em"/><mi>x</mi></mrow><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow><mo>=</mo><mo>−</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msup><mrow><mi mathvariant="normal">cos</mi><mspace width="0.12em"/><mi>x</mi></mrow><mo>+</mo><mn>3</mn><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mrow><mi mathvariant="normal">sin</mi><mspace width="0.12em"/><mi>x</mi></mrow><mo>+</mo><mn>6</mn><mi>x</mi><mrow><mi mathvariant="normal">cos</mi><mspace width="0.12em"/><mi>x</mi></mrow><mo>−</mo><mn>6</mn><mrow><mi mathvariant="normal">sin</mi><mspace width="0.12em"/><mi>x</mi></mrow><mo>+</mo><mi>C</mi></math></div>
+            
+            <div class="ans-box"><strong>คำตอบ:</strong> <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>−</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msup><mrow><mi mathvariant="normal">cos</mi><mspace width="0.12em"/><mi>x</mi></mrow><mo>+</mo><mn>3</mn><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mrow><mi mathvariant="normal">sin</mi><mspace width="0.12em"/><mi>x</mi></mrow><mo>+</mo><mn>6</mn><mi>x</mi><mrow><mi mathvariant="normal">cos</mi><mspace width="0.12em"/><mi>x</mi></mrow><mo>−</mo><mn>6</mn><mrow><mi mathvariant="normal">sin</mi><mspace width="0.12em"/><mi>x</mi></mrow><mo>+</mo><mi>C</mi></math></div>
+          </div>
+        </div>
+        
+        <div class="sol-card">
+          <div class="sol-head">
+            <div class="sol-head-left">
+              <span class="sol-num">ข้อ 3</span>
+              <span class="badge badge-ORIGINAL">ORIGINAL</span><span class="badge badge-star">✱</span>
+            </div>
+            <span class="sol-src">หน้า 70 (ต้นฉบับมีแค่การตั้งต้น) · 10 คะแนน</span>
+          </div>
+          <div class="sol-prompt">
+            <div style="flex:1">
+                <p>จงหา <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo largeop="true">∫</mo><mfrac><mrow><mrow><msup><mrow><mi mathvariant="normal">sin</mi></mrow><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup><mspace width="0.12em"/><mi>x</mi></mrow></mrow><mrow><mrow><msup><mrow><mi mathvariant="normal">tan</mi></mrow><mrow><mn>3</mn></mrow></msup><mspace width="0.12em"/><mi>x</mi></mrow></mrow></mfrac><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow></math></p>
+            </div>
+          </div>
+          <div class="sol-tech">เทคนิคที่ใช้: แปลง tan x เป็น sin x / cos x แล้วแทนค่า u = sin x</div>
+          <div class="sol-body">
+            
+                <p>เปลี่ยน <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mi mathvariant="normal">tan</mi></mrow><mrow><mn>3</mn></mrow></msup><mspace width="0.12em"/><mi>x</mi></mrow><mo>=</mo><mfrac><mrow><mrow><msup><mrow><mi mathvariant="normal">sin</mi></mrow><mrow><mn>3</mn></mrow></msup><mspace width="0.12em"/><mi>x</mi></mrow></mrow><mrow><mrow><msup><mrow><mi mathvariant="normal">cos</mi></mrow><mrow><mn>3</mn></mrow></msup><mspace width="0.12em"/><mi>x</mi></mrow></mrow></mfrac></math> จะได้:</p>
+                <div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo largeop="true">∫</mo><mfrac><mrow><mrow><msup><mrow><mi mathvariant="normal">sin</mi></mrow><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup><mspace width="0.12em"/><mi>x</mi></mrow></mrow><mrow><mrow><msup><mrow><mi mathvariant="normal">tan</mi></mrow><mrow><mn>3</mn></mrow></msup><mspace width="0.12em"/><mi>x</mi></mrow></mrow></mfrac><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow><mo>=</mo><mrow><mo largeop="true">∫</mo><mrow><msup><mrow><mi mathvariant="normal">sin</mi></mrow><mrow><mrow><mo>−</mo><mfrac><mrow><mn>5</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></mrow></msup><mspace width="0.12em"/><mi>x</mi></mrow><mrow><msup><mrow><mi mathvariant="normal">cos</mi></mrow><mrow><mn>3</mn></mrow></msup><mspace width="0.12em"/><mi>x</mi></mrow><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow><mo>=</mo><mrow><mo largeop="true">∫</mo><mrow><msup><mrow><mi mathvariant="normal">sin</mi></mrow><mrow><mrow><mo>−</mo><mfrac><mrow><mn>5</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></mrow></msup><mspace width="0.12em"/><mi>x</mi></mrow><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mrow><msup><mrow><mi mathvariant="normal">sin</mi></mrow><mrow><mn>2</mn></mrow></msup><mspace width="0.12em"/><mi>x</mi></mrow><mo>)</mo></mrow><mrow><mi mathvariant="normal">cos</mi><mspace width="0.12em"/><mi>x</mi></mrow><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow></math></div>
+                <p>ให้ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>u</mi><mo>=</mo><mrow><mi mathvariant="normal">sin</mi><mspace width="0.12em"/><mi>x</mi></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>d</mi><mi>u</mi><mo>=</mo><mrow><mi mathvariant="normal">cos</mi><mspace width="0.12em"/><mi>x</mi></mrow><mi>d</mi><mi>x</mi></math>:</p>
+                <div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mo>=</mo><mrow><mo largeop="true">∫</mo><mrow><mo>(</mo><msup><mrow><mi>u</mi></mrow><mrow><mrow><mo>−</mo><mfrac><mrow><mn>5</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></mrow></msup><mo>−</mo><msup><mrow><mi>u</mi></mrow><mrow><mrow><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></mrow></msup><mo>)</mo></mrow><mspace width="0.22em"/><mi>d</mi><mi>u</mi></mrow><mo>=</mo><mo>−</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac><msup><mrow><mi>u</mi></mrow><mrow><mrow><mo>−</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></mrow></msup><mo>−</mo><mn>2</mn><msup><mrow><mi>u</mi></mrow><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup><mo>+</mo><mi>C</mi><mo>=</mo><mo>−</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mrow><mn>3</mn><mrow><msup><mrow><mi mathvariant="normal">sin</mi></mrow><mrow><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup><mspace width="0.12em"/><mi>x</mi></mrow></mrow></mrow></mfrac><mo>−</mo><mn>2</mn><msqrt><mrow><mrow><mi mathvariant="normal">sin</mi><mspace width="0.12em"/><mi>x</mi></mrow></mrow></msqrt><mo>+</mo><mi>C</mi></math></div>
+            
+            <div class="ans-box"><strong>คำตอบ:</strong> <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>−</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mrow><mn>3</mn><mrow><msup><mrow><mi mathvariant="normal">sin</mi></mrow><mrow><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup><mspace width="0.12em"/><mi>x</mi></mrow></mrow></mrow></mfrac><mo>−</mo><mn>2</mn><msqrt><mrow><mrow><mi mathvariant="normal">sin</mi><mspace width="0.12em"/><mi>x</mi></mrow></mrow></msqrt><mo>+</mo><mi>C</mi></math></div>
+          </div>
+        </div>
+        
+        <div class="sol-card">
+          <div class="sol-head">
+            <div class="sol-head-left">
+              <span class="sol-num">ข้อ 4</span>
+              <span class="badge badge-MODIFIED">MODIFIED</span>
+            </div>
+            <span class="sol-src">ดัดแปลงจากไฟล์ลายมืออาจารย์ [T-1] · 10 คะแนน</span>
+          </div>
+          <div class="sol-prompt">
+            <div style="flex:1">
+                <p>ให้ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>R</mi></math> เป็นบริเวณที่ปิดล้อมด้วย <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi><mo>=</mo><msup><mrow><mi>e</mi></mrow><mrow><mi>x</mi></mrow></msup></math> (ด้านบน), <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>x</mi></math> (<math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>1</mn></math>), <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi><mo>=</mo><mrow><mi mathvariant="normal">ln</mi><mspace width="0.12em"/><mi>x</mi></mrow></math> (<math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mi>e</mi></math>) (ด้านล่าง) และเส้นตรง <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mi>e</mi></math> (ด้านขวา)</p>
+                <p>(ก) เขียนพื้นที่เป็นอินทิกรัลเทียบ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math> แล้วคำนวณค่า (6 คะแนน)</p>
+                <p>(ข) เขียนพื้นที่เป็นอินทิกรัลเทียบ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi></math> (ไม่ต้องคำนวณ) (4 คะแนน)</p>
+            </div>
+          </div>
+          <div class="sol-tech">เทคนิคที่ใช้: พื้นที่ระหว่างเส้นโค้ง (ข้อสังเกต: ขอบขวา x = e ทำให้ ln e = 1 พอดี จึงเหลือ 2 แถบตามแกน y)</div>
+          <div class="sol-body">
+            
+                <div style="display:flex; gap:10px; justify-content:center; margin:6px 0;"><svg viewBox="0 0 270 200" width="270" height="200" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Leelawadee UI', Tahoma, sans-serif;"><rect x="0" y="0" width="270" height="200" rx="6" fill="#f8fafc" stroke="#cbd5e1"/><text x="135.0" y="13" font-size="9.5" font-weight="700" fill="#1e293b" text-anchor="middle">ตามแกน x ([0, 1] + [1, e])</text><path d="M64.3,153.9 L67.0,153.5 L69.7,153.0 L72.4,152.4 L75.1,151.9 L77.8,151.3 L80.5,150.7 L83.2,150.0 L85.9,149.4 L88.6,148.6 L91.4,147.9 L94.1,147.1 L96.8,146.2 L99.5,145.3 L102.2,144.4 L104.9,143.4 L107.6,142.4 L110.3,141.3 L113.0,140.1 L115.7,138.9 L115.7,162.7 L110.0,161.7 L104.3,160.7 L98.6,159.7 L92.9,158.8 L87.1,157.8 L81.4,156.8 L75.7,155.9 L70.0,154.9 L64.3,153.9 Z" fill="#38bdf8" fill-opacity="0.34"/><path d="M115.7,138.9 L118.8,137.5 L121.8,135.9 L124.9,134.3 L127.9,132.6 L131.0,130.7 L134.0,128.8 L137.0,126.7 L140.1,124.5 L143.1,122.2 L146.2,119.7 L149.2,117.1 L152.3,114.3 L155.3,111.4 L158.4,108.3 L161.4,104.9 L164.5,101.4 L167.5,97.7 L170.6,93.7 L173.6,89.5 L176.7,85.0 L179.7,80.3 L182.8,75.3 L185.8,69.9 L188.8,64.3 L191.9,58.3 L194.9,51.9 L198.0,45.1 L201.0,38.0 L204.1,30.4 L204.1,153.9 L200.4,154.2 L196.7,154.4 L193.0,154.6 L189.4,154.9 L185.7,155.2 L182.0,155.4 L178.3,155.7 L174.6,156.0 L170.9,156.3 L167.3,156.6 L163.6,156.9 L159.9,157.2 L156.2,157.6 L152.5,157.9 L148.9,158.3 L145.2,158.7 L141.5,159.1 L137.8,159.5 L134.1,160.0 L130.4,160.5 L126.8,161.0 L123.1,161.5 L119.4,162.0 L115.7,162.7 Z" fill="#4ade80" fill-opacity="0.34"/><line x1="36.0" y1="162.7" x2="252.0" y2="162.7" stroke="#334155" stroke-width="1.2"/>
+<line x1="64.3" y1="174.0" x2="64.3" y2="16.0" stroke="#334155" stroke-width="1.2"/>
+<polygon points="252.0,162.7 247.0,159.9 247.0,165.5" fill="#334155"/>
+<polygon points="64.3,16.0 61.5,21.0 67.1,21.0" fill="#334155"/>
+<text x="250.0" y="157.7" font-size="9" fill="#334155" font-style="italic">x</text>
+<text x="69.3" y="22.0" font-size="9" fill="#334155" font-style="italic">y</text>
+<line x1="115.7" y1="159.7" x2="115.7" y2="165.7" stroke="#475569" stroke-width="1"/>
+<text x="115.7" y="174.7" font-size="8.5" fill="#475569" text-anchor="middle">1</text>
+<line x1="204.1" y1="159.7" x2="204.1" y2="165.7" stroke="#475569" stroke-width="1"/>
+<text x="204.1" y="174.7" font-size="8.5" fill="#475569" text-anchor="middle">e</text><line x1="115.7" y1="162.7" x2="115.7" y2="138.9" stroke="#0284c7" stroke-width="1" stroke-dasharray="3,2"/><line x1="204.1" y1="162.7" x2="204.1" y2="30.4" stroke="#475569" stroke-width="1.2" stroke-dasharray="3,2"/><polyline points="43.7,156.8 47.1,156.4 50.4,156.0 53.8,155.5 57.1,155.1 60.5,154.5 63.9,154.0 67.2,153.4 70.6,152.8 73.9,152.1 77.3,151.4 80.6,150.7 84.0,149.8 87.4,149.0 90.7,148.1 94.1,147.1 97.4,146.0 100.8,144.9 104.1,143.7 107.5,142.4 110.9,141.1 114.2,139.6 117.6,138.1 120.9,136.4 124.3,134.6 127.6,132.7 131.0,130.7 134.3,128.6 137.7,126.3 141.1,123.8 144.4,121.2 147.8,118.4 151.1,115.4 154.5,112.2 157.8,108.8 161.2,105.2 164.6,101.3 167.9,97.2 171.3,92.8 174.6,88.0 178.0,83.0 181.3,77.6 184.7,71.9 188.1,65.8 191.4,59.3 194.8,52.3 198.1,44.8 201.5,36.9 204.8,28.4 208.2,19.3" fill="none" stroke="#2563eb" stroke-width="1.6"/><polyline points="48.9,151.3 55.5,152.4 62.1,153.5 68.7,154.7 75.3,155.8 81.9,156.9 88.5,158.0 95.1,159.2 101.8,160.3 108.4,161.4 115.0,162.5 121.6,163.6 128.2,164.8 134.8,165.9 141.4,167.0" fill="none" stroke="#dc2626" stroke-width="1.4"/><polyline points="90.0,168.7 94.8,167.2 99.6,165.9 104.4,164.8 109.2,163.8 113.9,163.0 118.7,162.2 123.5,161.4 128.3,160.7 133.1,160.1 137.9,159.5 142.7,159.0 147.5,158.5 152.2,158.0 157.0,157.5 161.8,157.1 166.6,156.6 171.4,156.2 176.2,155.9 181.0,155.5 185.8,155.1 190.6,154.8 195.3,154.5 200.1,154.2 204.9,153.9 209.7,153.6 214.5,153.3 219.3,153.0 224.1,152.8 228.9,152.5" fill="none" stroke="#ea580c" stroke-width="1.4"/><circle cx="204.1" cy="153.9" r="2.7" fill="#0f172a"/><text x="208.1" y="156.9" font-size="8.5" font-weight="600" fill="#0f172a" text-anchor="start">(e,1)</text><circle cx="204.1" cy="30.4" r="2.7" fill="#0f172a"/><text x="208.1" y="33.4" font-size="8.5" font-weight="600" fill="#0f172a" text-anchor="start">(e,eᵉ)</text></svg><svg viewBox="0 0 270 200" width="270" height="200" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Leelawadee UI', Tahoma, sans-serif;"><rect x="0" y="0" width="270" height="200" rx="6" fill="#f8fafc" stroke="#cbd5e1"/><text x="135.0" y="13" font-size="9.5" font-weight="700" fill="#1e293b" text-anchor="middle">ตามแกน y (2 แถบเท่านั้น: ①[0,1] ②[1,eᵉ])</text><path d="M115.7,162.7 L110.0,161.7 L104.3,160.7 L98.6,159.7 L92.9,158.8 L87.1,157.8 L81.4,156.8 L75.7,155.9 L70.0,154.9 L64.3,153.9 L204.1,153.9 L194.4,154.5 L185.5,155.2 L177.1,155.8 L169.3,156.4 L162.1,157.0 L155.4,157.7 L149.1,158.3 L143.2,158.9 L137.8,159.5 L132.7,160.2 L128.0,160.8 L123.6,161.4 L119.5,162.0 L115.7,162.7 Z" fill="#38bdf8" fill-opacity="0.42"/><path d="M64.3,153.9 L80.2,150.8 L92.4,147.6 L102.2,144.4 L110.4,141.3 L117.5,138.1 L123.7,134.9 L129.3,131.7 L134.3,128.6 L138.9,125.4 L143.1,122.2 L147.0,119.1 L150.6,115.9 L154.0,112.7 L157.1,109.6 L160.1,106.4 L162.9,103.2 L165.6,100.1 L168.1,96.9 L170.6,93.7 L172.9,90.6 L175.1,87.4 L177.2,84.2 L179.2,81.1 L181.2,77.9 L183.1,74.7 L184.9,71.6 L186.7,68.4 L188.4,65.2 L190.0,62.0 L191.6,58.9 L193.1,55.7 L194.6,52.5 L196.1,49.4 L197.5,46.2 L198.9,43.0 L200.2,39.9 L201.6,36.7 L202.8,33.5 L204.1,30.4 L204.1,30.4 L204.1,39.2 L204.1,48.0 L204.1,56.8 L204.1,65.7 L204.1,74.5 L204.1,83.3 L204.1,92.1 L204.1,101.0 L204.1,109.8 L204.1,118.6 L204.1,127.4 L204.1,136.3 L204.1,145.1 L204.1,153.9 Z" fill="#facc15" fill-opacity="0.38"/><line x1="36.0" y1="162.7" x2="252.0" y2="162.7" stroke="#334155" stroke-width="1.2"/>
+<line x1="64.3" y1="174.0" x2="64.3" y2="16.0" stroke="#334155" stroke-width="1.2"/>
+<polygon points="252.0,162.7 247.0,159.9 247.0,165.5" fill="#334155"/>
+<polygon points="64.3,16.0 61.5,21.0 67.1,21.0" fill="#334155"/>
+<text x="250.0" y="157.7" font-size="9" fill="#334155" font-style="italic">x</text>
+<text x="69.3" y="22.0" font-size="9" fill="#334155" font-style="italic">y</text>
+<line x1="115.7" y1="159.7" x2="115.7" y2="165.7" stroke="#475569" stroke-width="1"/>
+<text x="115.7" y="174.7" font-size="8.5" fill="#475569" text-anchor="middle">1</text>
+<line x1="204.1" y1="159.7" x2="204.1" y2="165.7" stroke="#475569" stroke-width="1"/>
+<text x="204.1" y="174.7" font-size="8.5" fill="#475569" text-anchor="middle">e</text><line x1="64.3" y1="153.9" x2="204.1" y2="153.9" stroke="#b45309" stroke-width="1" stroke-dasharray="3,2"/><line x1="204.1" y1="162.7" x2="204.1" y2="30.4" stroke="#475569" stroke-width="1.2" stroke-dasharray="3,2"/><polyline points="43.7,156.8 47.1,156.4 50.4,156.0 53.8,155.5 57.1,155.1 60.5,154.5 63.9,154.0 67.2,153.4 70.6,152.8 73.9,152.1 77.3,151.4 80.6,150.7 84.0,149.8 87.4,149.0 90.7,148.1 94.1,147.1 97.4,146.0 100.8,144.9 104.1,143.7 107.5,142.4 110.9,141.1 114.2,139.6 117.6,138.1 120.9,136.4 124.3,134.6 127.6,132.7 131.0,130.7 134.3,128.6 137.7,126.3 141.1,123.8 144.4,121.2 147.8,118.4 151.1,115.4 154.5,112.2 157.8,108.8 161.2,105.2 164.6,101.3 167.9,97.2 171.3,92.8 174.6,88.0 178.0,83.0 181.3,77.6 184.7,71.9 188.1,65.8 191.4,59.3 194.8,52.3 198.1,44.8 201.5,36.9 204.8,28.4 208.2,19.3" fill="none" stroke="#2563eb" stroke-width="1.6"/><polyline points="48.9,151.3 55.5,152.4 62.1,153.5 68.7,154.7 75.3,155.8 81.9,156.9 88.5,158.0 95.1,159.2 101.8,160.3 108.4,161.4 115.0,162.5 121.6,163.6 128.2,164.8 134.8,165.9 141.4,167.0" fill="none" stroke="#dc2626" stroke-width="1.4"/><polyline points="90.0,168.7 94.8,167.2 99.6,165.9 104.4,164.8 109.2,163.8 113.9,163.0 118.7,162.2 123.5,161.4 128.3,160.7 133.1,160.1 137.9,159.5 142.7,159.0 147.5,158.5 152.2,158.0 157.0,157.5 161.8,157.1 166.6,156.6 171.4,156.2 176.2,155.9 181.0,155.5 185.8,155.1 190.6,154.8 195.3,154.5 200.1,154.2 204.9,153.9 209.7,153.6 214.5,153.3 219.3,153.0 224.1,152.8 228.9,152.5" fill="none" stroke="#ea580c" stroke-width="1.4"/><text x="60.3" y="156.9" font-size="8" fill="#b45309" text-anchor="end">1</text><text x="125" y="164" font-size="8.5" font-weight="700" fill="#0369a1">①</text><text x="175" y="95" font-size="10" font-weight="700" fill="#a16207">②</text><circle cx="204.1" cy="153.9" r="2.7" fill="#0f172a"/><text x="208.1" y="156.9" font-size="8.5" font-weight="600" fill="#0f172a" text-anchor="start">(e,1)</text><circle cx="204.1" cy="30.4" r="2.7" fill="#0f172a"/><text x="208.1" y="33.4" font-size="8.5" font-weight="600" fill="#0f172a" text-anchor="start">(e,eᵉ)</text></svg></div>
+                <p><strong>(ก) เทียบ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math> และคำนวณค่า:</strong></p>
+                <div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mtext>Area</mtext><mo>=</mo><mrow><msubsup><mo largeop="true">∫</mo><mrow><mn>0</mn></mrow><mrow><mn>1</mn></mrow></msubsup><mrow><mo>[</mo><msup><mrow><mi>e</mi></mrow><mrow><mi>x</mi></mrow></msup><mo>−</mo><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo>)</mo></mrow><mo>]</mo></mrow><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow><mo>+</mo><mrow><msubsup><mo largeop="true">∫</mo><mrow><mn>1</mn></mrow><mrow><mi>e</mi></mrow></msubsup><mrow><mo>(</mo><msup><mrow><mi>e</mi></mrow><mrow><mi>x</mi></mrow></msup><mo>−</mo><mrow><mi mathvariant="normal">ln</mi><mspace width="0.12em"/><mi>x</mi></mrow><mo>)</mo></mrow><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow></math></div>
+                <div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mo>=</mo><mrow><msubsup><mrow><mo>[</mo><msup><mrow><mi>e</mi></mrow><mrow><mi>x</mi></mrow></msup><mo>−</mo><mi>x</mi><mo>+</mo><mfrac><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>]</mo></mrow><mrow><mn>0</mn></mrow><mrow><mn>1</mn></mrow></msubsup></mrow><mo>+</mo><mrow><msubsup><mrow><mo>[</mo><msup><mrow><mi>e</mi></mrow><mrow><mi>x</mi></mrow></msup><mo>−</mo><mrow><mo>(</mo><mi>x</mi><mrow><mi mathvariant="normal">ln</mi><mspace width="0.12em"/><mi>x</mi></mrow><mo>−</mo><mi>x</mi><mo>)</mo></mrow><mo>]</mo></mrow><mrow><mn>1</mn></mrow><mrow><mi>e</mi></mrow></msubsup></mrow></math></div>
+                <div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mo>=</mo><mrow><mo>(</mo><mi>e</mi><mo>−</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow><mo>+</mo><mrow><mo>(</mo><msup><mrow><mi>e</mi></mrow><mrow><mi>e</mi></mrow></msup><mo>−</mo><mrow><mo>(</mo><mi>e</mi><mo>−</mo><mi>e</mi><mo>)</mo></mrow><mo>−</mo><mrow><mo>(</mo><mi>e</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mo>)</mo></mrow><mo>=</mo><msup><mrow><mi>e</mi></mrow><mrow><mi>e</mi></mrow></msup><mo>−</mo><mfrac><mrow><mn>5</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math></div>
+                <p><strong>(ข) เทียบ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi></math>:</strong> ที่ขอบขวา <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mi>e</mi></math> เส้น <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi><mo>=</mo><mrow><mi mathvariant="normal">ln</mi><mspace width="0.12em"/><mi>x</mi></mrow></math> มีค่า <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi><mo>=</mo><mrow><mi mathvariant="normal">ln</mi><mspace width="0.12em"/><mi>e</mi></mrow><mo>=</mo><mn>1</mn></math> ซึ่งตรงกับจุด <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>)</mo></mrow></math> พอดี! ดังนั้นแถบกลางหายไป เหลือเพียง 2 แถบคือ <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>]</mo></mrow></math> และ <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>[</mo><mn>1</mn><mo>,</mo><msup><mrow><mi>e</mi></mrow><mrow><mi>e</mi></mrow></msup><mo>]</mo></mrow></math>:</p>
+                <div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mtext>Area</mtext><mo>=</mo><mrow><msubsup><mo largeop="true">∫</mo><mrow><mn>0</mn></mrow><mrow><mn>1</mn></mrow></msubsup><mrow><mo>[</mo><msup><mrow><mi>e</mi></mrow><mrow><mi>y</mi></mrow></msup><mo>−</mo><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>y</mi><mo>)</mo></mrow><mo>]</mo></mrow><mspace width="0.22em"/><mi>d</mi><mi>y</mi></mrow><mo>+</mo><mrow><msubsup><mo largeop="true">∫</mo><mrow><mn>1</mn></mrow><mrow><msup><mrow><mi>e</mi></mrow><mrow><mi>e</mi></mrow></msup></mrow></msubsup><mrow><mo>(</mo><mi>e</mi><mo>−</mo><mrow><mi mathvariant="normal">ln</mi><mspace width="0.12em"/><mi>y</mi></mrow><mo>)</mo></mrow><mspace width="0.22em"/><mi>d</mi><mi>y</mi></mrow></math></div>
+            
+            <div class="ans-box"><strong>คำตอบ:</strong> (ก) <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mi>e</mi></mrow><mrow><mi>e</mi></mrow></msup><mo>−</mo><mfrac><mrow><mn>5</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math> (≈ 12.6543) &nbsp;·&nbsp; (ข) <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mo largeop="true">∫</mo><mrow><mn>0</mn></mrow><mrow><mn>1</mn></mrow></msubsup><mrow><mo>[</mo><msup><mrow><mi>e</mi></mrow><mrow><mi>y</mi></mrow></msup><mo>−</mo><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>y</mi><mo>)</mo></mrow><mo>]</mo></mrow><mspace width="0.22em"/><mi>d</mi><mi>y</mi></mrow><mo>+</mo><mrow><msubsup><mo largeop="true">∫</mo><mrow><mn>1</mn></mrow><mrow><msup><mrow><mi>e</mi></mrow><mrow><mi>e</mi></mrow></msup></mrow></msubsup><mrow><mo>(</mo><mi>e</mi><mo>−</mo><mrow><mi mathvariant="normal">ln</mi><mspace width="0.12em"/><mi>y</mi></mrow><mo>)</mo></mrow><mspace width="0.22em"/><mi>d</mi><mi>y</mi></mrow></math></div>
+          </div>
+        </div>
+        
+        <div class="sol-card">
+          <div class="sol-head">
+            <div class="sol-head-left">
+              <span class="sol-num">ข้อ 5</span>
+              <span class="badge badge-MODIFIED">MODIFIED</span>
+            </div>
+            <span class="sol-src">ดัดแปลงจากหน้า 52 และ 59 · 10 คะแนน</span>
+          </div>
+          <div class="sol-prompt">
+            <div style="flex:1">
+                <p>จงหา <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mo largeop="true">∫</mo><mrow><mn>0</mn></mrow><mrow><mn>1</mn></mrow></msubsup><mfrac><mrow><mrow><mi>x</mi><mo>+</mo><msup><mrow><mi mathvariant="normal">tan</mi></mrow><mrow><mrow><mo>−</mo><mn>1</mn></mrow></mrow></msup><mi>x</mi></mrow></mrow><mrow><mrow><mn>1</mn><mo>+</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mrow></mfrac><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow></math></p>
+            </div>
+          </div>
+          <div class="sol-tech">เทคนิคที่ใช้: แยกเป็น 2 พจน์ แล้วใช้ u-Substitution ทั้งสองพจน์</div>
+          <div class="sol-body">
+            
+                <p>แยกตัวเศษออกเป็นสองส่วน:</p>
+                <div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mo largeop="true">∫</mo><mrow><mn>0</mn></mrow><mrow><mn>1</mn></mrow></msubsup><mfrac><mrow><mi>x</mi></mrow><mrow><mrow><mn>1</mn><mo>+</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mrow></mfrac><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow><mo>+</mo><mrow><msubsup><mo largeop="true">∫</mo><mrow><mn>0</mn></mrow><mrow><mn>1</mn></mrow></msubsup><mfrac><mrow><mrow><msup><mrow><mi mathvariant="normal">tan</mi></mrow><mrow><mrow><mo>−</mo><mn>1</mn></mrow></mrow></msup><mi>x</mi></mrow></mrow><mrow><mrow><mn>1</mn><mo>+</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mrow></mfrac><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow></math></div>
+                <p><strong>พจน์ที่ 1:</strong> ให้ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>u</mi><mo>=</mo><mn>1</mn><mo>+</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>d</mi><mi>u</mi><mo>=</mo><mn>2</mn><mi>x</mi><mi>d</mi><mi>x</mi></math> ⇒ <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mrow><msubsup><mrow><mo>[</mo><mrow><mi mathvariant="normal">ln</mi><mspace width="0.12em"/><mrow><mo>(</mo><mn>1</mn><mo>+</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>)</mo></mrow></mrow><mo>]</mo></mrow><mrow><mn>0</mn></mrow><mrow><mn>1</mn></mrow></msubsup></mrow><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mrow><mi mathvariant="normal">ln</mi><mspace width="0.12em"/><mn>2</mn></mrow></math></p>
+                <p><strong>พจน์ที่ 2:</strong> ให้ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>w</mi><mo>=</mo><msup><mrow><mi mathvariant="normal">tan</mi></mrow><mrow><mrow><mo>−</mo><mn>1</mn></mrow></mrow></msup><mi>x</mi></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>d</mi><mi>w</mi><mo>=</mo><mfrac><mrow><mrow><mi>d</mi><mi>x</mi></mrow></mrow><mrow><mrow><mn>1</mn><mo>+</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mrow></mfrac></math> ⇒ ขอบเขต <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn><mo>→</mo><mfrac><mrow><mi>π</mi></mrow><mrow><mn>4</mn></mrow></mfrac></math>:</p>
+                <div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mo largeop="true">∫</mo><mrow><mn>0</mn></mrow><mrow><mfrac><mrow><mi>π</mi></mrow><mrow><mn>4</mn></mrow></mfrac></mrow></msubsup><mi>w</mi><mspace width="0.22em"/><mi>d</mi><mi>w</mi></mrow><mo>=</mo><mrow><msubsup><mrow><mo>[</mo><mfrac><mrow><msup><mrow><mi>w</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>]</mo></mrow><mrow><mn>0</mn></mrow><mrow><mfrac><mrow><mi>π</mi></mrow><mrow><mn>4</mn></mrow></mfrac></mrow></msubsup></mrow><mo>=</mo><mfrac><mrow><msup><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>32</mn></mrow></mfrac></math></div>
+                <p>รวมทั้งสองพจน์ได้ <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mrow><mi mathvariant="normal">ln</mi><mspace width="0.12em"/><mn>2</mn></mrow><mo>+</mo><mfrac><mrow><msup><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>32</mn></mrow></mfrac></math></p>
+            
+            <div class="ans-box"><strong>คำตอบ:</strong> <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mrow><mi mathvariant="normal">ln</mi><mspace width="0.12em"/><mn>2</mn></mrow><mo>+</mo><mfrac><mrow><msup><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>32</mn></mrow></mfrac></math></div>
+          </div>
+        </div>
+        
+        <div class="sol-card">
+          <div class="sol-head">
+            <div class="sol-head-left">
+              <span class="sol-num">ข้อ 6</span>
+              <span class="badge badge-MODIFIED">MODIFIED</span><span class="badge badge-star">✱</span>
+            </div>
+            <span class="sol-src">ดัดแปลงจากหน้า 36 ((3x+4)/(x²−3x+2)) · 10 คะแนน</span>
+          </div>
+          <div class="sol-prompt">
+            <div style="flex:1">
+                <p>จงหา <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mo largeop="true">∫</mo><mrow><mn>3</mn></mrow><mrow><mn>4</mn></mrow></msubsup><mfrac><mrow><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>4</mn></mrow></mrow><mrow><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>2</mn></mrow></mrow></mfrac><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow></math></p>
+            </div>
+          </div>
+          <div class="sol-tech">เทคนิคที่ใช้: หารยาวพหุนาม (Long Division) ก่อนแยกเศษส่วนย่อย</div>
+          <div class="sol-body">
+            
+                <p>เนื่องจากดีกรีเศษเท่ากับดีกรีส่วน (= 2) ต้อง<strong>หารยาว</strong>ก่อน:</p>
+                <div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><mrow><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>4</mn></mrow></mrow><mrow><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>2</mn></mrow></mrow></mfrac><mo>=</mo><mn>1</mn><mo>+</mo><mfrac><mrow><mrow><mn>6</mn><mi>x</mi><mo>+</mo><mn>2</mn></mrow></mrow><mrow><mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo></mrow></mrow></mrow></mfrac></math></div>
+                <p>แยกเศษส่วนย่อย: <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mrow><mn>6</mn><mi>x</mi><mo>+</mo><mn>2</mn></mrow></mrow><mrow><mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo></mrow></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>A</mi></mrow><mrow><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>B</mi></mrow><mrow><mrow><mi>x</mi><mo>−</mo><mn>2</mn></mrow></mrow></mfrac></math></p>
+                <p>แทน <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mn>1</mn></math> ได้ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi><mo>=</mo><mo>−</mo><mn>8</mn></math> &nbsp;|&nbsp; แทน <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mn>2</mn></math> ได้ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi><mo>=</mo><mn>14</mn></math></p>
+                <div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mo largeop="true">∫</mo><mrow><mn>3</mn></mrow><mrow><mn>4</mn></mrow></msubsup><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mn>8</mn></mrow><mrow><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>14</mn></mrow><mrow><mrow><mi>x</mi><mo>−</mo><mn>2</mn></mrow></mrow></mfrac><mo>)</mo></mrow><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow><mo>=</mo><mrow><msubsup><mrow><mo>[</mo><mi>x</mi><mo>−</mo><mn>8</mn><mrow><mi mathvariant="normal">ln</mi><mspace width="0.12em"/><mrow><mo>|</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>|</mo></mrow></mrow><mo>+</mo><mn>14</mn><mrow><mi mathvariant="normal">ln</mi><mspace width="0.12em"/><mrow><mo>|</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>|</mo></mrow></mrow><mo>]</mo></mrow><mrow><mn>3</mn></mrow><mrow><mn>4</mn></mrow></msubsup></mrow></math></div>
+                <div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mo>=</mo><mrow><mo>(</mo><mn>4</mn><mo>−</mo><mn>8</mn><mrow><mi mathvariant="normal">ln</mi><mspace width="0.12em"/><mn>3</mn></mrow><mo>+</mo><mn>14</mn><mrow><mi mathvariant="normal">ln</mi><mspace width="0.12em"/><mn>2</mn></mrow><mo>)</mo></mrow><mo>−</mo><mrow><mo>(</mo><mn>3</mn><mo>−</mo><mn>8</mn><mrow><mi mathvariant="normal">ln</mi><mspace width="0.12em"/><mn>2</mn></mrow><mo>+</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mn>1</mn><mo>+</mo><mn>22</mn><mrow><mi mathvariant="normal">ln</mi><mspace width="0.12em"/><mn>2</mn></mrow><mo>−</mo><mn>8</mn><mrow><mi mathvariant="normal">ln</mi><mspace width="0.12em"/><mn>3</mn></mrow></math></div>
+            
+            <div class="ans-box"><strong>คำตอบ:</strong> <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn><mo>+</mo><mn>22</mn><mrow><mi mathvariant="normal">ln</mi><mspace width="0.12em"/><mn>2</mn></mrow><mo>−</mo><mn>8</mn><mrow><mi mathvariant="normal">ln</mi><mspace width="0.12em"/><mn>3</mn></mrow></math></div>
+          </div>
+        </div>
+        
+        <div class="sol-card">
+          <div class="sol-head">
+            <div class="sol-head-left">
+              <span class="sol-num">ข้อ 7</span>
+              <span class="badge badge-NEW">NEW</span>
+            </div>
+            <span class="sol-src">ไม่มีโจทย์ต้นฉบับในไฟล์ · 10 คะแนน</span>
+          </div>
+          <div class="sol-prompt">
+            <div style="flex:1">
+                <p><strong>(ข้อละ 5 คะแนน)</strong> จงหา</p>
+                <p class="subq-row">
+                  <span>(ก) <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mo largeop="true">∫</mo><mrow><mn>1</mn></mrow><mrow><mi>e</mi></mrow></msubsup><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mrow><mi mathvariant="normal">ln</mi><mspace width="0.12em"/><mi>x</mi></mrow><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow></math></span>
+                  <span>(ข) <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo largeop="true">∫</mo><mi>x</mi><msup><mrow><mi mathvariant="normal">tan</mi></mrow><mrow><mrow><mo>−</mo><mn>1</mn></mrow></mrow></msup><mi>x</mi><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow></math></span>
+                </p>
+            </div>
+          </div>
+          <div class="sol-tech">เทคนิคที่ใช้: Integration by Parts (LIATE: เลือก ln x หรือ arctan x เป็น u)</div>
+          <div class="sol-body">
+            
+                <p><strong>(ก)</strong> ให้ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>u</mi><mo>=</mo><mrow><mi mathvariant="normal">ln</mi><mspace width="0.12em"/><mi>x</mi></mrow><mo>,</mo><mi>d</mi><mi>v</mi><mo>=</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mi>d</mi><mi>x</mi></math> ⇒ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>d</mi><mi>u</mi><mo>=</mo><mfrac><mrow><mrow><mi>d</mi><mi>x</mi></mrow></mrow><mrow><mi>x</mi></mrow></mfrac><mo>,</mo><mi>v</mi><mo>=</mo><mfrac><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow><mrow><mn>3</mn></mrow></mfrac></math></p>
+                <div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mo largeop="true">∫</mo><mrow><mn>1</mn></mrow><mrow><mi>e</mi></mrow></msubsup><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mrow><mi mathvariant="normal">ln</mi><mspace width="0.12em"/><mi>x</mi></mrow><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow><mo>=</mo><mrow><msubsup><mrow><mo>[</mo><mfrac><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow><mrow><mn>3</mn></mrow></mfrac><mrow><mi mathvariant="normal">ln</mi><mspace width="0.12em"/><mi>x</mi></mrow><mo>]</mo></mrow><mrow><mn>1</mn></mrow><mrow><mi>e</mi></mrow></msubsup></mrow><mo>−</mo><mrow><msubsup><mo largeop="true">∫</mo><mrow><mn>1</mn></mrow><mrow><mi>e</mi></mrow></msubsup><mfrac><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>3</mn></mrow></mfrac><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow><mo>=</mo><mfrac><mrow><msup><mrow><mi>e</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow><mrow><mn>3</mn></mrow></mfrac><mo>−</mo><mrow><mo>(</mo><mfrac><mrow><msup><mrow><mi>e</mi></mrow><mrow><mn>3</mn></mrow></msup><mo>−</mo><mn>1</mn></mrow><mrow><mn>9</mn></mrow></mfrac><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mrow><mn>2</mn><msup><mrow><mi>e</mi></mrow><mrow><mn>3</mn></mrow></msup><mo>+</mo><mn>1</mn></mrow></mrow><mrow><mn>9</mn></mrow></mfrac></math></div>
+                <p><strong>(ข)</strong> ให้ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>u</mi><mo>=</mo><msup><mrow><mi mathvariant="normal">tan</mi></mrow><mrow><mrow><mo>−</mo><mn>1</mn></mrow></mrow></msup><mi>x</mi><mo>,</mo><mi>d</mi><mi>v</mi><mo>=</mo><mi>x</mi><mi>d</mi><mi>x</mi></math> ⇒ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>d</mi><mi>u</mi><mo>=</mo><mfrac><mrow><mrow><mi>d</mi><mi>x</mi></mrow></mrow><mrow><mrow><mn>1</mn><mo>+</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mrow></mfrac><mo>,</mo><mi>v</mi><mo>=</mo><mfrac><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn></mrow></mfrac></math></p>
+                <div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo largeop="true">∫</mo><mi>x</mi><msup><mrow><mi mathvariant="normal">tan</mi></mrow><mrow><mrow><mo>−</mo><mn>1</mn></mrow></mrow></msup><mi>x</mi><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow><mo>=</mo><mfrac><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mrow><mi mathvariant="normal">tan</mi></mrow><mrow><mrow><mo>−</mo><mn>1</mn></mrow></mrow></msup><mi>x</mi><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mrow><mo largeop="true">∫</mo><mfrac><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mrow><mn>1</mn><mo>+</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mrow></mfrac><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow></math></div>
+                <div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mo>=</mo><mfrac><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mrow><mi mathvariant="normal">tan</mi></mrow><mrow><mrow><mo>−</mo><mn>1</mn></mrow></mrow></msup><mi>x</mi><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mrow><mo>(</mo><mi>x</mi><mo>−</mo><msup><mrow><mi mathvariant="normal">tan</mi></mrow><mrow><mrow><mo>−</mo><mn>1</mn></mrow></mrow></msup><mi>x</mi><mo>)</mo></mrow><mo>+</mo><mi>C</mi><mo>=</mo><mfrac><mrow><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>1</mn></mrow></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mrow><mi mathvariant="normal">tan</mi></mrow><mrow><mrow><mo>−</mo><mn>1</mn></mrow></mrow></msup><mi>x</mi><mo>−</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><mi>C</mi></math></div>
+            
+            <div class="ans-box"><strong>คำตอบ:</strong> (ก) <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mrow><mn>2</mn><msup><mrow><mi>e</mi></mrow><mrow><mn>3</mn></mrow></msup><mo>+</mo><mn>1</mn></mrow></mrow><mrow><mn>9</mn></mrow></mfrac></math> &nbsp;·&nbsp; (ข) <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>1</mn></mrow></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mrow><mi mathvariant="normal">tan</mi></mrow><mrow><mrow><mo>−</mo><mn>1</mn></mrow></mrow></msup><mi>x</mi><mo>−</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><mi>C</mi></math></div>
+          </div>
+        </div>
+        
+        <div class="sol-card">
+          <div class="sol-head">
+            <div class="sol-head-left">
+              <span class="sol-num">ข้อ 8</span>
+              <span class="badge badge-NEW">NEW</span>
+            </div>
+            <span class="sol-src">ไม่มีโจทย์ต้นฉบับในไฟล์ · 10 คะแนน</span>
+          </div>
+          <div class="sol-prompt">
+            <div style="flex:1">
+                <p>(ก) ประมาณ <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mo largeop="true">∫</mo><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msubsup><mfrac><mrow><mrow><mi>d</mi><mi>x</mi></mrow></mrow><mrow><mi>x</mi></mrow></mfrac></mrow></math> ด้วย Trapezoidal และ Simpson เมื่อ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi><mo>=</mo><mn>4</mn></math> แล้วเทียบกับ <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">ln</mi><mspace width="0.12em"/><mn>2</mn></mrow><mo>≈</mo><mn>0.6931</mn></math> (5 คะแนน)</p>
+                <p>(ข) วัดความลึกของลำน้ำทุก ๆ 2 เมตรตลอดความกว้าง 12 เมตร ได้ 0, 1.8, 2.6, 3.1, 2.4, 1.2, 0 เมตร จงประมาณพื้นที่หน้าตัดด้วย Trapezoidal และ Simpson’s 1/3 Rule (5 คะแนน)</p>
+            </div>
+          </div>
+          <div class="sol-tech">เทคนิคที่ใช้: Trapezoidal Rule และ Simpson's 1/3 Rule (จากฟังก์ชันและจากตารางข้อมูล)</div>
+          <div class="sol-body">
+            
+                <p><strong>(ก)</strong> <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>h</mi><mo>=</mo><mfrac><mrow><mrow><mn>2</mn><mo>−</mo><mn>1</mn></mrow></mrow><mrow><mn>4</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac></math>, จุดแบ่ง <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn><mo>,</mo><mfrac><mrow><mn>5</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>,</mo><mfrac><mrow><mn>6</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>,</mo><mfrac><mrow><mn>7</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>,</mo><mn>2</mn></math> ให้ค่า <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">f</mi><mspace width="0.12em"/><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac></math> คือ <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn><mo>,</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>5</mn></mrow></mfrac><mo>,</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>,</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>7</mn></mrow></mfrac><mo>,</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math></p>
+                <div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msub><mrow><mi>T</mi></mrow><mrow><mn>4</mn></mrow></msub><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>8</mn></mrow></mfrac><mrow><mo>[</mo><mn>1</mn><mo>+</mo><mn>2</mn><mrow><mo>(</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>5</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>7</mn></mrow></mfrac><mo>)</mo></mrow><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>]</mo></mrow><mo>=</mo><mfrac><mrow><mn>1171</mn></mrow><mrow><mn>1680</mn></mrow></mfrac><mo>≈</mo><mn>0.697024</mn></math></div>
+                <div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msub><mrow><mi>S</mi></mrow><mrow><mn>4</mn></mrow></msub><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>12</mn></mrow></mfrac><mrow><mo>[</mo><mn>1</mn><mo>+</mo><mn>4</mn><mrow><mo>(</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>5</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>7</mn></mrow></mfrac><mo>)</mo></mrow><mo>+</mo><mn>2</mn><mrow><mo>(</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>)</mo></mrow><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>]</mo></mrow><mo>=</mo><mfrac><mrow><mn>1747</mn></mrow><mrow><mn>2520</mn></mrow></mfrac><mo>≈</mo><mn>0.693254</mn></math></div>
+                <p>เทียบกับ <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">ln</mi><mspace width="0.12em"/><mn>2</mn></mrow><mo>≈</mo><mn>0.693147</mn></math>: <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>S</mi></mrow><mrow><mn>4</mn></mrow></msub></math> คลาดเคลื่อนเพียง ~0.00011 ส่วน <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>T</mi></mrow><mrow><mn>4</mn></mrow></msub></math> คลาดเคลื่อน ~0.00388 (Simpson แม่นยำกว่ามาก)</p>
+                <p><strong>(ข)</strong> ความกว้างช่วง <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>h</mi><mo>=</mo><mn>2</mn></math> เมตร, <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi><mo>=</mo><mn>6</mn></math> ช่วง:</p>
+                <div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msub><mrow><mi>T</mi></mrow><mrow><mn>6</mn></mrow></msub><mo>=</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mrow><mo>[</mo><mn>0</mn><mo>+</mo><mn>2</mn><mrow><mo>(</mo><mn>1.8</mn><mo>+</mo><mn>2.6</mn><mo>+</mo><mn>3.1</mn><mo>+</mo><mn>2.4</mn><mo>+</mo><mn>1.2</mn><mo>)</mo></mrow><mo>+</mo><mn>0</mn><mo>]</mo></mrow><mo>=</mo><mn>22.2</mn><mspace width="0.35em"/><mtext>ตร.ม.</mtext></math></div>
+                <div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msub><mrow><mi>S</mi></mrow><mrow><mn>6</mn></mrow></msub><mo>=</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mrow><mo>[</mo><mn>0</mn><mo>+</mo><mn>4</mn><mrow><mo>(</mo><mn>1.8</mn><mo>+</mo><mn>3.1</mn><mo>+</mo><mn>1.2</mn><mo>)</mo></mrow><mo>+</mo><mn>2</mn><mrow><mo>(</mo><mn>2.6</mn><mo>+</mo><mn>2.4</mn><mo>)</mo></mrow><mo>+</mo><mn>0</mn><mo>]</mo></mrow><mo>=</mo><mfrac><mrow><mn>68.8</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>≈</mo><mn>22.9333</mn><mspace width="0.35em"/><mtext>ตร.ม.</mtext></math></div>
+            
+            <div class="ans-box"><strong>คำตอบ:</strong> (ก) T₄ = 1171/1680 ≈ 0.6970, S₄ = 1747/2520 ≈ 0.6933 &nbsp;·&nbsp; (ข) T₆ = 22.2 ตร.ม., S₆ ≈ 22.9333 ตร.ม.</div>
+          </div>
+        </div>
+        
+        <div class="sol-card">
+          <div class="sol-head">
+            <div class="sol-head-left">
+              <span class="sol-num">ข้อ 9</span>
+              <span class="badge badge-NEW">NEW</span>
+            </div>
+            <span class="sol-src">ไม่มีโจทย์ต้นฉบับในไฟล์ · 10 คะแนน</span>
+          </div>
+          <div class="sol-prompt">
+            <div style="flex:1">
+                <p>จงพิจารณาการลู่เข้า และหาค่าถ้าลู่เข้า</p>
+                <p class="subq-row">
+                  <span>(ก) <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mo largeop="true">∫</mo><mrow><mo>−</mo><mi>∞</mi></mrow><mrow><mi>∞</mi></mrow></msubsup><mfrac><mrow><mrow><mi>d</mi><mi>x</mi></mrow></mrow><mrow><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>4</mn></mrow></mrow></mfrac></mrow></math> (4 คะแนน)</span>
+                  <span>(ข) <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mo largeop="true">∫</mo><mrow><mn>0</mn></mrow><mrow><mi>∞</mi></mrow></msubsup><mi>x</mi><msup><mrow><mi>e</mi></mrow><mrow><mrow><mo>−</mo><mn>2</mn><mi>x</mi></mrow></mrow></msup><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow></math> (4 คะแนน)</span>
+                </p>
+                <p>(ค) <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mo largeop="true">∫</mo><mrow><mn>1</mn></mrow><mrow><mi>∞</mi></mrow></msubsup><msup><mrow><mi>x</mi></mrow><mrow><mrow><mo>−</mo><mi>p</mi></mrow></mrow></msup><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow></math> ลู่เข้าเมื่อ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi></math> มีค่าใด (2 คะแนน)</p>
+            </div>
+          </div>
+          <div class="sol-tech">เทคนิคที่ใช้: อินทิกรัลไม่ตรงแบบอนันต์สองฝั่ง, IBP + L'Hôpital, และ p-integral test</div>
+          <div class="sol-body">
+            
+                <p><strong>(ก)</strong> แยกที่ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mn>0</mn></math> (หรือใช้ความเป็นฟังก์ชันคู่):</p>
+                <div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mo largeop="true">∫</mo><mrow><mo>−</mo><mi>∞</mi></mrow><mrow><mi>∞</mi></mrow></msubsup><mfrac><mrow><mrow><mi>d</mi><mi>x</mi></mrow></mrow><mrow><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>4</mn></mrow></mrow></mfrac></mrow><mo>=</mo><mn>2</mn><mrow><munder><mo movablelimits="true">lim</mo><mrow><mi>b</mi><mo>→</mo><mrow><mi>∞</mi></mrow></mrow></munder><mspace width="0.18em"/><mrow><msubsup><mrow><mo>[</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mrow><mi mathvariant="normal">tan</mi></mrow><mrow><mrow><mo>−</mo><mn>1</mn></mrow></mrow></msup><mrow><mo>(</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow><mo>]</mo></mrow><mrow><mn>0</mn></mrow><mrow><mi>b</mi></mrow></msubsup></mrow></mrow><mo>=</mo><mrow><munder><mo movablelimits="true">lim</mo><mrow><mi>b</mi><mo>→</mo><mrow><mi>∞</mi></mrow></mrow></munder><mspace width="0.18em"/><msup><mrow><mi mathvariant="normal">tan</mi></mrow><mrow><mrow><mo>−</mo><mn>1</mn></mrow></mrow></msup><mrow><mo>(</mo><mfrac><mrow><mi>b</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow></mrow><mo>=</mo><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mtext>  (ลู่เข้า)</mtext></math></div>
+                <p><strong>(ข)</strong> ใช้ IBP: <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo largeop="true">∫</mo><mi>x</mi><msup><mrow><mi>e</mi></mrow><mrow><mrow><mo>−</mo><mn>2</mn><mi>x</mi></mrow></mrow></msup><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow><mo>=</mo><mo>−</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mrow><mi>e</mi></mrow><mrow><mrow><mo>−</mo><mn>2</mn><mi>x</mi></mrow></mrow></msup><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac><msup><mrow><mi>e</mi></mrow><mrow><mrow><mo>−</mo><mn>2</mn><mi>x</mi></mrow></mrow></msup></math></p>
+                <div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><munder><mo movablelimits="true">lim</mo><mrow><mi>b</mi><mo>→</mo><mrow><mi>∞</mi></mrow></mrow></munder><mspace width="0.18em"/><mrow><msubsup><mrow><mo>[</mo><mo>−</mo><mrow><mo>(</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>)</mo></mrow><msup><mrow><mi>e</mi></mrow><mrow><mrow><mo>−</mo><mn>2</mn><mi>x</mi></mrow></mrow></msup><mo>]</mo></mrow><mrow><mn>0</mn></mrow><mrow><mi>b</mi></mrow></msubsup></mrow></mrow><mo>=</mo><mrow><munder><mo movablelimits="true">lim</mo><mrow><mi>b</mi><mo>→</mo><mrow><mi>∞</mi></mrow></mrow></munder><mspace width="0.18em"/><mo>−</mo><mfrac><mrow><mrow><mn>2</mn><mi>b</mi><mo>+</mo><mn>1</mn></mrow></mrow><mrow><mrow><mn>4</mn><msup><mrow><mi>e</mi></mrow><mrow><mrow><mn>2</mn><mi>b</mi></mrow></mrow></msup></mrow></mrow></mfrac></mrow><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>=</mo><mn>0</mn><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mtext>  (ลู่เข้า)</mtext></math></div>
+                <p>(หมายเหตุ: ใช้กฎของโลปิตาลได้ว่า <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><munder><mo movablelimits="true">lim</mo><mrow><mi>b</mi><mo>→</mo><mrow><mi>∞</mi></mrow></mrow></munder><mspace width="0.18em"/><mfrac><mrow><mrow><mn>2</mn><mi>b</mi><mo>+</mo><mn>1</mn></mrow></mrow><mrow><mrow><mn>4</mn><msup><mrow><mi>e</mi></mrow><mrow><mrow><mn>2</mn><mi>b</mi></mrow></mrow></msup></mrow></mrow></mfrac></mrow><mo>=</mo><mn>0</mn></math> )</p>
+                <p><strong>(ค)</strong> <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mo largeop="true">∫</mo><mrow><mn>1</mn></mrow><mrow><mi>∞</mi></mrow></msubsup><msup><mrow><mi>x</mi></mrow><mrow><mrow><mo>−</mo><mi>p</mi></mrow></mrow></msup><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow></math> ลู่เข้าเมื่อ <strong><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi><mo>></mo><mn>1</mn></math></strong> (ค่าเท่ากับ <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mn>1</mn></mrow><mrow><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></mrow></mfrac></math> ) และลู่ออกเมื่อ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi><mo>≤</mo><mn>1</mn></math></p>
+            
+            <div class="ans-box"><strong>คำตอบ:</strong> (ก) ลู่เข้าสู่ <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math> &nbsp;·&nbsp; (ข) ลู่เข้าสู่ <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac></math> &nbsp;·&nbsp; (ค) p &gt; 1</div>
+          </div>
+        </div>
+        
+        <div class="sol-card">
+          <div class="sol-head">
+            <div class="sol-head-left">
+              <span class="sol-num">ข้อ 10</span>
+              <span class="badge badge-NEW">NEW</span>
+            </div>
+            <span class="sol-src">ไม่มีโจทย์ต้นฉบับในไฟล์ · 10 คะแนน</span>
+          </div>
+          <div class="sol-prompt">
+            <div style="flex:1">
+                <p>ให้ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>R</mi></math> เป็นบริเวณที่ปิดล้อมด้วย <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi><mo>=</mo><msqrt><mrow><mi>x</mi></mrow></msqrt></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi><mo>=</mo><mi>x</mi><mo>−</mo><mn>2</mn></math> และแกน <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math></p>
+                <p>(ก) หาพื้นที่ของ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>R</mi></math> โดยอินทิเกรตเทียบ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi></math> (6 คะแนน)</p>
+                <p>(ข) ตรวจคำตอบโดยอินทิเกรตเทียบ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math> (4 คะแนน)</p>
+            </div>
+          </div>
+          <div class="sol-tech">เทคนิคที่ใช้: เปรียบเทียบการหาพื้นที่เทียบ y (ช่วงเดียว) กับเทียบ x (ต้องแบ่ง 2 ช่วง)</div>
+          <div class="sol-body">
+            
+                <div style="display:flex; gap:10px; justify-content:center; margin:6px 0;"><svg viewBox="0 0 270 175" width="270" height="175" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Leelawadee UI', Tahoma, sans-serif;"><rect x="0" y="0" width="270" height="175" rx="6" fill="#f8fafc" stroke="#cbd5e1"/><text x="135.0" y="13" font-size="9.5" font-weight="700" fill="#1e293b" text-anchor="middle">ตามแกน y (ช่วงเดียว [0, 2])</text><path d="M56.4,124.8 L60.6,111.9 L64.7,106.6 L68.9,102.5 L73.1,99.0 L77.3,96.0 L81.5,93.2 L85.6,90.7 L89.8,88.3 L94.0,86.1 L98.2,84.0 L102.4,82.0 L106.5,80.1 L110.7,78.3 L114.9,76.5 L119.1,74.8 L123.3,73.2 L127.4,71.6 L131.6,70.1 L135.8,68.6 L140.0,67.1 L144.2,65.7 L148.3,64.3 L152.5,62.9 L156.7,61.6 L160.9,60.3 L165.1,59.0 L169.2,57.7 L173.4,56.5 L177.6,55.3 L181.8,54.1 L186.0,53.0 L190.1,51.8 L194.3,50.7 L198.5,49.6 L202.7,48.5 L206.9,47.4 L211.0,46.3 L215.2,45.3 L219.4,44.2 L219.4,44.2 L210.3,53.2 L201.3,62.1 L192.2,71.1 L183.2,80.0 L174.1,89.0 L165.1,97.9 L156.0,106.9 L146.9,115.9 L137.9,124.8 Z" fill="#38bdf8" fill-opacity="0.28"/><line x1="36.0" y1="124.8" x2="252.0" y2="124.8" stroke="#334155" stroke-width="1.2"/>
+<line x1="56.4" y1="149.0" x2="56.4" y2="16.0" stroke="#334155" stroke-width="1.2"/>
+<polygon points="252.0,124.8 247.0,122.0 247.0,127.6" fill="#334155"/>
+<polygon points="56.4,16.0 53.6,21.0 59.2,21.0" fill="#334155"/>
+<text x="250.0" y="119.8" font-size="9" fill="#334155" font-style="italic">x</text>
+<text x="61.4" y="22.0" font-size="9" fill="#334155" font-style="italic">y</text>
+<line x1="137.9" y1="121.8" x2="137.9" y2="127.8" stroke="#475569" stroke-width="1"/>
+<text x="137.9" y="136.8" font-size="8.5" fill="#475569" text-anchor="middle">2</text>
+<line x1="219.4" y1="121.8" x2="219.4" y2="127.8" stroke="#475569" stroke-width="1"/>
+<text x="219.4" y="136.8" font-size="8.5" fill="#475569" text-anchor="middle">4</text>
+<line x1="53.4" y1="44.2" x2="59.4" y2="44.2" stroke="#475569" stroke-width="1"/>
+<text x="50.4" y="47.2" font-size="8.5" fill="#475569" text-anchor="end">2</text><rect x="97.1" y="81.5" width="81.5" height="6" fill="#0284c7" fill-opacity="0.55" stroke="#0369a1" stroke-width="0.8"/><polyline points="56.4,124.8 60.5,112.1 64.5,106.8 68.6,102.7 72.7,99.3 76.8,96.3 80.8,93.6 84.9,91.1 89.0,88.8 93.1,86.6 97.1,84.5 101.2,82.5 105.3,80.7 109.4,78.9 113.4,77.1 117.5,75.5 121.6,73.8 125.7,72.3 129.7,70.7 133.8,69.3 137.9,67.8 142.0,66.4 146.0,65.0 150.1,63.7 154.2,62.4 158.3,61.1 162.3,59.8 166.4,58.6 170.5,57.4 174.6,56.2 178.6,55.0 182.7,53.9 186.8,52.7 190.9,51.6 194.9,50.5 199.0,49.4 203.1,48.3 207.2,47.3 211.2,46.3 215.3,45.2 219.4,44.2 223.5,43.2 227.5,42.2 231.6,41.2 235.7,40.3" fill="none" stroke="#2563eb" stroke-width="1.6"/><polyline points="117.5,145.0 123.7,138.8 130.0,132.7 136.2,126.5 142.4,120.4 148.6,114.2 154.8,108.1 161.1,101.9 167.3,95.8 173.5,89.6 179.7,83.5 185.9,77.3 192.2,71.2 198.4,65.0 204.6,58.8 210.8,52.7 217.0,46.5 223.3,40.4 229.5,34.2 235.7,28.1" fill="none" stroke="#dc2626" stroke-width="1.5"/><circle cx="219.4" cy="44.2" r="2.7" fill="#0f172a"/><text x="223.4" y="41.2" font-size="8.5" font-weight="600" fill="#0f172a" text-anchor="start">(4,2)</text></svg><svg viewBox="0 0 270 175" width="270" height="175" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Leelawadee UI', Tahoma, sans-serif;"><rect x="0" y="0" width="270" height="175" rx="6" fill="#f8fafc" stroke="#cbd5e1"/><text x="135.0" y="13" font-size="9.5" font-weight="700" fill="#1e293b" text-anchor="middle">ตามแกน x (2 ช่วง: [0, 2] + [2, 4])</text><path d="M56.4,124.8 L60.7,111.7 L65.0,106.3 L69.2,102.2 L73.5,98.7 L77.8,95.6 L82.1,92.8 L86.4,90.2 L90.7,87.8 L95.0,85.6 L99.3,83.5 L103.6,81.4 L107.9,79.5 L112.1,77.7 L116.4,75.9 L120.7,74.2 L125.0,72.5 L129.3,70.9 L133.6,69.3 L137.9,67.8 L137.9,124.8 L56.4,124.8 Z" fill="#38bdf8" fill-opacity="0.34"/><path d="M137.9,67.8 L142.2,66.3 L146.5,64.9 L150.8,63.5 L155.0,62.1 L159.3,60.8 L163.6,59.4 L167.9,58.1 L172.2,56.9 L176.5,55.6 L180.8,54.4 L185.1,53.2 L189.4,52.0 L193.7,50.8 L197.9,49.7 L202.2,48.6 L206.5,47.5 L210.8,46.4 L215.1,45.3 L219.4,44.2 L219.4,44.2 L210.3,53.2 L201.3,62.1 L192.2,71.1 L183.2,80.0 L174.1,89.0 L165.1,97.9 L156.0,106.9 L146.9,115.9 L137.9,124.8 Z" fill="#4ade80" fill-opacity="0.34"/><line x1="36.0" y1="124.8" x2="252.0" y2="124.8" stroke="#334155" stroke-width="1.2"/>
+<line x1="56.4" y1="149.0" x2="56.4" y2="16.0" stroke="#334155" stroke-width="1.2"/>
+<polygon points="252.0,124.8 247.0,122.0 247.0,127.6" fill="#334155"/>
+<polygon points="56.4,16.0 53.6,21.0 59.2,21.0" fill="#334155"/>
+<text x="250.0" y="119.8" font-size="9" fill="#334155" font-style="italic">x</text>
+<text x="61.4" y="22.0" font-size="9" fill="#334155" font-style="italic">y</text>
+<line x1="137.9" y1="121.8" x2="137.9" y2="127.8" stroke="#475569" stroke-width="1"/>
+<text x="137.9" y="136.8" font-size="8.5" fill="#475569" text-anchor="middle">2</text>
+<line x1="219.4" y1="121.8" x2="219.4" y2="127.8" stroke="#475569" stroke-width="1"/>
+<text x="219.4" y="136.8" font-size="8.5" fill="#475569" text-anchor="middle">4</text>
+<line x1="53.4" y1="44.2" x2="59.4" y2="44.2" stroke="#475569" stroke-width="1"/>
+<text x="50.4" y="47.2" font-size="8.5" fill="#475569" text-anchor="end">2</text><line x1="137.9" y1="124.8" x2="137.9" y2="67.8" stroke="#0284c7" stroke-width="1.1" stroke-dasharray="3,2"/><polyline points="56.4,124.8 60.5,112.1 64.5,106.8 68.6,102.7 72.7,99.3 76.8,96.3 80.8,93.6 84.9,91.1 89.0,88.8 93.1,86.6 97.1,84.5 101.2,82.5 105.3,80.7 109.4,78.9 113.4,77.1 117.5,75.5 121.6,73.8 125.7,72.3 129.7,70.7 133.8,69.3 137.9,67.8 142.0,66.4 146.0,65.0 150.1,63.7 154.2,62.4 158.3,61.1 162.3,59.8 166.4,58.6 170.5,57.4 174.6,56.2 178.6,55.0 182.7,53.9 186.8,52.7 190.9,51.6 194.9,50.5 199.0,49.4 203.1,48.3 207.2,47.3 211.2,46.3 215.3,45.2 219.4,44.2 223.5,43.2 227.5,42.2 231.6,41.2 235.7,40.3" fill="none" stroke="#2563eb" stroke-width="1.6"/><polyline points="117.5,145.0 123.7,138.8 130.0,132.7 136.2,126.5 142.4,120.4 148.6,114.2 154.8,108.1 161.1,101.9 167.3,95.8 173.5,89.6 179.7,83.5 185.9,77.3 192.2,71.2 198.4,65.0 204.6,58.8 210.8,52.7 217.0,46.5 223.3,40.4 229.5,34.2 235.7,28.1" fill="none" stroke="#dc2626" stroke-width="1.5"/><circle cx="219.4" cy="44.2" r="2.7" fill="#0f172a"/><text x="223.4" y="41.2" font-size="8.5" font-weight="600" fill="#0f172a" text-anchor="start">(4,2)</text></svg></div>
+                <p>หาจุดตัด: <math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mrow><mi>x</mi></mrow></msqrt><mo>=</mo><mi>x</mi><mo>−</mo><mn>2</mn></math> ⇒ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><msup><mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo></mrow></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>4</mn></math> ⇒ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mn>4</mn></math> (เพราะ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi><mo>≥</mo><mn>0</mn></math>) ได้จุดตัด <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>(</mo><mn>4</mn><mo>,</mo><mn>2</mn><mo>)</mo></mrow></math> และตัดแกน x ที่ <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>)</mo></mrow></math> กับ <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>(</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo>)</mo></mrow></math></p>
+                <p><strong>(ก) เทียบ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi></math>:</strong> ขอบขวาคือ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mi>y</mi><mo>+</mo><mn>2</mn></math>, ขอบซ้ายคือ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><msup><mrow><mi>y</mi></mrow><mrow><mn>2</mn></mrow></msup></math> สำหรับ <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn><mo>≤</mo><mi>y</mi><mo>≤</mo><mn>2</mn></math>:</p>
+                <div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mtext>Area</mtext><mo>=</mo><mrow><msubsup><mo largeop="true">∫</mo><mrow><mn>0</mn></mrow><mrow><mn>2</mn></mrow></msubsup><mrow><mo>(</mo><mi>y</mi><mo>+</mo><mn>2</mn><mo>−</mo><msup><mrow><mi>y</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>)</mo></mrow><mspace width="0.22em"/><mi>d</mi><mi>y</mi></mrow><mo>=</mo><mrow><msubsup><mrow><mo>[</mo><mfrac><mrow><msup><mrow><mi>y</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><mn>2</mn><mi>y</mi><mo>−</mo><mfrac><mrow><msup><mrow><mi>y</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow><mrow><mn>3</mn></mrow></mfrac><mo>]</mo></mrow><mrow><mn>0</mn></mrow><mrow><mn>2</mn></mrow></msubsup></mrow><mo>=</mo><mn>2</mn><mo>+</mo><mn>4</mn><mo>−</mo><mfrac><mrow><mn>8</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>10</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math></div>
+                <p><strong>(ข) ตรวจคำตอบเทียบ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math>:</strong> แบ่งที่ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mn>2</mn></math>:</p>
+                <div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mtext>Area</mtext><mo>=</mo><mrow><msubsup><mo largeop="true">∫</mo><mrow><mn>0</mn></mrow><mrow><mn>2</mn></mrow></msubsup><msqrt><mrow><mi>x</mi></mrow></msqrt><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow><mo>+</mo><mrow><msubsup><mo largeop="true">∫</mo><mrow><mn>2</mn></mrow><mrow><mn>4</mn></mrow></msubsup><mrow><mo>(</mo><msqrt><mrow><mi>x</mi></mrow></msqrt><mo>−</mo><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mo>)</mo></mrow><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow></math></div>
+                <div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mo>=</mo><mrow><msubsup><mrow><mo>[</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac><msup><mrow><mi>x</mi></mrow><mrow><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup><mo>]</mo></mrow><mrow><mn>0</mn></mrow><mrow><mn>4</mn></mrow></msubsup></mrow><mo>−</mo><mrow><msubsup><mrow><mo>[</mo><mfrac><mrow><msup><mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo></mrow></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>]</mo></mrow><mrow><mn>2</mn></mrow><mrow><mn>4</mn></mrow></msubsup></mrow><mo>=</mo><mfrac><mrow><mn>16</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>−</mo><mn>2</mn><mo>=</mo><mfrac><mrow><mn>10</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math></div>
+            
+            <div class="ans-box"><strong>คำตอบ:</strong> <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mn>10</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math> ตารางหน่วย (ตรงกันทั้งสองวิธี)</div>
+          </div>
+        </div>
+        
+        <div class="sol-card">
+          <div class="sol-head">
+            <div class="sol-head-left">
+              <span class="sol-num">ข้อ 11</span>
+              <span class="badge badge-TUTORIAL">TUTORIAL</span>
+            </div>
+            <span class="sol-src">โจทย์ติวเพิ่มเติม: กำลังสองสมบูรณ์ & เศษส่วนย่อยซ้ำ · 10 คะแนน</span>
+          </div>
+          <div class="sol-prompt">
+            <div style="flex:1">
+                <p><strong>(ข้อละ 5 คะแนน)</strong> จงหา</p>
+                <p class="subq-row">
+                  <span>(ก) <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo largeop="true">∫</mo><mfrac><mrow><mrow><mn>2</mn><mi>x</mi><mo>+</mo><mn>5</mn></mrow></mrow><mrow><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>5</mn></mrow></mrow></mfrac><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow></math></span>
+                  <span>(ข) <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo largeop="true">∫</mo><mfrac><mrow><mrow><mi>x</mi><mo>+</mo><mn>3</mn></mrow></mrow><mrow><mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><msup><mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mrow><mrow><mn>2</mn></mrow></msup></mrow></mrow></mfrac><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow></math></span>
+                </p>
+            </div>
+          </div>
+          <div class="sol-tech">เทคนิคที่ใช้: (ก) จัดตัวเศษเป็นอนุพันธ์ตัวส่วน + กำลังสองสมบูรณ์ &nbsp;·&nbsp; (ข) เศษส่วนย่อยกรณีตัวประกอบซ้ำ</div>
+          <div class="sol-body">
+            
+                <p><strong>(ก)</strong> สังเกต <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mi>d</mi></mrow><mrow><mrow><mi>d</mi><mi>x</mi></mrow></mrow></mfrac><mrow><mo>(</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>5</mn><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>2</mn></math> และ <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>5</mn><mo>=</mo><msup><mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mrow><mn>2</mn></mrow><mrow><mn>2</mn></mrow></msup></math></p>
+                <div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo largeop="true">∫</mo><mfrac><mrow><mrow><mn>2</mn><mi>x</mi><mo>+</mo><mn>5</mn></mrow></mrow><mrow><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>5</mn></mrow></mrow></mfrac><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow><mo>=</mo><mrow><mo largeop="true">∫</mo><mfrac><mrow><mrow><mn>2</mn><mi>x</mi><mo>+</mo><mn>2</mn></mrow></mrow><mrow><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>5</mn></mrow></mrow></mfrac><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow><mo>+</mo><mn>3</mn><mrow><mo largeop="true">∫</mo><mfrac><mrow><mrow><mi>d</mi><mi>x</mi></mrow></mrow><mrow><mrow><msup><mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mrow><mn>2</mn></mrow><mrow><mn>2</mn></mrow></msup></mrow></mrow></mfrac></mrow></math></div>
+                <div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mo>=</mo><mrow><mi mathvariant="normal">ln</mi><mspace width="0.12em"/><mrow><mo>(</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>5</mn><mo>)</mo></mrow></mrow><mo>+</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mrow><mi mathvariant="normal">tan</mi></mrow><mrow><mrow><mo>−</mo><mn>1</mn></mrow></mrow></msup><mrow><mo>(</mo><mfrac><mrow><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow><mo>+</mo><mi>C</mi></math></div>
+                <p><strong>(ข)</strong> ตั้งเศษส่วนย่อยสำหรับตัวประกอบซ้ำ <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mrow><mrow><mn>2</mn></mrow></msup></math>:</p>
+                <div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><mrow><mrow><mi>x</mi><mo>+</mo><mn>3</mn></mrow></mrow><mrow><mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><msup><mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mrow><mrow><mn>2</mn></mrow></msup></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>A</mi></mrow><mrow><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>B</mi></mrow><mrow><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>C</mi></mrow><mrow><msup><mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac></math></div>
+                <p>คูณตลอดแล้วเทียบค่า: แทน <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mn>1</mn></math> ⇒ <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>4</mn><mo>=</mo><mn>4</mn><mi>A</mi><mtext> ⇒ </mtext><mi>A</mi><mo>=</mo><mn>1</mn></math>; แทน <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mo>−</mo><mn>1</mn></math> ⇒ <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn><mo>=</mo><mo>−</mo><mn>2</mn><mi>C</mi><mtext> ⇒ </mtext><mi>C</mi><mo>=</mo><mo>−</mo><mn>1</mn></math>; แทน <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mn>0</mn></math> ⇒ <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>−</mo><mn>3</mn><mo>=</mo><mo>−</mo><mi>A</mi><mo>+</mo><mi>B</mi><mo>+</mo><mi>C</mi><mtext> ⇒ </mtext><mi>B</mi><mo>=</mo><mo>−</mo><mn>1</mn></math></p>
+                <div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo largeop="true">∫</mo><mrow><mo>(</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mo>)</mo></mrow><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow><mo>=</mo><mrow><mi mathvariant="normal">ln</mi><mspace width="0.12em"/><mrow><mo>|</mo><mfrac><mrow><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mrow><mrow><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mrow></mfrac><mo>|</mo></mrow></mrow><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mrow></mfrac><mo>+</mo><mi>C</mi></math></div>
+            
+            <div class="ans-box"><strong>คำตอบ:</strong> (ก) <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">ln</mi><mspace width="0.12em"/><mrow><mo>(</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>5</mn><mo>)</mo></mrow></mrow><mo>+</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mrow><mi mathvariant="normal">tan</mi></mrow><mrow><mrow><mo>−</mo><mn>1</mn></mrow></mrow></msup><mrow><mo>(</mo><mfrac><mrow><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow><mo>+</mo><mi>C</mi></math> &nbsp;·&nbsp; (ข) <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">ln</mi><mspace width="0.12em"/><mrow><mo>|</mo><mfrac><mrow><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mrow><mrow><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mrow></mfrac><mo>|</mo></mrow></mrow><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mrow></mfrac><mo>+</mo><mi>C</mi></math></div>
+          </div>
+        </div>
+        
+        <div class="sol-card">
+          <div class="sol-head">
+            <div class="sol-head-left">
+              <span class="sol-num">ข้อ 12</span>
+              <span class="badge badge-TUTORIAL">TUTORIAL</span>
+            </div>
+            <span class="sol-src">โจทย์ติวเพิ่มเติม แนวจารย์ฝากมา [T-1] ระดับข้อสอบจริง · 10 คะแนน</span>
+          </div>
+          <div class="sol-prompt">
+            <div style="flex:1">
+                <p>ให้ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>R</mi></math> เป็นบริเวณที่ปิดล้อมด้วยเส้นตรง <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mn>0</mn></math> (ด้านซ้าย), <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mn>2</mn></math> (ด้านขวา), แกน <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math> (ด้านล่าง) และขอบบนประกอบด้วยเส้นตรง <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi><mo>=</mo><mn>2</mn><mo>−</mo><mi>x</mi></math> (<math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>1</mn></math>) กับเส้นโค้ง <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi><mo>=</mo><msup><mrow><mi>e</mi></mrow><mrow><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mrow></msup></math> (<math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>2</mn></math>)</p>
+                <p>(ก) หาพื้นที่ของ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>R</mi></math> โดยอินทิเกรตเทียบ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math> (5 คะแนน)</p>
+                <p>(ข) เขียนพื้นที่ของ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>R</mi></math> ในรูปอินทิกรัลเทียบ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi></math> และตรวจคำตอบ (5 คะแนน)</p>
+            </div>
+          </div>
+          <div class="sol-tech">เทคนิคที่ใช้: ตั้งอินทิกรัล 2 แกนแบบมีแถบแยก 2 ชิ้น (②L และ ②R) คล้าย [T-1]</div>
+          <div class="sol-body">
+            
+                <div style="display:flex; gap:10px; justify-content:center; margin:6px 0;"><svg viewBox="0 0 270 195" width="270" height="195" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Leelawadee UI', Tahoma, sans-serif;"><rect x="0" y="0" width="270" height="195" rx="6" fill="#f8fafc" stroke="#cbd5e1"/><text x="135.0" y="13" font-size="9.5" font-weight="700" fill="#1e293b" text-anchor="middle">ตามแกน x ([0, 1] + [1, 2])</text><path d="M67.9,150.4 L138.7,150.4 L138.7,109.0 L67.9,67.7 Z" fill="#38bdf8" fill-opacity="0.32"/><path d="M138.7,150.4 L209.5,150.4 L209.5,38.0 L205.8,43.8 L202.1,49.2 L198.3,54.4 L194.6,59.3 L190.9,64.0 L187.1,68.4 L183.4,72.6 L179.7,76.6 L176.0,80.4 L172.2,84.0 L168.5,87.4 L164.8,90.6 L161.1,93.7 L157.3,96.6 L153.6,99.4 L149.9,102.0 L146.1,104.5 L142.4,106.8 L138.7,109.0 Z" fill="#4ade80" fill-opacity="0.32"/><line x1="36.0" y1="150.4" x2="252.0" y2="150.4" stroke="#334155" stroke-width="1.2"/>
+<line x1="67.9" y1="169.0" x2="67.9" y2="16.0" stroke="#334155" stroke-width="1.2"/>
+<polygon points="252.0,150.4 247.0,147.6 247.0,153.2" fill="#334155"/>
+<polygon points="67.9,16.0 65.1,21.0 70.7,21.0" fill="#334155"/>
+<text x="250.0" y="145.4" font-size="9" fill="#334155" font-style="italic">x</text>
+<text x="72.9" y="22.0" font-size="9" fill="#334155" font-style="italic">y</text>
+<line x1="138.7" y1="147.4" x2="138.7" y2="153.4" stroke="#475569" stroke-width="1"/>
+<text x="138.7" y="162.4" font-size="8.5" fill="#475569" text-anchor="middle">1</text>
+<line x1="209.5" y1="147.4" x2="209.5" y2="153.4" stroke="#475569" stroke-width="1"/>
+<text x="209.5" y="162.4" font-size="8.5" fill="#475569" text-anchor="middle">2</text>
+<line x1="64.9" y1="109.0" x2="70.9" y2="109.0" stroke="#475569" stroke-width="1"/>
+<text x="61.9" y="112.0" font-size="8.5" fill="#475569" text-anchor="end">1</text>
+<line x1="64.9" y1="67.7" x2="70.9" y2="67.7" stroke="#475569" stroke-width="1"/>
+<text x="61.9" y="70.7" font-size="8.5" fill="#475569" text-anchor="end">2</text><line x1="138.7" y1="150.4" x2="138.7" y2="109.0" stroke="#0284c7" stroke-width="1" stroke-dasharray="3,2"/><line x1="209.5" y1="150.4" x2="209.5" y2="38.0" stroke="#475569" stroke-width="1.2" stroke-dasharray="3,2"/><polyline points="53.7,59.4 62.3,64.4 70.9,69.5 79.5,74.5 88.1,79.5 96.7,84.5 105.3,89.5 113.9,94.6 122.5,99.6 131.1,104.6 139.7,109.6 148.3,114.7 156.9,119.7 165.5,124.7 174.1,129.7" fill="none" stroke="#dc2626" stroke-width="1.5"/><polyline points="103.3,125.3 107.3,123.8 111.3,122.3 115.4,120.6 119.4,118.9 123.4,117.1 127.5,115.1 131.5,113.0 135.5,110.9 139.5,108.5 143.6,106.1 147.6,103.5 151.6,100.7 155.7,97.8 159.7,94.8 163.7,91.5 167.7,88.1 171.8,84.4 175.8,80.5 179.8,76.5 183.9,72.1 187.9,67.6 191.9,62.7 196.0,57.6 200.0,52.1 204.0,46.4 208.0,40.3 212.1,33.8 216.1,27.0 220.1,19.8" fill="none" stroke="#2563eb" stroke-width="1.6"/><circle cx="138.7" cy="109.0" r="2.7" fill="#0f172a"/><text x="138.7" y="101.0" font-size="8.5" font-weight="600" fill="#0f172a" text-anchor="middle">(1,1)</text><circle cx="209.5" cy="38.0" r="2.7" fill="#0f172a"/><text x="213.5" y="41.0" font-size="8.5" font-weight="600" fill="#0f172a" text-anchor="start">(2,e)</text></svg><svg viewBox="0 0 270 195" width="270" height="195" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Leelawadee UI', Tahoma, sans-serif;"><rect x="0" y="0" width="270" height="195" rx="6" fill="#f8fafc" stroke="#cbd5e1"/><text x="135.0" y="13" font-size="9.5" font-weight="700" fill="#1e293b" text-anchor="middle">ตามแกน y (①[0,1] ②[1,2] ③[2,e])</text><path d="M67.9,150.4 L209.5,150.4 L209.5,109.0 L67.9,109.0 Z" fill="#38bdf8" fill-opacity="0.38"/><path d="M67.9,109.0 L138.7,109.0 L67.9,67.7 Z" fill="#fb7185" fill-opacity="0.38"/><path d="M138.7,109.0 L143.6,106.1 L148.1,103.1 L152.4,100.2 L156.5,97.2 L160.3,94.3 L163.9,91.3 L167.4,88.4 L170.7,85.4 L173.8,82.5 L176.9,79.5 L179.8,76.6 L182.5,73.6 L185.2,70.6 L187.8,67.7 L209.5,67.7 L209.5,109.0 Z" fill="#fb7185" fill-opacity="0.38"/><path d="M187.8,67.7 L189.6,65.6 L191.3,63.4 L193.0,61.3 L194.7,59.2 L196.3,57.1 L197.9,55.0 L199.5,52.8 L201.0,50.7 L202.5,48.6 L203.9,46.5 L205.4,44.4 L206.8,42.2 L208.2,40.1 L209.5,38.0 L209.5,38.0 L209.5,67.7 Z" fill="#facc15" fill-opacity="0.42"/><line x1="36.0" y1="150.4" x2="252.0" y2="150.4" stroke="#334155" stroke-width="1.2"/>
+<line x1="67.9" y1="169.0" x2="67.9" y2="16.0" stroke="#334155" stroke-width="1.2"/>
+<polygon points="252.0,150.4 247.0,147.6 247.0,153.2" fill="#334155"/>
+<polygon points="67.9,16.0 65.1,21.0 70.7,21.0" fill="#334155"/>
+<text x="250.0" y="145.4" font-size="9" fill="#334155" font-style="italic">x</text>
+<text x="72.9" y="22.0" font-size="9" fill="#334155" font-style="italic">y</text>
+<line x1="138.7" y1="147.4" x2="138.7" y2="153.4" stroke="#475569" stroke-width="1"/>
+<text x="138.7" y="162.4" font-size="8.5" fill="#475569" text-anchor="middle">1</text>
+<line x1="209.5" y1="147.4" x2="209.5" y2="153.4" stroke="#475569" stroke-width="1"/>
+<text x="209.5" y="162.4" font-size="8.5" fill="#475569" text-anchor="middle">2</text>
+<line x1="64.9" y1="109.0" x2="70.9" y2="109.0" stroke="#475569" stroke-width="1"/>
+<text x="61.9" y="112.0" font-size="8.5" fill="#475569" text-anchor="end">1</text>
+<line x1="64.9" y1="67.7" x2="70.9" y2="67.7" stroke="#475569" stroke-width="1"/>
+<text x="61.9" y="70.7" font-size="8.5" fill="#475569" text-anchor="end">2</text><line x1="67.9" y1="109.0" x2="209.5" y2="109.0" stroke="#0369a1" stroke-width="0.9" stroke-dasharray="3,2"/><line x1="67.9" y1="67.7" x2="209.5" y2="67.7" stroke="#be123c" stroke-width="0.9" stroke-dasharray="3,2"/><line x1="209.5" y1="150.4" x2="209.5" y2="38.0" stroke="#475569" stroke-width="1.2" stroke-dasharray="3,2"/><polyline points="53.7,59.4 62.3,64.4 70.9,69.5 79.5,74.5 88.1,79.5 96.7,84.5 105.3,89.5 113.9,94.6 122.5,99.6 131.1,104.6 139.7,109.6 148.3,114.7 156.9,119.7 165.5,124.7 174.1,129.7" fill="none" stroke="#dc2626" stroke-width="1.5"/><polyline points="103.3,125.3 107.3,123.8 111.3,122.3 115.4,120.6 119.4,118.9 123.4,117.1 127.5,115.1 131.5,113.0 135.5,110.9 139.5,108.5 143.6,106.1 147.6,103.5 151.6,100.7 155.7,97.8 159.7,94.8 163.7,91.5 167.7,88.1 171.8,84.4 175.8,80.5 179.8,76.5 183.9,72.1 187.9,67.6 191.9,62.7 196.0,57.6 200.0,52.1 204.0,46.4 208.0,40.3 212.1,33.8 216.1,27.0 220.1,19.8" fill="none" stroke="#2563eb" stroke-width="1.6"/><text x="125" y="148" font-size="9" font-weight="700" fill="#0369a1">①</text><text x="72" y="106" font-size="8.5" font-weight="700" fill="#be123c">②L</text><text x="172" y="106" font-size="8.5" font-weight="700" fill="#be123c">②R</text><text x="184" y="64" font-size="9" font-weight="700" fill="#a16207">③</text><circle cx="209.5" cy="38.0" r="2.7" fill="#0f172a"/><text x="213.5" y="41.0" font-size="8.5" font-weight="600" fill="#0f172a" text-anchor="start">(2,e)</text></svg></div>
+                <p><strong>(ก) เทียบ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math>:</strong> ขอบบนเปลี่ยนสูตรที่ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mn>1</mn></math>:</p>
+                <div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mtext>Area</mtext><mo>=</mo><mrow><msubsup><mo largeop="true">∫</mo><mrow><mn>0</mn></mrow><mrow><mn>1</mn></mrow></msubsup><mrow><mo>(</mo><mn>2</mn><mo>−</mo><mi>x</mi><mo>)</mo></mrow><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow><mo>+</mo><mrow><msubsup><mo largeop="true">∫</mo><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msubsup><msup><mrow><mi>e</mi></mrow><mrow><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mrow></msup><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow><mo>=</mo><mrow><msubsup><mrow><mo>[</mo><mn>2</mn><mi>x</mi><mo>−</mo><mfrac><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>]</mo></mrow><mrow><mn>0</mn></mrow><mrow><mn>1</mn></mrow></msubsup></mrow><mo>+</mo><mrow><msubsup><mrow><mo>[</mo><msup><mrow><mi>e</mi></mrow><mrow><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mrow></msup><mo>]</mo></mrow><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msubsup></mrow><mo>=</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><mrow><mo>(</mo><mi>e</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><mi>e</mi><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math></div>
+                <p><strong>(ข) เทียบ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi></math>:</strong> แปลงขอบเป็น <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mn>2</mn><mo>−</mo><mi>y</mi></math> และ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mn>1</mn><mo>+</mo><mrow><mi mathvariant="normal">ln</mi><mspace width="0.12em"/><mi>y</mi></mrow></math> แบ่งเป็น 3 แถบ: ① <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>]</mo></mrow></math> กว้างเต็ม <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn></math>; ② <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>]</mo></mrow></math> แบ่งซ้าย-ขวา; ③ <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>[</mo><mn>2</mn><mo>,</mo><mi>e</mi><mo>]</mo></mrow></math>:</p>
+                <div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mtext>Area</mtext><mo>=</mo><mrow><msubsup><mo largeop="true">∫</mo><mrow><mn>0</mn></mrow><mrow><mn>1</mn></mrow></msubsup><mn>2</mn><mspace width="0.22em"/><mi>d</mi><mi>y</mi></mrow><mo>+</mo><mrow><msubsup><mo largeop="true">∫</mo><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msubsup><mrow><mo>[</mo><mrow><mo>(</mo><mn>2</mn><mo>−</mo><mi>y</mi><mo>)</mo></mrow><mo>+</mo><mrow><mo>(</mo><mn>2</mn><mo>−</mo><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mrow><mi mathvariant="normal">ln</mi><mspace width="0.12em"/><mi>y</mi></mrow><mo>)</mo></mrow><mo>)</mo></mrow><mo>]</mo></mrow><mspace width="0.22em"/><mi>d</mi><mi>y</mi></mrow><mo>+</mo><mrow><msubsup><mo largeop="true">∫</mo><mrow><mn>2</mn></mrow><mrow><mi>e</mi></mrow></msubsup><mrow><mo>(</mo><mn>2</mn><mo>−</mo><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mrow><mi mathvariant="normal">ln</mi><mspace width="0.12em"/><mi>y</mi></mrow><mo>)</mo></mrow><mo>)</mo></mrow><mspace width="0.22em"/><mi>d</mi><mi>y</mi></mrow></math></div>
+                <div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mo>=</mo><mn>2</mn><mo>+</mo><mrow><msubsup><mo largeop="true">∫</mo><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msubsup><mrow><mo>(</mo><mn>3</mn><mo>−</mo><mi>y</mi><mo>)</mo></mrow><mspace width="0.22em"/><mi>d</mi><mi>y</mi></mrow><mo>+</mo><mrow><msubsup><mo largeop="true">∫</mo><mrow><mn>2</mn></mrow><mrow><mi>e</mi></mrow></msubsup><mn>1</mn><mspace width="0.22em"/><mi>d</mi><mi>y</mi></mrow><mo>−</mo><mrow><msubsup><mo largeop="true">∫</mo><mrow><mn>1</mn></mrow><mrow><mi>e</mi></mrow></msubsup><mrow><mi mathvariant="normal">ln</mi><mspace width="0.12em"/><mi>y</mi></mrow><mspace width="0.22em"/><mi>d</mi><mi>y</mi></mrow><mo>=</mo><mn>2</mn><mo>+</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><mrow><mo>(</mo><mi>e</mi><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mo>−</mo><mrow><msubsup><mrow><mo>[</mo><mi>y</mi><mrow><mi mathvariant="normal">ln</mi><mspace width="0.12em"/><mi>y</mi></mrow><mo>−</mo><mi>y</mi><mo>]</mo></mrow><mrow><mn>1</mn></mrow><mrow><mi>e</mi></mrow></msubsup></mrow><mo>=</mo><mi>e</mi><mo>+</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>−</mo><mn>1</mn><mo>=</mo><mi>e</mi><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math></div>
+            
+            <div class="ans-box"><strong>คำตอบ:</strong> <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>e</mi><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math> (≈ 3.2183 ตารางหน่วย)</div>
+          </div>
+        </div>
+        
+</body>
+</html>

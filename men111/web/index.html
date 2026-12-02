@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEN111 Visual Cram — สรุปสไลด์เตรียมสอบ 6 ชั่วโมง</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>MEN111 Visual Study</h1>
+        <p>สรุปสไลด์ต่อสไลด์ (ข้าม Metals แล้ว)</p>
+      </div>
+
+      <div class="timer-box">
+        <div>
+          <div class="timer-label">จับเวลาอ่าน 6 ชั่วโมง</div>
+          <div class="timer-display" id="timerDisplay">06:00:00</div>
+        </div>
+        <div style="display:flex; gap:4px;">
+          <button class="btn" id="timerToggleBtn">เริ่ม</button>
+          <button class="btn" id="timerResetBtn" title="รีเซ็ต">↺</button>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div style="display:flex; justify-content:space-between;">
+          <span>ความคืบหน้าทั้งหมด</span>
+          <strong id="progressText">0 / 0</strong>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+
+      <div class="chapter-list" id="chapterList"></div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <input type="search" id="searchInput" class="search-input" placeholder="ค้นหาคำสำคัญ เช่น Sintering, Martensite, Tg, Isostress..." />
+        <div class="filters">
+          <button class="btn active" data-filter="all">ทั้งหมด</button>
+          <button class="btn" data-filter="hot">🔥 ออกสอบบ่อย</button>
+          <button class="btn" data-filter="unread">ยังไม่อ่าน</button>
+          <button class="btn" id="themeToggle">🌙 โหมดมืด</button>
+        </div>
+      </div>
+
+      <div class="chapter-header" id="chapterHeader"></div>
+      <div class="slides-grid" id="slidesGrid"></div>
+    </main>
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose">×</button>
+    <img id="lightboxImg" src="" alt="Slide zoom" />
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    const state = {
+      chapterId: CHAPTERS[0].id,
+      filter: "all",
+      query: "",
+      done: JSON.parse(localStorage.getItem("men111_done") || "{}"),
+      theme: localStorage.getItem("men111_theme") || "light",
+      secondsLeft: parseInt(localStorage.getItem("men111_timer") || String(6 * 3600), 10),
+      timerRunning: false,
+      timerInterval: null
+    };
+
+    if (state.theme === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+
+    const $ = (id) => document.getElementById(id);
+
+    function saveDone() {
+      localStorage.setItem("men111_done", JSON.stringify(state.done));
+    }
+
+    function updateTimerUI() {
+      const h = Math.floor(state.secondsLeft / 3600);
+      const m = Math.floor((state.secondsLeft % 3600) / 60);
+      const s = state.secondsLeft % 60;
+      $("timerDisplay").textContent = [h, m, s].map(v => String(v).padStart(2, "0")).join(":");
+      localStorage.setItem("men111_timer", String(state.secondsLeft));
+    }
+
+    $("timerToggleBtn").addEventListener("click", () => {
+      if (state.timerRunning) {
+        clearInterval(state.timerInterval);
+        state.timerRunning = false;
+        $("timerToggleBtn").textContent = "เริ่ม";
+      } else {
+        state.timerRunning = true;
+        $("timerToggleBtn").textContent = "พัก";
+        state.timerInterval = setInterval(() => {
+          if (state.secondsLeft > 0) {
+            state.secondsLeft--;
+            updateTimerUI();
+          }
+        }, 1000);
+      }
+    });
+
+    $("timerResetBtn").addEventListener("click", () => {
+      clearInterval(state.timerInterval);
+      state.timerRunning = false;
+      state.secondsLeft = 6 * 3600;
+      $("timerToggleBtn").textContent = "เริ่ม";
+      updateTimerUI();
+    });
+
+    $("themeToggle").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      if (state.theme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+        $("themeToggle").textContent = "☀️ โหมดสว่าง";
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+        $("themeToggle").textContent = "🌙 โหมดมืด";
+      }
+      localStorage.setItem("men111_theme", state.theme);
+    });
+    if (state.theme === "dark") $("themeToggle").textContent = "☀️ โหมดสว่าง";
+
+    function renderSidebar() {
+      let totalSlides = 0;
+      let totalDone = 0;
+
+      const listEl = $("chapterList");
+      listEl.innerHTML = "";
+
+      CHAPTERS.forEach((ch) => {
+        const chTotal = ch.slides.length;
+        const chDone = ch.slides.filter((_, idx) => state.done[`${ch.id}_${idx}`]).length;
+        totalSlides += chTotal;
+        totalDone += chDone;
+
+        const btn = document.createElement("button");
+        btn.className = "chapter-btn" + (ch.id === state.chapterId ? " active" : "");
+        btn.innerHTML = `
+          <div class="chapter-title">
+            <span>${ch.shortTitle}</span>
+            <span style="font-size:0.75rem; color:var(--text-muted)">${chDone}/${chTotal}</span>
+          </div>
+          <div class="chapter-meta">${ch.timeBudget} · ${ch.totalPages} สไลด์</div>
+        `;
+        btn.addEventListener("click", () => {
+          state.chapterId = ch.id;
+          state.query = "";
+          $("searchInput").value = "";
+          renderAll();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        listEl.appendChild(btn);
+      });
+
+      $("progressText").textContent = `${totalDone} / ${totalSlides} กลุ่มสไลด์`;
+      const pct = totalSlides ? Math.round((totalDone / totalSlides) * 100) : 0;
+      $("progressFill").style.width = `${pct}%`;
+    }
+
+    function renderMain() {
+      const q = state.query.trim().toLowerCase();
+      const ch = CHAPTERS.find((c) => c.id === state.chapterId);
+
+      if (q) {
+        $("chapterHeader").innerHTML = `
+          <h2>ผลการค้นหา: "${q}"</h2>
+          <p>ค้นหาจากทุกบท (ล้างช่องค้นหาเพื่อกลับไปดูทีละบท)</p>
+        `;
+      } else {
+        $("chapterHeader").innerHTML = `
+          <h2>${ch.title}</h2>
+          <p>${ch.subtitle} · แนะนำเวลา: <strong>${ch.timeBudget}</strong></p>
+        `;
+      }
+
+      const items = [];
+      const sourceChapters = q ? CHAPTERS : [ch];
+
+      sourceChapters.forEach((c) => {
+        c.slides.forEach((s, idx) => {
+          const key = `${c.id}_${idx}`;
+          const isDone = !!state.done[key];
+          if (state.filter === "hot" && !s.hot) return;
+          if (state.filter === "unread" && isDone) return;
+
+          if (q) {
+            const hay = [s.title, ...(s.points || []), s.hook || ""].join(" ").toLowerCase();
+            if (!hay.includes(q)) return;
+          }
+          items.push({ chapter: c, slide: s, idx, key, isDone });
+        });
+      });
+
+      const grid = $("slidesGrid");
+      grid.innerHTML = "";
+
+      if (items.length === 0) {
+        grid.innerHTML = `<div style="padding:40px; text-align:center; color:var(--text-muted);">ไม่พบสไลด์ที่ตรงกับตัวกรองนี้</div>`;
+        return;
+      }
+
+      items.forEach(({ chapter, slide, key, isDone }) => {
+        const card = document.createElement("article");
+        card.className = "slide-card" + (isDone ? " done" : "");
+
+        const imgNum = String(slide.page).padStart(2, "0");
+        const imgSrc = `slides/${chapter.folder}/slide_${imgNum}.jpg`;
+
+        const badgesHtml = [
+          slide.hot ? `<span class="badge hot">🔥 ออกสอบบ่อย</span>` : "",
+          slide.formula ? `<span class="badge formula">📝 สูตรคำนวณ</span>` : "",
+          slide.note ? `<span class="badge note">✏️ โน้ตในห้อง</span>` : ""
+        ].join("");
+
+        const pointsHtml = (slide.points || []).map((p) => `<li>${p}</li>`).join("");
+        const hookHtml = slide.hook ? `<div class="memory-hook"><strong>💡 จำง่าย:</strong> ${slide.hook}</div>` : "";
+        const pageLabel = slide.pageEnd && slide.pageEnd !== slide.page ? `Slide ${slide.page}–${slide.pageEnd}` : `Slide ${slide.page}`;
+
+        card.innerHTML = `
+          <div class="slide-img-wrap" data-src="${imgSrc}">
+            <img src="${imgSrc}" alt="${slide.title}" loading="lazy" />
+            <span class="slide-num-pill">${q ? chapter.shortTitle + " · " : ""}${pageLabel}</span>
+            <span class="zoom-hint">คลิกเพื่อขยาย</span>
+          </div>
+          <div class="slide-body">
+            <div>
+              <div class="slide-top">
+                <h3 class="slide-title">${slide.title}</h3>
+              </div>
+              <div class="badges">${badgesHtml}</div>
+              <ul class="slide-points">${pointsHtml}</ul>
+              ${hookHtml}
+            </div>
+            <div class="slide-footer">
+              <span style="color:var(--text-muted)">${pageLabel}</span>
+              <button class="done-toggle ${isDone ? "checked" : ""}" data-key="${key}">
+                ${isDone ? "✓ อ่านแล้ว" : "ทำเครื่องหมายว่าอ่านแล้ว"}
+              </button>
+            </div>
+          </div>
+        `;
+
+        card.querySelector(".slide-img-wrap").addEventListener("click", () => {
+          $("lightboxImg").src = imgSrc;
+          $("lightbox").classList.add("open");
+        });
+
+        card.querySelector(".done-toggle").addEventListener("click", () => {
+          state.done[key] = !state.done[key];
+          saveDone();
+          renderAll();
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    function renderAll() {
+      renderSidebar();
+      renderMain();
+    }
+
+    document.querySelectorAll("[data-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-filter]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.filter = btn.getAttribute("data-filter");
+        renderMain();
+      });
+    });
+
+    $("searchInput").addEventListener("input", (e) => {
+      state.query = e.target.value;
+      renderMain();
+    });
+
+    $("lightboxClose").addEventListener("click", () => $("lightbox").classList.remove("open"));
+    $("lightbox").addEventListener("click", (e) => {
+      if (e.target === $("lightbox")) $("lightbox").classList.remove("open");
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") $("lightbox").classList.remove("open");
+    });
+
+    updateTimerUI();
+    renderAll();
+  </script>
+</body>
+</html>

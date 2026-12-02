@@ -1,0 +1,953 @@
+const CHAPTERS = [
+  {
+    id: "ch04",
+    folder: "04",
+    shortTitle: "ชม.1 · Corrosion & Mfg",
+    title: "Chapter 9: Corrosion & Manufacturing Processes",
+    subtitle: "การกัดกร่อน 7 รูปแบบ, วิธีป้องกัน, กระบวนการผลิตโลหะ และอบชุบความร้อน",
+    timeBudget: "60 นาที (ชม.ที่ 1)",
+    totalPages: 31,
+    slides: [
+      {
+        page: 1, pageEnd: 2,
+        title: "ภาพรวมบทที่ 9 & เป้าหมายการเรียนรู้",
+        points: [
+          "เข้าใจกลไกไฟฟ้าเคมีของการกัดกร่อน และจำแนก 7 รูปแบบจากร่องรอยความเสียหาย",
+          "เปรียบเทียบการขึ้นรูป (Forging, Rolling, Extrusion, Drawing, Casting) และการอบชุบ (Heat treatment)"
+        ],
+        hook: "จำแกนหลัก: Mechanism → Evidence → Process → Performance"
+      },
+      {
+        page: 3,
+        title: "ทำไมโลหะถึงผุกร่อน? (Free Energy)",
+        hot: true,
+        points: [
+          "แร่ธาตุ (Mineral ore) มีพลังงานอิสระต่ำ = เสถียร",
+          "เราใช้พลังงานถลุงให้เป็นโลหะบริสุทธิ์ (พลังงานสูง = ไม่เสถียร)",
+          "เมื่อเจอ O₂ + ความชื้น โลหะจึงพยายามผุกร่อนกลับเป็นออกไซด์ที่เสถียรกว่า"
+        ],
+        hook: "โลหะบริสุทธิ์ = พลังงานสูง ไม่เสถียร → อยากกลับไปเป็นสนิม (พลังงานต่ำ)"
+      },
+      {
+        page: 4,
+        title: "Corrosion Cell ต้องมีครบ 4 องค์ประกอบ",
+        hot: true, note: true,
+        points: [
+          "1. Anode: จ่าย e⁻ (เกิด Oxidation, โลหะละลาย)",
+          "2. Cathode: รับ e⁻ (เกิด Reduction, ผุไม่ได้)",
+          "3. Electrolyte: สารละลายนำไอออน",
+          "4. Metallic Path: ทางเดินอิเล็กตรอน"
+        ],
+        hook: "ขาด 1 ใน 4 อย่าง การกัดกร่อนหยุดทันที! (หลักการป้องกันการกัดกร่อน)"
+      },
+      {
+        page: 5,
+        title: "Anode: ปฏิกิริยา Oxidation (สูญเสียเนื้อโลหะ)",
+        note: true,
+        points: [
+          "M → Mⁿ⁺ + ne⁻ (โลหะเสียอิเล็กตรอน หลุดเป็นไอออนบวกลงอิเล็กโทรไลต์)",
+          "การสูญเสียมวล/เนื้อโลหะ เกิดที่ Anode เท่านั้น"
+        ]
+      },
+      {
+        page: 6,
+        title: "Cathode: ปฏิกิริยา Reduction (ไม่มีการสูญเสียโลหะ)",
+        hot: true, note: true,
+        points: [
+          "สารละลายกรด (pH ต่ำ, เกิดง่าย): 2H⁺ + 2e⁻ → H₂ (เกิดฟองแก๊สไฮโดรเจน)",
+          "สารละลายกลาง/เบส มี O₂ (เกิดยากกว่า): O₂ + 2H₂O + 4e⁻ → 4OH⁻"
+        ],
+        hook: "กรดเกิด H₂, น้ำกลาง/เบสใช้ออกซิเจนเกิด OH⁻"
+      },
+      {
+        page: 7,
+        title: "ตัวอย่าง: สังกะสี (Zn) ละลายในกรด HCl",
+        points: [
+          "Anode: Zn → Zn²⁺ + 2e⁻",
+          "Cathode: 2H⁺ + 2e⁻ → H₂",
+          "รวม: Zn + 2H⁺ → Zn²⁺ + H₂ (Cl⁻ ช่วยดุลประจุ ไม่เข้าสมการสุทธิ)"
+        ]
+      },
+      {
+        page: 8, pageEnd: 9,
+        title: "SHE (0.000 V) & ตาราง Standard Potential (E°)",
+        hot: true, note: true,
+        points: [
+          "SHE: 2H⁺ + 2e⁻ ⇌ H₂ กำหนด E° = 0.000 V (1 bar, 25°C)",
+          "E° บวกมาก (เช่น Au, Pt, Cu) → ชอบรับ e⁻ (เป็น Cathode, ผุยาก)",
+          "E° ลบมาก (เช่น Fe, Zn, Al, Mg) → ชอบจ่าย e⁻ (เป็น Anode, ผุง่าย)"
+        ],
+        hook: "บวกสูง = ผู้ดี (ไม่ผุ), ลบมาก = เสียสละ (ผุก่อน)"
+      },
+      {
+        page: 10,
+        title: "การคำนวณ E°cell (ตัวอย่าง Zn–Cu)",
+        formula: true, note: true,
+        points: [
+          "Cu (+0.34 V) เป็น Cathode (รับ e⁻), Zn (-0.76 V) เป็น Anode (จ่าย e⁻)",
+          "E°cell = E°cathode - E°anode = +0.34 - (-0.76) = +1.10 V",
+          "ถ้า E°cell > 0 แปลว่าปฏิกิริยาเกิดขึ้นได้เอง (Spontaneous)"
+        ],
+        hook: "จำสูตร: E°cell = Cathode - Anode (ไม่ต้องกลับเครื่องหมายซ้ำสอง!)"
+      },
+      {
+        page: 11,
+        title: "ปัจจัย pH, ออกซิเจนละลาย และการไหล",
+        points: [
+          "น้ำที่กำจัด O₂ ออก (Deaerated) จะกัดกร่อนช้าลงมาก",
+          "น้ำไหลเร็ว/กวนแรง → พา O₂ มาที่ผิวเร็วขึ้น → อัตราการกัดกร่อนสูงขึ้น"
+        ]
+      },
+      {
+        page: 12,
+        title: "สนิมเหล็กจากหยดน้ำ (Microscopic Local Cell)",
+        hot: true,
+        points: [
+          "ตรงกลางหยดน้ำ: ขาด O₂ → เป็น Anode (Fe ละลายเป็น Fe²⁺)",
+          "ขอบหยดน้ำ: มี O₂ เยอะ → เป็น Cathode (เกิด OH⁻)",
+          "Fe²⁺ + OH⁻ รวมตัวเป็นสนิมพรุนที่ไม่ปกป้องผิว"
+        ],
+        hook: "ตรงไหนอับ O₂ ตรงนั้นเป็น Anode (ผุเป็นหลุมตรงกลางหยดน้ำ)"
+      },
+      {
+        page: 13,
+        title: "7 รูปแบบการกัดกร่อน (ภาพรวม)",
+        hot: true, note: true,
+        points: [
+          "1. Uniform 2. Galvanic 3. Crevice 4. Pitting 5. Intergranular (ใน Stainless steel) 6. Erosion-corrosion 7. Stress-corrosion cracking (SCC)"
+        ]
+      },
+      {
+        page: 14,
+        title: "1. Uniform Attack (สม่ำเสมอ)",
+        points: [
+          "Anode/Cathode สลับตำแหน่งทั่วผิว → ความหนา t ลดลงสม่ำเสมอ",
+          "ข้อดี: ตรวจสอบง่ายและคำนวณเผื่อความหนา (Corrosion allowance) ได้"
+        ]
+      },
+      {
+        page: 15,
+        title: "2. Galvanic Corrosion (โลหะต่างชนิด)",
+        hot: true,
+        points: [
+          "โลหะ 2 ชนิดต่อกันในอิเล็กโทรไลต์ ตัวที่ Active กว่า (E° ต่ำกว่า) จะเป็น Anode และผุเร็ว",
+          "อันตรายที่สุด: Small Anode + Large Cathode (เช่น น็อตเหล็กยึดแผ่นทองเหลืองใหญ่)"
+        ],
+        hook: "Anode เล็ก + Cathode ใหญ่ = ละลายทะลุเร็วสุด!"
+      },
+      {
+        page: 16,
+        title: "3. Crevice Corrosion (ในช่องแคบ)",
+        note: true,
+        points: [
+          "เกิดในซอกแคบ/ใต้ปะเก็น เพราะ O₂ เข้าไปเติมไม่ได้ → ข้างในเป็น Anode",
+          "Cl⁻ วิ่งเข้าไป + ความเป็นกรด (H⁺) เพิ่มขึ้น → เร่งการละลายของโลหะ"
+        ]
+      },
+      {
+        page: 17,
+        title: "4. Pitting Corrosion (หลุมลึก)",
+        hot: true, note: true,
+        points: [
+          "มักเกิดกับ Stainless steel เมื่อฟิล์ม Passive แตกเฉพาะจุดในสารละลายที่มี Cl⁻",
+          "มวลหายน้อยมาก แต่วิ่งเจาะทะลุลึกอย่างรวดเร็ว (Autocatalytic)"
+        ]
+      },
+      {
+        page: 18,
+        title: "5. Stress-Corrosion Cracking (SCC)",
+        hot: true, note: true,
+        points: [
+          "ต้องเกิดครบ 3 เงื่อนไขพร้อมกัน: 1) แรงดึง (Tensile stress) 2) สภาพแวดล้อมเฉพาะ 3) วัสดุที่ไว",
+          "อันตรายมากเพราะสังเกตยาก: แตกแบบเปราะฉับพลันทั้งที่แรงต่ำกว่า Yield strength"
+        ],
+        hook: "วงกลม 3 วงซ้อนกัน: แรงดึง + สิ่งแวดล้อมเฉพาะ + วัสดุไว = แตกเปราะ"
+      },
+      {
+        page: 19, pageEnd: 20,
+        title: "การป้องกันและ Good Design",
+        points: [
+          "ตัดวงจรเซลล์: เลือกวัสดุ, เคลือบผิว, คุมสิ่งแวดล้อม, ออกแบบดี (Good Design)",
+          "Good Design: เชื่อมต่อเนื่องแทนหมุดย้ำ (กัน Crevice), ใส่ปะเก็นฉนวนคั่นโลหะต่างชนิด, ท่อโค้งมน (กัน Erosion), ก้นถังเอียงระบายน้ำได้"
+        ]
+      },
+      {
+        page: 21,
+        title: "Cathodic Protection (จ่าย e⁻ ให้โลหะ)",
+        hot: true,
+        points: [
+          "Sacrificial Anode: ต่อกับโลหะที่ Active กว่า (เช่น Zn, Mg) ให้สละตัวผุแทน",
+          "Impressed Current: ใช้แหล่งจ่ายไฟ DC ดัน e⁻ เข้าโครงสร้างจาก Anode เฉื่อย"
+        ]
+      },
+      {
+        page: 22, pageEnd: 23,
+        title: "Manufacturing: 7 ตระกูลการผลิต",
+        points: [
+          "Casting (หล่อ), Forming (ขึ้นรูปพลาสติก), Machining (ตัดเฉือน), Joining (เชื่อม/ต่อ), Powder Metallurgy, Additive Mfg (3D Print), Thermal Processing (อบชุบ)"
+        ]
+      },
+      {
+        page: 24,
+        title: "Casting (การหล่อโลหะ)",
+        points: [
+          "Melt → Pour (Pouring basin, Sprue, Runner) → Solidify → Shakeout",
+          "Riser ทำหน้าที่เติมน้ำโลหะเข้าไปชดเชยการหดตัวขณะแข็งตัว"
+        ]
+      },
+      {
+        page: 25,
+        title: "Bulk Forming (Rolling, Forging, Extrusion, Drawing)",
+        note: true,
+        points: [
+          "Rolling (รีด), Forging (ทุบขึ้นรูป เกิด Strain hardening), Extrusion (อัดรีด เหมือนยาสีฟัน), Drawing (ดึงลวด)",
+          "Hot working = แรงน้อย ดัดได้มาก | Cold working = ผิวสวย แข็งแรงขึ้น แต่ใช้แรงสูง"
+        ]
+      },
+      {
+        page: 26,
+        title: "Machining (การตัดเฉือน)",
+        note: true,
+        points: [
+          "กลึง (Turning): ชิ้นงานหมุน มีดอยู่กับที่",
+          "กัด (Milling): ชิ้นงานอยู่กับที่ มีดหมุน",
+          "ตัวแปรหลัก: Cutting speed (V), Feed (f), Depth of cut (d)"
+        ]
+      },
+      {
+        page: 27,
+        title: "Welding (การเชื่อม): FZ vs HAZ",
+        hot: true,
+        points: [
+          "Fusion Zone (FZ): บริเวณที่หลอมละลายและแข็งตัวใหม่เป็นโครงสร้างหล่อ",
+          "Heat-Affected Zone (HAZ): ไม่หลอม แต่ได้รับความร้อนจนเกรนโต/เปลี่ยนเฟส",
+          "การหดตัวหลังเย็นอาจทำให้เกิดความเค้นดึงตกค้างและการบิดตัว"
+        ]
+      },
+      {
+        page: 28,
+        title: "Additive Manufacturing (3D Print โลหะ)",
+        points: [
+          "CAD → Slice เป็นชั้น → Laser หลอมผงทีละชั้น → เอา Support ออก → Post-process",
+          "ทำรูปทรงซับซ้อนได้ แต่ต้องระวังรูพรุน, Anisotropy และความเค้นตกค้าง"
+        ]
+      },
+      {
+        page: 29,
+        title: "Annealing (การอบอ่อน)",
+        points: [
+          "3 ขั้น: Heat → Hold/Soak → Controlled Cool",
+          "ทำให้เกิด Recovery & Recrystallization (เกรนใหม่สมมาตร ลด Dislocation) → ลดความเค้น เพิ่มความเหนียวและความนิ่ม"
+        ]
+      },
+      {
+        page: 30, pageEnd: 31,
+        title: "TTT / CCT Diagram (การเย็นตัวของ Austenite)",
+        hot: true,
+        points: [
+          "เย็นช้า → Ferrite + Pearlite (นิ่ม เหนียว)",
+          "เย็นปานกลาง → Fine Pearlite / Bainite",
+          "เย็นเร็วมาก (เร็วกว่า Critical cooling rate) → Martensite (แข็งมาก แต่เปราะ)"
+        ],
+        hook: "ช้า = Pearlite, กลาง = Bainite, เร็วจัด = Martensite"
+      }
+    ]
+  },
+  {
+    id: "ch06",
+    folder: "06",
+    shortTitle: "ชม.2 · Composite",
+    title: "Composite Materials (วัสดุคอมพอสิท)",
+    subtitle: "กฎการผสม Isostrain/Isostress, เส้นใย, PMC/MMC/CMC, คอนกรีต และไม้",
+    timeBudget: "60 นาที (ชม.ที่ 2)",
+    totalPages: 40,
+    slides: [
+      {
+        page: 1, pageEnd: 2,
+        title: "นิยาม & การแบ่งกลุ่มคอมพอสิท",
+        hot: true,
+        points: [
+          "Composite = Matrix phase (เนื้อพื้น ต่อเนื่องล้อมรอบ) + Dispersed phase (ตัวเสริมแรง)",
+          "แบ่ง 3 กลุ่ม: Particle-reinforced, Fiber-reinforced (ยาว/สั้น, เรียง/สุ่ม), Structural (Laminate/Sandwich)"
+        ]
+      },
+      {
+        page: 3, pageEnd: 5,
+        title: "Particle-Reinforced Composites",
+        points: [
+          "ตัวอย่าง: คอนกรีต (ซีเมนต์ + ทราย/หิน), เครื่องมือตัด (Ni + WC), ผ้าเบรก (ฟีนอลิก + ผงเซรามิก)",
+          "ผงเล็กละเอียดกระจายสม่ำเสมอ → เพิ่มความแข็งแรงและแข็ง (เช่น Ni + ทอเรีย, Al + Al₂O₃)",
+          "Modulus ประเมินจาก Rule of mixtures ตามสัดส่วนปริมาตร Vp"
+        ]
+      },
+      {
+        page: 6,
+        title: "การจัดเรียงเส้นใย: Anisotropic vs Isotropic",
+        hot: true,
+        points: [
+          "เรียงขนานแนวเดียวกัน → Anisotropic (สมบัติขึ้นกับทิศทาง แข็งแรงสุดตามแนวยาว)",
+          "เรียงแบบสุ่ม/อิสระ → Isotropic (แข็งแรงเท่ากันทุกทิศทาง)"
+        ]
+      },
+      {
+        page: 7, pageEnd: 9,
+        title: "แนวยาวขนานเส้นใย: Isostrain & ตัวอย่างคำนวณ",
+        hot: true, formula: true,
+        points: [
+          "ดึงตามแนวยาว: เนื้อพื้นและเส้นใยยืดเท่ากัน (Isostrain: εc = εm = εf)",
+          "สูตร: Ec = Em·Vm + Ef·Vf",
+          "ตัวอย่าง (Slide 9): ใยแก้ว 40% (69 GPa) + เรซิน 60% (3.4 GPa) → Ec = 3.4(0.6) + 69(0.4) = 29.64 GPa"
+        ],
+        hook: "ขนานเส้นใย = Isostrain = คูณบวกกันตรงๆ (EmVm + EfVf)"
+      },
+      {
+        page: 10,
+        title: "แนวขวางตั้งฉากเส้นใย: Isostress",
+        hot: true, formula: true,
+        points: [
+          "แรงตั้งฉาก 90° กับเส้นใย: ความเค้นเท่ากัน (Isostress: σc = σm = σf)",
+          "สูตร: 1/Ec = Vm/Em + Vf/Ef  หรือ  Ec = (Em·Ef) / (Em·Vf + Ef·Vm)"
+        ],
+        hook: "ตั้งฉากเส้นใย = Isostress = บวกแบบส่วนกลับ (เหมือนตัวต้านทานขนาน)"
+      },
+      {
+        page: 11, pageEnd: 12,
+        title: "เฟสเส้นใย 3 กลุ่ม (Whiskers, Fibers, Wires)",
+        points: [
+          "Whiskers: ผลึกเดี่ยวไร้ตำหนิ แข็งแรงสุด แต่แพงมาก (SiC, Al₂O₃, แกรไฟต์)",
+          "Fibers: หลายผลึก/อสัณฐาน ขนาดเล็ก (แก้ว, คาร์บอน, อะรามิด, โบรอน)",
+          "Wires: เส้นลวดขนาดใหญ่กว่า (เหล็กกล้าเสริมยางรถ, Mo, W)"
+        ]
+      },
+      {
+        page: 13,
+        title: "หน้าที่ของเนื้อพื้น (Matrix)",
+        hot: true,
+        points: [
+          "แบ่งเป็น MMC (โลหะ), PMC (พอลิเมอร์), CMC (เซรามิก)",
+          "หน้าที่ 2 ข้อ: 1) ประสานและถ่ายโอนแรงไปยังเส้นใย 2) ป้องกันผิวเส้นใยไม่ให้เสียหาย"
+        ]
+      },
+      {
+        page: 14, pageEnd: 15,
+        title: "PMC: วัสดุเนื้อพื้นพอลิเมอร์",
+        points: [
+          "Thermoset: Polyester ไม่อิ่มตัว, Vinyl ester (ถูก) | Epoxy (แพงกว่า ใช้เชิงพาณิชย์/อากาศยาน)",
+          "Thermoplastic ทนร้อน: Polyimide (~230°C), PEEK, PPS, PEI (ด้านอากาศยาน)"
+        ]
+      },
+      {
+        page: 16, pageEnd: 20,
+        title: "เส้นใยเสริมแรงใน PMC (แก้ว, คาร์บอน, อะรามิด)",
+        hot: true,
+        points: [
+          "ใยแก้ว: หาง่าย ขึ้นรูปง่าย แรงดึงจำเพาะสูง เฉื่อยเคมี → ตัวถังรถ เรือ ท่อ",
+          "ใยคาร์บอน: รักษา Modulus ที่อุณหภูมิสูง ทนชื้น/เคมี (เคลือบอีพอกซีก่อนผลิต) → กีฬา เครื่องบิน จรวด",
+          "อะรามิด (Kevlar/Nomex): แข็งแรงจำเพาะเหนือโลหะ เหนียวดัดโค้งได้ → เสื้อกันกระสุน; ข้อเสีย: แพ้กรดแก่-ด่างแก่"
+        ]
+      },
+      {
+        page: 21, pageEnd: 22,
+        title: "การผลิต PMC: Hand Lay-up, Spray-up, Pultrusion",
+        points: [
+          "Hand Lay-up / Spray-up: วางผืนใยหรือพ่นเส้นใย+เรซิน แล้วใช้ลูกกลิ้งรีดไล่อากาศ",
+          "Pultrusion: ดึงเส้นใยชุบเรซินผ่านดาย → หน้าตัดคงที่ ยาวต่อเนื่อง กำลังผลิตสูง (แท่ง ท่อ)"
+        ]
+      },
+      {
+        page: 23, pageEnd: 24,
+        title: "การผลิต PMC: Filament Winding",
+        points: [
+          "พันเส้นใยชุบเรซิน (หรือ Prepreg) รอบไส้แกนอย่างแม่นยำ → บ่ม → ถอดแกน",
+          "ได้ชิ้นส่วนกลวงแข็งแรงจำเพาะสูงมาก (ถังความดันสูง ท่อ โครงมอเตอร์จรวด)"
+        ]
+      },
+      {
+        page: 25, pageEnd: 27,
+        title: "Structural Composites: Laminate & Sandwich Panels",
+        hot: true,
+        points: [
+          "Laminate: เรียงแผ่นเสริมแรงสลับชั้น",
+          "Sandwich Panels: แผ่นหน้า (Face sheet) แข็งแรงรับแรงดัด/ในระนาบ + ชั้นแกนกลาง (Core: โฟม ไม้บัลซา รังผึ้ง) เบา ต้านแรงตั้งฉากและแรงเฉือน"
+        ]
+      },
+      {
+        page: 28,
+        title: "ยางมะตอยผสม (Asphalt Concrete)",
+        points: [
+          "ยางมะตอย (คล้ายเทอร์โมพลาสติก) + หินย่อย (ต้องมีเหลี่ยมมุมมากเพื่อให้ยึดเกาะดี ไม่ลื่น)",
+          "ถ้ายางมะตอยมากเกิน อากาศร้อนจะเยิ้มขึ้นผิวทำให้ถนนลื่น"
+        ]
+      },
+      {
+        page: 29, pageEnd: 30,
+        title: "ไม้ (Wood) — คอมพอสิทธรรมชาติ",
+        hot: true,
+        points: [
+          "เนื้อพื้น = Lignin + เส้นใย = Cellulose (พันธะไฮโดรเจนแข็งแรง) + Hemicellulose",
+          "แข็งแรงตามแนวยาว (พันธะโควาเลนต์) > แนวขวาง",
+          "เมื่อไล่ความชื้น: หดตัวแนวขวางมากกว่าแนวยาว → ทำให้ไม้บิดตัว"
+        ]
+      },
+      {
+        page: 31, pageEnd: 32,
+        title: "MMC (Metal-Matrix Composites)",
+        points: [
+          "โลหะเหนียว (Al, Mg, Cu, Superalloy) + ผง/เส้นใยเซรามิก → เพิ่มแข็งแรง เบา ทนสึก",
+          "Cermet (โลหะ + ผงเซรามิก) จัดอยู่ในกลุ่ม MMC",
+          "ผลิต 2 ขั้น: ทำให้เนื้อแน่น → ขึ้นรูปโลหะทั่วไป (เพลาขับ ชิ้นส่วนอวกาศ)"
+        ]
+      },
+      {
+        page: 33, pageEnd: 34,
+        title: "CMC (Ceramic-Matrix Composites)",
+        hot: true,
+        points: [
+          "วัตถุประสงค์หลัก: เพิ่มความเหนียว (ขวางการขยายตัวของรอยแตกในเซรามิกที่เปราะ)",
+          "ตัวอย่าง: Al₂O₃ เสริมวิสเกอร์ SiC ทำใบตัดโลหะ (ทนกว่า Cermet) ผลิตด้วย Hot pressing / HIP"
+        ]
+      },
+      {
+        page: 35, pageEnd: 38,
+        title: "คอนกรีต & คอนกรีตเสริมเหล็ก",
+        points: [
+          "จัดเป็น CMC (ปูนซีเมนต์พอร์ตแลนด์ + หิน + กรวด + ทราย + น้ำ) แข็งตัวด้วยปฏิกิริยา Hydration",
+          "น้ำน้อยเกิน → ยึดเกาะไม่สมบูรณ์ มีรูพรุน แข็งแรงต่ำ",
+          "รับแรงดึงน้อยกว่าแรงอัด 10–15 เท่า → ต้องเสริมเหล็ก (ขยายตัวความร้อนใกล้กัน ทำผิวขรุขระเพื่อ Interlocking)"
+        ]
+      },
+      {
+        page: 39, pageEnd: 40,
+        title: "คอนกรีตอัดแรง: Pre-tension vs Post-tension",
+        hot: true,
+        points: [
+          "Pre-tension: ดึงลวด (Tendons) ให้ยืด ก่อน เทคอนกรีต → แข็งตัวแล้วปล่อยลวดให้หดดึงคอนกรีต",
+          "Post-tension: ร้อยลวดในท่อ (Conduit) → เทคอนกรีตให้แข็ง ก่อน → ดึงลวดด้วยแม่แรงแล้วล็อค → อัดปูนเติมช่องว่าง (สะพานรถไฟ)"
+        ],
+        hook: "Pre = ดึงก่อนเท | Post = เทก่อนดึง"
+      }
+    ]
+  },
+  {
+    id: "ch07",
+    folder: "07",
+    shortTitle: "ชม.3 · Polymer",
+    title: "Polymeric Materials (วัสดุพอลิเมอร์)",
+    subtitle: "ปฏิกิริยา, โครงสร้างโซ่, Tg/Tm, เทอร์โมพลาสติก/เทอร์โมเซต/ยาง และการขึ้นรูป",
+    timeBudget: "75 นาที (ชม.ที่ 3)",
+    totalPages: 69,
+    slides: [
+      {
+        page: 1, pageEnd: 7,
+        title: "ภาพรวม & นิยามพอลิเมอร์",
+        points: [
+          "ข้อดี: เบา ทนเคมี ไม่เป็นสนิม ฉนวนไฟ/ร้อน ราคาถูก",
+          "ธรรมชาติ (ใยไหม, ยางธรรมชาติ, เซลลูโลส) vs สังเคราะห์ (PE, ไนลอน, เบคาไลท์)",
+          "มอนอเมอร์ต่อกันเป็นลูกโซ่ด้วยพันธะโควาเลนต์"
+        ]
+      },
+      {
+        page: 8, pageEnd: 10,
+        title: "Addition Polymerization (3 ขั้นตอน)",
+        points: [
+          "1. Initiation: ตัวเร่ง (ROOR) สร้างอนุมูลอิสระ",
+          "2. Propagation: มอนอเมอร์ต่อสายโซ่ยาวขึ้นเรื่อยๆ",
+          "3. Termination: ปลายสายมาเชื่อมรวมกันเพื่อจบปฏิกิริยา (ไม่มีผลพลอยได้)"
+        ]
+      },
+      {
+        page: 11,
+        title: "Homopolymer (หน่วยซ้ำที่ต้องรู้จัก)",
+        points: [
+          "PE (เอทิลีน: H ล้วน), PP (มี CH₃), PVC (มี Cl), PS (มีวงเบนซีน)"
+        ]
+      },
+      {
+        page: 12,
+        title: "Stereoisomers ของ PP (Isotactic / Syndiotactic / Atactic)",
+        hot: true,
+        points: [
+          "คุมได้ในขั้น Propagation:",
+          "Isotactic (CH₃ อยู่ฝั่งเดียวกันหมด): ผลึกสูง จุดหลอมเหลวสูง แข็งแรงทนร้อนที่สุด",
+          "Syndiotactic (สลับซ้ายขวา) | Atactic (เรียงมั่ว: อสัณฐาน นิ่ม)"
+        ],
+        hook: "Iso = ฝั่งเดียวกัน = ผลึกสูง ทนร้อนสุด!"
+      },
+      {
+        page: 13,
+        title: "Copolymer (มอนอเมอร์ต่างชนิด 4 แบบ)",
+        points: [
+          "Random (ABAABB), Alternating (ABABAB), Block (AAABBB), Graft (กิ่งเกาะสายหลัก)",
+          "เช่น PS (แข็งเปราะ) ทำโคพอลิเมอร์กับยางบิวทาไดอีน → เหนียวขึ้น"
+        ]
+      },
+      {
+        page: 14, pageEnd: 15,
+        title: "Condensation Polymerization (แบบควบแน่น)",
+        points: [
+          "2 มอนอเมอร์จับกันแล้วปล่อยโมเลกุลเล็ก (H₂O, CO₂) เช่น ไนลอน, พอลิเอสเทอร์",
+          "ถ้าใช้ Trifunctional monomer จะได้โครงสร้างแบบตาข่าย (เช่น ฟีนอลฟอร์มัลดีไฮด์)"
+        ]
+      },
+      {
+        page: 16, pageEnd: 20,
+        title: "สารเติมแต่ง (Polymer Additives)",
+        hot: true,
+        points: [
+          "Fillers: เพิ่มแรงดึง/อัด/ขัดสี (ซิลิกา เขม่าดำ CaCO₃) แต่ทำให้เปราะขึ้น",
+          "Plasticizers: แทรกระหว่างโซ่ ทำให้นิ่มเหนียวขึ้น ลดความแข็ง (เช่น DOP ใน PVC)",
+          "Stabilizers: Heat (PVC), UV (PE/PP), Antioxidant (ยางธรรมชาติ)",
+          "Flame retardants: ต้านไฟ (PVC/Teflon ต้านไฟดีอยู่แล้วเพราะมี Cl, F)"
+        ]
+      },
+      {
+        page: 21, pageEnd: 22,
+        title: "โครงสร้างโมเลกุล 4 แบบ",
+        points: [
+          "Linear (เส้นตรง: van der Waals/H-bond), Branched (มีกิ่ง: ความหนาแน่นต่ำลง)",
+          "Crosslinked (เชื่อมหลวมๆ เช่น วัลคาไนซ์ยางด้วย S), Network (ตาข่าย 3 มิติ: อีพอกซี เบคาไลท์)"
+        ]
+      },
+      {
+        page: 23, pageEnd: 27,
+        title: "พฤติกรรมทางความร้อน: Tg และ Tm",
+        hot: true,
+        points: [
+          "ต่ำกว่า Tg: Glassy state (แข็ง เปราะ โมเลกุลไม่ขยับ)",
+          "ผ่าน Tg: ส่วน Amorphous ขยับได้ → Rubbery state (นิ่มคล้ายยาง)",
+          "ผ่าน Tm: ส่วน Crystalline หลอม → Molten state (ของเหลว)",
+          "Semi-crystalline มีทั้ง Tg และ Tm (สำคัญต่อการเลือกอุณหภูมิใช้งานและขึ้นรูป)"
+        ],
+        hook: "Tg = อสัณฐานเริ่มขยับ (แข็ง→ยาง) | Tm = ผลึกหลอม (ยาง→เหลว)"
+      },
+      {
+        page: 28, pageEnd: 32,
+        title: "Thermoplastic กลุ่มทั่วไป (PE, PP, PVC, PS)",
+        points: [
+          "หลอมซ้ำ/รีไซเคิลได้ (เปลี่ยนทางกายภาพอย่างเดียว)",
+          "PE: ถูก เหนียว ทนกัดกร่อน | PP: ทนร้อน/เคมี ไม่ดูดชื้น",
+          "PVC: ทนเคมี หน่วงไฟ แต่ไม่เสถียรความร้อนตอนขึ้นรูป (ต้องใส่ Heat stabilizer + Plasticizer)",
+          "PS: ใส เปราะ (GPPS) → HIPS (ผสมยางให้เหนียว), EPS (โฟม)"
+        ]
+      },
+      {
+        page: 33, pageEnd: 37,
+        title: "Thermoplastic กลุ่มวิศวกรรม (PMMA, PC, PTFE, Nylon, PEEK, PET/PBT)",
+        points: [
+          "PMMA (อะคริลิก): ใส แข็ง ทนกระแทกกว่ากระจก | PC: ใส ทนกระแทกดีเยี่ยม แม่นยำสูง",
+          "PTFE (เทฟลอน): ทนร้อน/เคมี เสียดทานต่ำมาก (แต่ทนสึกต่ำ) | Nylon: ทนกระแทก/สึก แต่ดูดน้ำสูง",
+          "Acetal: ทนล้า ขนาดเสถียร แต่ติดไฟง่าย | PEEK: ทนร้อนสูงมาก (~240°C) ไฟไหม้ยาก",
+          "PBT ทนอุณหภูมิสูงดีกว่า PET (บางครั้งใช้แทนเทอร์โมเซตได้)"
+        ]
+      },
+      {
+        page: 38, pageEnd: 42,
+        title: "Thermosetting (หลอมซ้ำไม่ได้)",
+        hot: true,
+        points: [
+          "เปลี่ยนทั้งกายภาพ+เคมี เกิด Crosslink หนาแน่น (Network) → โดนร้อนซ้ำจะไหม้/สลาย",
+          "Epoxy (กาว ฉนวน), Phenolic/Bakelite (ฉนวนไฟ/ร้อน), Melamine (แข็ง ทนร้อน/ขีดข่วน), Unsaturated Polyester (ทำคอมพอสิท)"
+        ]
+      },
+      {
+        page: 43, pageEnd: 46,
+        title: "Elastomer & Vulcanization",
+        hot: true,
+        points: [
+          "Crosslink หลวมๆ ทำให้ยืดได้มากและคืนรูปเร็วเมื่อปล่อยแรง",
+          "Vulcanization: เติมกำมะถัน (S₈) + ความร้อน เพื่อสร้าง Crosslink ระหว่างสายโซ่ยาง"
+        ]
+      },
+      {
+        page: 47, pageEnd: 49,
+        title: "ชนิดของยาง (NR, SBR, NBR, CR, Silicone)",
+        hot: true,
+        points: [
+          "NR (ยางธรรมชาติ): ดึง/ฉีก/ล้าดี แต่ไม่ทนน้ำมันไม่มีขั้ว ความร้อน O₂",
+          "SBR: ทนสึกดี แรงดึงต่ำ ไม่ทนน้ำมัน",
+          "NBR: ทนน้ำมันปิโตรเลียม/ไฮโดรคาร์บอนไม่มีขั้วดีมาก!",
+          "CR: ทนอากาศและน้ำมันเชื้อเพลิง | Silicone: ทนร้อน/O₃/แดด ไม่มีพิษ (การแพทย์/อาหาร) แต่ทนดึง/ขัดถูต่ำ แพง"
+        ]
+      },
+      {
+        page: 50, pageEnd: 52,
+        title: "ปัจจัยการเปลี่ยนรูป (อุณหภูมิ, Plasticizer, Filler)",
+        points: [
+          "T < Tg → เปราะ | T สูงขึ้น → อ่อนตัว ยืดได้มากขึ้น",
+          "Plasticizer ทำให้อ่อนตัวลง | Filler ทำให้แข็งแกร่งขึ้นแต่เข้าใกล้พฤติกรรมเปราะ"
+        ]
+      },
+      {
+        page: 53, pageEnd: 55,
+        title: "การเสื่อมสภาพ (พองบวม & Scission)",
+        hot: true, note: true,
+        points: [
+          "พองบวม/ละลาย: ของเหลวโครงสร้างคล้ายกันแทรกเข้าโซ่",
+          "Scission (สายโซ่ขาด): จากความร้อน (เสถียรภาพตามพันธะ C-F > C-H > C-Cl), จาก O₂/O₃ (กัดพันธะคู่ยางธรรมชาติ), จากรังสี (UV/X-ray/Gamma)"
+        ],
+        hook: "จำลำดับทนร้อน: C-F > C-H > C-Cl (เทฟลอนทนสุด PVC ทนน้อย)"
+      },
+      {
+        page: 56, pageEnd: 59,
+        title: "พอลิเมอร์สมัยใหม่ (UHMWPE, LCP, TPE, PLA)",
+        note: true,
+        points: [
+          "UHMWPE: น้ำหนักโมเลกุลสูงกว่า HDPE 10 เท่า ลื่นมาก แกร่ง (เสื้อเกราะ เอ็นตกปลา)",
+          "LCP (ผลึกเหลว): แท่งยาวเรียงระเบียบ ไหลดีมาก ขึ้นรูปซับซ้อน",
+          "TPE: นิ่มเหมือนยาง แต่หลอมรีไซเคิลได้เหมือนเทอร์โมพลาสติก (SBS, PP/EPDM)",
+          "Bioplastic (PLA): ทำจากแป้ง ย่อยสลายได้ ใช้พิมพ์ 3 มิติ"
+        ]
+      },
+      {
+        page: 60, pageEnd: 64,
+        title: "การขึ้นรูป Thermoplastic (Injection, Extrusion, Blow, Thermoforming, Calendering)",
+        hot: true,
+        points: [
+          "Injection: ฉีดเข้าแบบ งานซับซ้อน ผลิตจำนวนมาก",
+          "Extrusion: อัดผ่านดาย → หน้าตัดคงที่ ยาวต่อเนื่อง (ท่อ แท่ง ฟิล์ม)",
+          "Blow molding: เป่า → ภาชนะกลวง ปากแคบ (ขวด)",
+          "Thermoforming: อุ่นแผ่นแล้วดูดสุญญากาศติดแม่พิมพ์ | Calendering: รีดผ่านลูกกลิ้ง (แผ่น/ฟิล์ม PVC)"
+        ]
+      },
+      {
+        page: 65, pageEnd: 69,
+        title: "การขึ้นรูป Thermoset/ยาง & 3D Print",
+        points: [
+          "Compression: อัดในแม่พิมพ์ (ส่วนเกินล้น = Flash) | Transfer: มีห้อง Pot ดันผ่านสปรู (ส่วนเกิน = Flash pad) เหมาะงานมีอินเสิร์ต",
+          "Casting: เทของเหลวหนืดต่ำ (ซิลิโคน อีพอกซี) จำนวนน้อย | 3D Printing (FDM): ต้นแบบรวดเร็ว"
+        ]
+      }
+    ]
+  },
+  {
+    id: "ch01",
+    folder: "01",
+    shortTitle: "ชม.4 · Ceramics Pt.1",
+    title: "Engineering Ceramics Part 1",
+    subtitle: "พันธะ โครงสร้างผลึกไอออนิก เปรียบเทียบ 3 วัสดุ วัตถุทนไฟ และกลุ่มเซรามิก",
+    timeBudget: "55 นาที (ชม.ที่ 4)",
+    totalPages: 57,
+    slides: [
+      {
+        page: 1, pageEnd: 9,
+        title: "บทนำ & ตัวแปรกำหนดสมบัติ",
+        points: [
+          "องค์ประกอบเคมี + โครงสร้างผลึก + การผลิต → โครงสร้างจุลภาค → สมบัติ → เลือกใช้งาน"
+        ]
+      },
+      {
+        page: 10, pageEnd: 11,
+        title: "องค์ประกอบเคมี & พันธะ",
+        points: [
+          "Oxide (โลหะ + O: Al₂O₃, SiO₂, MgO) vs Non-oxide (โลหะ + C, N, B, Si: SiC, Si₃N₄)",
+          "พันธะ Ionic / Covalent แข็งแรงมาก ไม่มีอิเล็กตรอนอิสระ"
+        ]
+      },
+      {
+        page: 12, pageEnd: 18,
+        title: "โครงสร้างผลึกไอออนิก (AX, AX₂, ABX₃, AB₂X₄)",
+        points: [
+          "จัดเรียงขึ้นกับขนาดและประจุของไอออน ต้องแน่นและสมดุลประจุ (อัตราส่วนไม่จำเป็นต้องเป็น 1:1 เสมอ)",
+          "Anions (ใหญ่) เรียงเป็นโครงหลัก, Cations (เล็ก) แทรกในช่องว่าง (Interstitial)",
+          "ชนิด: AX (Rock salt, CsCl, Zinc Blende), AX₂ (Fluorite), ABX₃ (Perovskite), AB₂X₄ (Spinel)"
+        ]
+      },
+      {
+        page: 19, pageEnd: 22,
+        title: "Silicate Ceramics & Carbon",
+        points: [
+          "Silicate: หน่วยย่อยคือทรงสี่หน้า SiO₄⁴⁻ เชื่อมต่อกันได้หลายแบบ (เช่น แบบชั้นในดินเหนียว)",
+          "Carbon (อนินทรีย์อโลหะ): Graphite (แบบชั้น), Diamond (ผลึกแข็งสุด), Fullerene, CNT"
+        ]
+      },
+      {
+        page: 23, pageEnd: 29,
+        title: "สมบัติจากพันธะ & การจัดเรียงอะตอม",
+        points: [
+          "พันธะแข็งแรง → จุดหลอมเหลวสูงมาก (HfC 4150°C, SiC 2500°C, Al₂O₃ 2050°C) แข็งตึง แต่เปราะ",
+          "ไม่มี e⁻ อิสระ → ฉนวนไฟฟ้า โปร่งใส เฉื่อยเคมี",
+          "Close-packed (แน่น) → แข็ง/Modulus สูง | Amorphous (หลวม) → สมบัติลดลง"
+        ]
+      },
+      {
+        page: 30, pageEnd: 32,
+        title: "เปรียบเทียบ Polymer vs Metal vs Ceramic",
+        hot: true,
+        points: [
+          "ความหนาแน่น/น้ำหนัก: Polymer < Ceramic < Metal",
+          "จุดหลอมเหลว / ความแข็ง / Rigidity: Polymer < Metal < Ceramic",
+          "ความเหนียว (Ductility): Ceramic < Metal < Polymer",
+          "ฉนวนไฟฟ้า / ทนกัดกร่อน: Metal < Ceramic / Polymer"
+        ],
+        hook: "เซรามิกชนะเลิศเรื่อง แข็ง-ทนร้อน-ฉนวน แต่แพ้เรื่อง เปราะ (Ductility ต่ำสุด)"
+      },
+      {
+        page: 33, pageEnd: 36,
+        title: "วัตถุทนไฟ (Refractories) & ผลของรูพรุน",
+        hot: true,
+        points: [
+          "ต้องทนร้อนสูง ไม่หลอม ไม่เปลี่ยนเคมี เป็นฉนวน (อิฐเตาหลอม, Kiln furniture)",
+          "ต้องคุมรูพรุนให้น้อย → แข็งแรง รับน้ำหนัก ทนกัดกร่อนดีขึ้น",
+          "ทริค: เลือกวัตถุทนไฟที่มีองค์ประกอบเคมีคล้ายกับวัสดุที่จะสัมผัสที่อุณหภูมิสูง"
+        ]
+      },
+      {
+        page: 37, pageEnd: 41,
+        title: "วัตถุทนไฟ 4 ชนิด (Fireclay, Silica, Basic, Special)",
+        points: [
+          "Fireclay: อะลูมินา-ซิลิกา (25–45%) ฉนวน/ไม่รับน้ำหนักมาก",
+          "Silica (Acid): ทนตะกรันกรด รับน้ำหนักที่อุณหภูมิสูง (1650°C หลังคาเตา)",
+          "Basic: แมกนีเซีย (MgO) ทนตะกรันเบส ใช้ผลิตเหล็ก",
+          "Special: บริสุทธิ์สูง พรุนน้อย (Al₂O₃, ZrO₂, SiC, Graphite — ระวัง Graphite เกิน 800°C เกิดออกซิเดชัน)"
+        ]
+      },
+      {
+        page: 42, pageEnd: 43,
+        title: "การกัดกร่อนของเซรามิก & การประยุกต์",
+        points: [
+          "เฉื่อยเคมี ทนอากาศ แต่บางชนิดเกิด Hydration กับน้ำได้ (ต้องคุมความชื้น/เคลือบผิว)",
+          "ประยุกต์: ใบพัดเครื่องยนต์ เกราะทหาร แพ็คเกจอิเล็กทรอนิกส์ เครื่องมือตัด อวัยวะเทียม"
+        ]
+      },
+      {
+        page: 44, pageEnd: 46,
+        title: "การจำแนกกลุ่ม & Clay-Based Ceramics",
+        points: [
+          "Clay-based ประกอบด้วย 3 อย่างหลัก: ดินเหนียว (Clay) + ซิลิกา (Silica) + เฟลด์สปาร์ (Feldspar) → อิฐ กระเบื้อง"
+        ]
+      },
+      {
+        page: 47, pageEnd: 48,
+        title: "Glass vs Glass-Ceramic",
+        hot: true,
+        points: [
+          "Glass: อสัณฐาน (ไม่ตกผลึก) ใส เรียบ ทนเคมี (ยกเว้น HF) แต่เปราะและแพ้ Thermal Shock",
+          "Glass-Ceramic: กระตุ้นให้ตกผลึก → แข็งแรง ทนเคมี ทน Thermal Shock ดี ใช้งานความร้อนสูงได้"
+        ]
+      },
+      {
+        page: 49, pageEnd: 57,
+        title: "Cementing, Advanced Ceramics & คำถาม Wrap Up",
+        hot: true,
+        points: [
+          "Plaster of Paris (2CaSO₄·H₂O): ใช้ทำแม่พิมพ์หล่อเซรามิกเพราะพรุนละเอียด",
+          "Wrap Up: แก้ว, ปูนซีเมนต์, กลาสเซรามิก จัดเป็นเซรามิกทั้งหมด | Thermal Shock = แตกจากอุณหภูมิเปลี่ยนฉับพลัน"
+        ]
+      }
+    ]
+  },
+  {
+    id: "ch02",
+    folder: "02",
+    shortTitle: "ชม.5 · Ceramics Pt.2",
+    title: "Engineering Ceramics Part 2 (Processing)",
+    subtitle: "Sintering 2 แบบ, การขึ้นรูป, การผลิตแก้ว/กลาสเซรามิก และปูนซีเมนต์ปอร์ตแลนด์",
+    timeBudget: "55 นาที (ชม.ที่ 5)",
+    totalPages: 65,
+    slides: [
+      {
+        page: 1, pageEnd: 7,
+        title: "บทนำ Ceramic Processing",
+        points: [
+          "คำว่า Ceramic มาจากภาษากรีก keramikos = ของที่ถูกเผา (Firing)",
+          "กระบวนการผลิตเป็นตัวกำหนดโครงสร้างจุลภาคและสมบัติสุดท้าย"
+        ]
+      },
+      {
+        page: 8, pageEnd: 11,
+        title: "Solid-State Sintering (เผาผนึกสถานะของแข็ง)",
+        hot: true,
+        points: [
+          "Green body (ก่อนเผา) มีรูพรุนมาก ไม่แข็งแรง",
+          "เมื่อเผา อะตอมแพร่ (Diffusion) มาเชื่อมกัน → เกิด Densification (รูพรุนลดลง ความหนาแน่นและแข็งแรงเพิ่ม เกรนโตขึ้น)",
+          "Solid-state ใช้กับวัสดุเฟสเดียว ไม่มีของเหลวเกิดขึ้น"
+        ]
+      },
+      {
+        page: 12, pageEnd: 13,
+        title: "Solid-State vs Liquid-Phase Sintering",
+        hot: true,
+        points: [
+          "Solid-state: บริสุทธิ์สูง, อุณหภูมิเผาสูง, ไม่มีเฟสแก้ว, ทนอุณหภูมิใช้งานสูงได้ดีกว่า",
+          "Liquid-phase: เฟสผสม, เกิดของเหลวไหลเข้ารูพรุน, อุณหภูมิเผาต่ำกว่า, มีเฟสแก้วเหลืออยู่ → ทนความร้อนใช้งานได้ต่ำกว่า (เฟสแก้วอ่อนตัว)"
+        ],
+        hook: "Liquid เผาต่ำกว่าแต่ทนร้อนใช้งานแพ้ Solid เพราะมีเฟสแก้ว"
+      },
+      {
+        page: 14, pageEnd: 15,
+        title: "ผลของรูพรุน (Porosity)",
+        points: [
+          "รูพรุนมาก → Modulus และ Flexural strength ลดลง",
+          "น้ำซึมเข้าทำปฏิกิริยา Hydration ทำให้แตกร้าวเร็ว → ป้องกันโดย Coating / Glazing (เคลือบผิว)"
+        ]
+      },
+      {
+        page: 16, pageEnd: 22,
+        title: "การขึ้นรูป, การอบแห้ง และการหดตัว",
+        points: [
+          "ขึ้นรูปก่อนเผา (Slip casting, ปาดผิว, Extrusion) Green body ต้องแข็งแรงพอสำหรับการตกแต่งก่อนเผา",
+          "อบแห้ง (Drying) → หดตัว (Drying shrinkage) | เผา (Firing) → Densification หดตัวอีก ~20%"
+        ]
+      },
+      {
+        page: 23, pageEnd: 27,
+        title: "Advanced Ceramics: Hot Pressing & HIP",
+        points: [
+          "Pressure-Assisted Sintering (Hot Pressing / HIP): อัดแรงดันพร้อมเผา",
+          "ได้ Net shape, คุมเกรนละเอียด, หนาแน่นสูงมาก, เผาผงจุดหลอมสูงได้; ข้อเสีย: เครื่องแพง ผลิตช้าไม่ต่อเนื่อง"
+        ]
+      },
+      {
+        page: 28, pageEnd: 33,
+        title: "กระบวนการผลิตแก้ว (5 ขั้นตอน)",
+        hot: true,
+        points: [
+          "1. วัตถุดิบ: ทรายแก้ว (SiO₂) + โซดาแอช (Na₂CO₃) + หินปูน (CaCO₃)",
+          "2. Melting/Fining (1500–1600°C): หลอมเป็นเนื้อเดียวไร้ฟอง",
+          "3. Shaping (700–1000°C): ขึ้นรูป",
+          "4. Quenching: เย็นตัวเร็วมาก → ไม่ตกผลึก ได้ Amorphous ใสไม่มีขอบเกรน",
+          "5. Annealing: อบลดความเค้นตกค้าง → แข็งแรงขึ้น ทน Thermal shock ดีขึ้น"
+        ],
+        hook: "Quenching ทำให้ใส (ไม่ตกผลึก) | Annealing ทำให้แข็งแรง (ลดความเค้น)"
+      },
+      {
+        page: 34, pageEnd: 41,
+        title: "เทคนิคขึ้นรูปแก้ว",
+        points: [
+          "Blow & Blow = ขวดปากแคบ | Press & Blow = ขวดปากกว้าง",
+          "Drawing (ท่อผ่านแมนเดรล), Fiber making, Float Glass (กระจกแผ่นลอยบนดีบุกหลอม)"
+        ]
+      },
+      {
+        page: 42, pageEnd: 48,
+        title: "Glass vs Glass-Ceramic & ความโปร่งใส",
+        hot: true,
+        points: [
+          "Single crystal (Sapphire) & Amorphous (Glass) → ไม่มีรอยต่อ/รูพรุน → ใส",
+          "Polycrystalline มีขอบเกรน/รูพรุน → แสงกระเจิง → ทึบแสง",
+          "Glass-Ceramic: อบให้ตกผลึกขนาดเล็กมาก (ไม่ทึบแสง) เพื่อเพิ่มความแข็งแรงและทนความร้อน"
+        ]
+      },
+      {
+        page: 49, pageEnd: 57,
+        title: "การผลิตปูนซีเมนต์ปอร์ตแลนด์ (Hydraulic Cement)",
+        hot: true,
+        points: [
+          "แข็งตัวด้วยปฏิกิริยา Hydration (ทำปฏิกิริยากับน้ำ)",
+          "ผสมหินปูน + ดินเหนียว/หินดินดาน → เผาเตาหมุน 1450°C (Calcination) → ได้ปูนเม็ด (Clinker: C₂S, C₃S, C₃A, C₄AF)",
+          "เย็นตัวฉับพลัน → บดละเอียดผสมกับยิปซัม (ตัวหน่วงปฏิกิริยาไฮเดรชัน)"
+        ],
+        hook: "เติมยิปซัมตอนบด Clinker เพื่อหน่วงไม่ให้ปูนแข็งตัวเร็วเกินไป!"
+      },
+      {
+        page: 58, pageEnd: 65,
+        title: "ตารางสรุปเปรียบเทียบ 3 สายการผลิต",
+        points: [
+          "Polycrystalline: ผง → Forming → Sintering | Glass: วัตถุดิบ → Melting → Forming (+ Quench/Anneal) | Cement: วัตถุดิบ → Calcining & Milling → ผสมน้ำ & Forming"
+        ]
+      }
+    ]
+  },
+  {
+    id: "ch03",
+    folder: "03",
+    shortTitle: "ชม.6 · ElectroMat",
+    title: "Optical, Electrical & Magnetic Properties",
+    subtitle: "Band Gap, ตัวนำ/กึ่งตัวนำ/ไดอิเล็กตริก, Superconductor, แม่เหล็ก และแสง",
+    timeBudget: "45 นาที + 10 นาทีทวนรวม (ชม.ที่ 6)",
+    totalPages: 51,
+    slides: [
+      {
+        page: 1, pageEnd: 4,
+        title: "Electronic Band Structure (แถบพลังงาน)",
+        hot: true,
+        points: [
+          "Valence band (ล่าง) vs Conduction band (บน) คั่นด้วย Band Gap (Eg = เขตห้ามมีอิเล็กตรอน)",
+          "โลหะ: แถบซ้อนทับกัน (ไม่มี Eg) | เซรามิกและพอลิเมอร์: Eg > 2 eV (กว้าง)"
+        ]
+      },
+      {
+        page: 5, pageEnd: 9,
+        title: "วัสดุไฟฟ้า 4 กลุ่ม & สูตรการนำไฟฟ้าโลหะ",
+        formula: true,
+        points: [
+          "4 กลุ่ม: Superconductor, Conductor, Semiconductor, Insulator/Dielectric",
+          "โลหะ: vd = μe·E, J = n·e·vd, σ = n·e·μe (ขึ้นกับจำนวนตัวพาประจุ n และสภาพเคลื่อนที่ μe)"
+        ]
+      },
+      {
+        page: 10, pageEnd: 11,
+        title: "Semiconductors (Intrinsic vs Extrinsic)",
+        hot: true,
+        points: [
+          "Intrinsic (สารบริสุทธิ์): อุณหภูมิสูงขึ้น → นำไฟฟ้ามากขึ้น! (e⁻ ข้าม Eg ได้มากขึ้น)",
+          "Extrinsic (เติม Dopant): Donor → N-type (นำด้วย e⁻) | Acceptor → P-type (นำด้วย Hole)"
+        ]
+      },
+      {
+        page: 12, pageEnd: 17,
+        title: "Dielectric: Linear vs Non-linear (Piezo/Pyro/Ferro)",
+        hot: true,
+        points: [
+          "Linear: ผลึกสมมาตร เกิดขั้วเฉพาะเมื่อมีสนามไฟฟ้า",
+          "Non-linear (ผลึกไม่สมมาตร): Piezoelectric (แรงกด ↔ ไฟฟ้า, หัวฉีดดีเซล/Quartz), Pyroelectric (อุณหภูมิ → ขั้วเปลี่ยน, IR sensor), Ferroelectric (มี Hysteresis loop, ค่าคงที่ไดอิเล็กตริก ~20,000 ทำตัวเก็บประจุ)"
+        ]
+      },
+      {
+        page: 18, pageEnd: 22,
+        title: "Superconductor & Meissner Effect",
+        hot: true,
+        points: [
+          "ความต้านทาน = 0 เมื่อ T < Tc และ H < Hc",
+          "Completely Diamagnetic (-χm): เหนี่ยวนำกระแสที่ผิวสร้างสนามแม่เหล็กต้านออก ทำให้ภายในไม่มีสนามแม่เหล็ก → แม่เหล็กลอยได้ (Meissner Effect, รถไฟ MAGLEV)"
+        ]
+      },
+      {
+        page: 23, pageEnd: 25,
+        title: "สมบัติแม่เหล็ก: Ferro vs Ferrimagnetism",
+        hot: true,
+        points: [
+          "เกิดจาก Unpaired electron หมุนรอบตัวเอง (Spin)",
+          "Ferromagnetism (โลหะ Fe, Ni, Co): ไดโพลทิศเดียวกัน | Ferrimagnetism (เซรามิก Ferrites เช่น Fe₃O₄): ทิศตรงข้ามแต่ขนาดไม่เท่ากัน",
+          "เซรามิกทั่วไปไม่เป็นแม่เหล็ก ยกเว้น Ferrites | เกิน Curie Temp จะเสียสภาพแม่เหล็ก"
+        ]
+      },
+      {
+        page: 26, pageEnd: 31,
+        title: "Domain & Hysteresis Loop (Hard vs Soft Magnet)",
+        hot: true,
+        points: [
+          "Hard Magnet: วง Hysteresis กว้าง เสียความเป็นแม่เหล็กยาก → แม่เหล็กถาวร, เก็บข้อมูล",
+          "Soft Magnet: วง Hysteresis แคบ เสียความเป็นแม่เหล็กง่าย → มอเตอร์, หม้อแปลง, แม่เหล็กไฟฟ้า",
+          "ความชันกราฟ M-H คือสภาพยอม (χ)"
+        ]
+      },
+      {
+        page: 32, pageEnd: 34,
+        title: "สมบัติเชิงแสง: โลหะ vs อโลหะ",
+        hot: true,
+        points: [
+          "โลหะ: ทึบแสง สะท้อนแสงดี (มันเงา)",
+          "อโลหะ (เซรามิก/พอลิเมอร์): Eg กว้างกว่าพลังงานแสง จึงไม่ดูดกลืนแสง → Single crystal & Amorphous โปร่งใส, แต่ Polycrystalline มีขอบเกรน/รูพรุนทำให้แสงกระเจิงจึงทึบแสง"
+        ]
+      },
+      {
+        page: 35, pageEnd: 39,
+        title: "สี, การดูดกลืน และใยแก้วนำแสง",
+        points: [
+          "ดูดกลืนแสงเมื่อพลังงานคลื่น ≥ Eg | ผิวเรียบสะท้อนแสงดีกว่าผิวขรุขระ",
+          "Total Internal Reflection (ใยแก้วนำแสง): แกนกลาง (Core) ต้องมีดัชนีหักเห n สูงกว่าชั้นเคลือบ (Clad)"
+        ]
+      },
+      {
+        page: 40, pageEnd: 51,
+        title: "Luminescence, Photoelectric, LED, Laser & สรุป",
+        points: [
+          "Fluorescence/Luminescence: ดูด UV แล้วปล่อยแสงวิสิเบิล | Photoelectric: ดูดแสงแล้วนำไฟฟ้า",
+          "LED: Electroluminescence (จ่ายไฟแล้วเปล่งแสง) | Laser: แสงอาพันธ์ (Coherent light)",
+          "สรุป: ไฟฟ้า → ตัวพาประจุ | แม่เหล็ก → Unpaired electron | แสง → Band structure + โครงสร้างจุลภาค"
+        ]
+      }
+    ]
+  }
+];

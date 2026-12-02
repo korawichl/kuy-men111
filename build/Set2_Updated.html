@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8"/>
+<title>MTH10102 Exam 3 (Integrals) — ชุดที่ 2: KMUTT Mock Final Examination</title>
+<style>
+@page {
+  size: A4 portrait;
+  margin: 13mm 14mm 15mm 14mm;
+  @bottom-center {
+    content: counter(page) " / " counter(pages);
+    font-family: 'Leelawadee UI', 'Tahoma', sans-serif;
+    font-size: 8.5pt;
+    color: #64748b;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Leelawadee UI', 'Tahoma', 'Segoe UI', sans-serif;
+  font-size: 10pt;
+  line-height: 1.48;
+  color: #0f172a;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+math {
+  font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif;
+  font-size: 10.6pt;
+}
+math[display="block"] {
+  font-size: 11pt;
+  margin: 4px 0;
+}
+.badge {
+  display: inline-block;
+  font-size: 7.5pt;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: #ffffff;
+  vertical-align: middle;
+}
+.badge-ORIGINAL { background: #15803d; }
+.badge-MODIFIED { background: #b45309; }
+.badge-NEW { background: #1d4ed8; }
+.badge-TUTORIAL { background: #6d28d9; }
+.badge-TUTORIAL-1 { background: #6d28d9; }
+.badge-star { background: #0f766e; margin-left: 3px; }
+
+.page-sheet {
+  display: flex;
+  flex-direction: column;
+  height: 266mm;
+  gap: 4.5mm;
+  page-break-after: always;
+}
+.page-sheet:last-child {
+  page-break-after: auto;
+}
+.exam-header {
+  border-bottom: 1.5px solid #cbd5e1;
+  padding-bottom: 5px;
+}
+.exam-title {
+  font-size: 14pt;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 2px 0;
+}
+.exam-sub {
+  font-size: 9pt;
+  color: #475569;
+  margin: 0 0 6px 0;
+}
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9.2pt;
+  color: #1e293b;
+  margin-bottom: 6px;
+}
+.instr-box {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 5px 9px;
+  font-size: 8.3pt;
+  line-height: 1.42;
+  color: #334155;
+}
+.q-card {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #ffffff;
+}
+.q-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f1f5f9;
+  border-bottom: 1px solid #cbd5e1;
+  padding: 4px 10px;
+}
+.q-head-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.q-num {
+  font-weight: 700;
+  font-size: 10.5pt;
+  color: #0f172a;
+}
+.q-src {
+  font-size: 8.2pt;
+  color: #475569;
+}
+.q-body {
+  padding: 6px 11px 4px 11px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.q-prompt {
+  flex: 1;
+}
+.q-prompt p {
+  margin: 0 0 4px 0;
+}
+.q-svg {
+  flex-shrink: 0;
+}
+.subq-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+.work-label {
+  border-top: 1px dashed #cbd5e1;
+  padding: 2px 11px 0 11px;
+  font-size: 8pt;
+  color: #64748b;
+}
+.work-lines {
+  flex: 1;
+  margin: 2px 11px 6px 11px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 19px,
+    #e2e8f0 19px,
+    #e2e8f0 20px
+  );
+}
+</style>
+</head>
+<body>
+<div class="page-sheet">
+    <div class="exam-header">
+      <div class="exam-title">MTH10102 Exam 3 (Integrals) — ชุดที่ 2: KMUTT Mock Final Examination</div>
+      <div class="exam-sub">โจทย์ฝึกทำ เน้นหลายขั้นตอนและเลือกเทคนิคเอง + เพิ่มรูปกราฟและโจทย์ติวเพิ่มเติม (เฉลยแยกไฟล์)</div>
+      <div class="meta-row">
+        <span>ชื่อ-สกุล: ___________________________________</span>
+        <span>รหัสนักศึกษา: _____________________</span>
+        <span>คะแนน: ______ / 120</span>
+      </div>
+      <div class="instr-box">
+        <strong>คำชี้แจง:</strong> ข้อเขียน แสดงวิธีทำทุกข้อ ห้ามใช้เครื่องคิดเลข ตอบเป็นค่าแน่นอน (เช่น ln 2, π) ยกเว้นข้อที่สั่งให้ประมาณค่า · เวลาแนะนำ 3 ชั่วโมง (12 ข้อ ข้อละ 10 คะแนน รวม 120 คะแนน)<br/>
+        <strong>ป้ายกำกับ:</strong> ORIGINAL = โจทย์ต้นฉบับจากเอกสารติว · MODIFIED = ดัดแปลงจากเอกสารติว · NEW = สร้างใหม่ · TUTORIAL = โจทย์ติวเพิ่มเติม · ✱ = ต้นฉบับไม่มีวิธีทำ
+      </div>
+    </div>
+    
+            <div class="q-card">
+              <div class="q-head">
+                <div class="q-head-left">
+                  <span class="q-num">ข้อ 1</span>
+                  <span class="badge badge-ORIGINAL">ORIGINAL</span>
+                </div>
+                <span class="q-src">หน้า 57 และ 58 · 10 คะแนน</span>
+              </div>
+              <div class="q-body">
+                <div class="q-prompt">
+                <p><strong>(ข้อละ 5 คะแนน)</strong> จงหา</p>
+                <p class="subq-row">
+                  <span>(ก) <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo largeop="true">∫</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mroot><mrow><mrow><mi>x</mi><mo>+</mo><mn>2</mn></mrow></mrow><mrow><mn>3</mn></mrow></mroot></mrow></mfrac><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow></math></span>
+                  <span>(ข) <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo largeop="true">∫</mo><mfrac><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>9</mn></mrow></mrow></mfrac><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow></math></span>
+                </p>
+            </div>
+                
+              </div>
+              <div class="work-label">วิธีทำ</div>
+              <div class="work-lines"></div>
+            </div>
+            
+            <div class="q-card">
+              <div class="q-head">
+                <div class="q-head-left">
+                  <span class="q-num">ข้อ 2</span>
+                  <span class="badge badge-ORIGINAL">ORIGINAL</span><span class="badge badge-star">✱</span>
+                </div>
+                <span class="q-src">หน้า 36 (ต้นฉบับไม่มีวิธีทำ) · 10 คะแนน</span>
+              </div>
+              <div class="q-body">
+                <div class="q-prompt">
+                <p>จงหา <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo largeop="true">∫</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msup><mrow><mi mathvariant="normal">sin</mi><mspace width="0.12em"/><mi>x</mi></mrow><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow></math></p>
+            </div>
+                
+              </div>
+              <div class="work-label">วิธีทำ</div>
+              <div class="work-lines"></div>
+            </div>
+            </div><div class="page-sheet">
+            <div class="q-card">
+              <div class="q-head">
+                <div class="q-head-left">
+                  <span class="q-num">ข้อ 3</span>
+                  <span class="badge badge-ORIGINAL">ORIGINAL</span><span class="badge badge-star">✱</span>
+                </div>
+                <span class="q-src">หน้า 70 (ต้นฉบับมีแค่การตั้งต้น) · 10 คะแนน</span>
+              </div>
+              <div class="q-body">
+                <div class="q-prompt">
+                <p>จงหา <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo largeop="true">∫</mo><mfrac><mrow><mrow><msup><mrow><mi mathvariant="normal">sin</mi></mrow><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup><mspace width="0.12em"/><mi>x</mi></mrow></mrow><mrow><mrow><msup><mrow><mi mathvariant="normal">tan</mi></mrow><mrow><mn>3</mn></mrow></msup><mspace width="0.12em"/><mi>x</mi></mrow></mrow></mfrac><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow></math></p>
+            </div>
+                
+              </div>
+              <div class="work-label">วิธีทำ</div>
+              <div class="work-lines"></div>
+            </div>
+            
+            <div class="q-card">
+              <div class="q-head">
+                <div class="q-head-left">
+                  <span class="q-num">ข้อ 4</span>
+                  <span class="badge badge-MODIFIED">MODIFIED</span>
+                </div>
+                <span class="q-src">ดัดแปลงจากไฟล์ลายมืออาจารย์ [T-1] · 10 คะแนน</span>
+              </div>
+              <div class="q-body">
+                <div class="q-prompt">
+                <p>ให้ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>R</mi></math> เป็นบริเวณที่ปิดล้อมด้วย <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi><mo>=</mo><msup><mrow><mi>e</mi></mrow><mrow><mi>x</mi></mrow></msup></math> (ด้านบน), <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>x</mi></math> (<math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>1</mn></math>), <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi><mo>=</mo><mrow><mi mathvariant="normal">ln</mi><mspace width="0.12em"/><mi>x</mi></mrow></math> (<math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mi>e</mi></math>) (ด้านล่าง) และเส้นตรง <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mi>e</mi></math> (ด้านขวา)</p>
+                <p>(ก) เขียนพื้นที่เป็นอินทิกรัลเทียบ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math> แล้วคำนวณค่า (6 คะแนน)</p>
+                <p>(ข) เขียนพื้นที่เป็นอินทิกรัลเทียบ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi></math> (ไม่ต้องคำนวณ) (4 คะแนน)</p>
+            </div>
+                <div class="q-svg"><svg viewBox="0 0 235 195" width="235" height="195" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Leelawadee UI', Tahoma, sans-serif;">
+<rect x="0" y="0" width="235" height="195" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+<path d="M62.2,149.6 L64.9,149.0 L67.6,148.4 L70.3,147.8 L72.9,147.2 L75.6,146.5 L78.3,145.8 L81.0,145.0 L83.7,144.2 L86.4,143.3 L89.1,142.3 L91.8,141.3 L94.5,140.3 L97.2,139.1 L99.9,137.9 L102.6,136.7 L105.3,135.3 L108.0,133.8 L110.7,132.3 L113.4,130.7 L116.1,128.9 L118.8,127.1 L121.4,125.1 L124.1,123.0 L126.8,120.8 L129.5,118.4 L132.2,115.9 L134.9,113.2 L137.6,110.3 L140.3,107.3 L143.0,104.1 L145.7,100.6 L148.4,97.0 L151.1,93.1 L153.8,88.9 L156.5,84.5 L159.2,79.9 L161.9,74.9 L164.6,69.6 L167.3,64.0 L169.9,58.0 L172.6,51.6 L175.3,44.8 L178.0,37.6 L180.7,29.9 L180.7,149.6 L177.6,149.8 L174.5,150.0 L171.4,150.3 L168.2,150.5 L165.1,150.8 L162.0,151.0 L158.9,151.3 L155.7,151.6 L152.6,151.8 L149.5,152.1 L146.4,152.4 L143.3,152.8 L140.1,153.1 L137.0,153.4 L133.9,153.8 L130.8,154.2 L127.6,154.6 L124.5,155.0 L121.4,155.4 L118.3,155.9 L115.2,156.4 L112.0,156.9 L108.9,157.4 L105.8,158.0 L105.8,158.0 L100.9,157.1 L96.1,156.1 L91.2,155.2 L86.4,154.3 L81.6,153.3 L76.7,152.4 L71.9,151.4 L67.0,150.5 L62.2,149.6 Z" fill="#f59e0b" fill-opacity="0.28"/>
+<line x1="36.0" y1="158.0" x2="217.0" y2="158.0" stroke="#334155" stroke-width="1.2"/>
+<line x1="62.2" y1="169.0" x2="62.2" y2="16.0" stroke="#334155" stroke-width="1.2"/>
+<polygon points="217.0,158.0 212.0,155.2 212.0,160.8" fill="#334155"/>
+<polygon points="62.2,16.0 59.4,21.0 65.0,21.0" fill="#334155"/>
+<text x="215.0" y="153.0" font-size="9" fill="#334155" font-style="italic">x</text>
+<text x="67.2" y="22.0" font-size="9" fill="#334155" font-style="italic">y</text>
+<line x1="180.7" y1="155.0" x2="180.7" y2="161.0" stroke="#475569" stroke-width="1"/>
+<text x="180.7" y="170.0" font-size="8.5" fill="#475569" text-anchor="middle">e</text>
+<polyline points="44.7,152.3 47.6,152.0 50.4,151.6 53.3,151.1 56.1,150.7 59.0,150.2 61.8,149.6 64.7,149.1 67.5,148.5 70.3,147.8 73.2,147.1 76.0,146.4 78.9,145.6 81.7,144.8 84.6,143.9 87.4,142.9 90.3,141.9 93.1,140.8 96.0,139.7 98.8,138.4 101.7,137.1 104.5,135.7 107.4,134.2 110.2,132.6 113.0,130.9 115.9,129.0 118.7,127.1 121.6,125.0 124.4,122.8 127.3,120.4 130.1,117.9 133.0,115.2 135.8,112.3 138.7,109.2 141.5,105.9 144.4,102.4 147.2,98.6 150.1,94.6 152.9,90.3 155.7,85.8 158.6,80.9 161.4,75.7 164.3,70.1 167.1,64.2 170.0,57.9 172.8,51.1 175.7,43.9 178.5,36.2 181.4,28.0 184.2,19.2" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<polyline points="49.1,147.0 54.7,148.1 60.3,149.2 65.9,150.3 71.5,151.4 77.1,152.5 82.7,153.5 88.3,154.6 93.9,155.7 99.6,156.8 105.2,157.9 110.8,159.0 116.4,160.1 122.0,161.2 127.6,162.2" fill="none" stroke="#dc2626" stroke-width="1.5"/>
+<polyline points="84.0,163.9 88.0,162.4 92.1,161.2 96.2,160.1 100.2,159.2 104.3,158.3 108.3,157.5 112.4,156.8 116.5,156.2 120.5,155.6 124.6,155.0 128.6,154.4 132.7,153.9 136.8,153.5 140.8,153.0 144.9,152.6 148.9,152.2 153.0,151.8 157.1,151.4 161.1,151.1 165.2,150.7 169.2,150.4 173.3,150.1 177.4,149.8 181.4,149.5 185.5,149.2 189.6,149.0 193.6,148.7 197.7,148.4 201.7,148.2" fill="none" stroke="#ea580c" stroke-width="1.5"/>
+<line x1="180.7" y1="158.0" x2="180.7" y2="29.9" stroke="#475569" stroke-width="1.3" stroke-dasharray="3.5,2.5"/>
+<circle cx="62.2" cy="149.6" r="2.7" fill="#0f172a"/><text x="56.2" y="144.6" font-size="8.5" font-weight="600" fill="#0f172a" text-anchor="end">(0, 1)</text>
+<circle cx="105.8" cy="158.0" r="2.7" fill="#0f172a"/><text x="105.8" y="170.0" font-size="8.5" font-weight="600" fill="#0f172a" text-anchor="middle">(1, 0)</text>
+<circle cx="180.7" cy="149.6" r="2.7" fill="#0f172a"/><text x="185.7" y="152.6" font-size="8.5" font-weight="600" fill="#0f172a" text-anchor="start">(e, 1)</text>
+<circle cx="180.7" cy="29.9" r="2.7" fill="#0f172a"/><text x="185.7" y="32.9" font-size="8.5" font-weight="600" fill="#0f172a" text-anchor="start">(e, eᵉ)</text>
+<text x="122" y="45" font-size="8.5" fill="#2563eb" font-weight="600">y = eˣ</text>
+<text x="160" y="138" font-size="8" fill="#ea580c">y = ln x</text>
+<text x="135" y="105" font-size="11" fill="#b45309" font-weight="700">R</text>
+</svg></div>
+              </div>
+              <div class="work-label">วิธีทำ</div>
+              <div class="work-lines"></div>
+            </div>
+            </div><div class="page-sheet">
+            <div class="q-card">
+              <div class="q-head">
+                <div class="q-head-left">
+                  <span class="q-num">ข้อ 5</span>
+                  <span class="badge badge-MODIFIED">MODIFIED</span>
+                </div>
+                <span class="q-src">ดัดแปลงจากหน้า 52 และ 59 · 10 คะแนน</span>
+              </div>
+              <div class="q-body">
+                <div class="q-prompt">
+                <p>จงหา <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mo largeop="true">∫</mo><mrow><mn>0</mn></mrow><mrow><mn>1</mn></mrow></msubsup><mfrac><mrow><mrow><mi>x</mi><mo>+</mo><msup><mrow><mi mathvariant="normal">tan</mi></mrow><mrow><mrow><mo>−</mo><mn>1</mn></mrow></mrow></msup><mi>x</mi></mrow></mrow><mrow><mrow><mn>1</mn><mo>+</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mrow></mfrac><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow></math></p>
+            </div>
+                
+              </div>
+              <div class="work-label">วิธีทำ</div>
+              <div class="work-lines"></div>
+            </div>
+            
+            <div class="q-card">
+              <div class="q-head">
+                <div class="q-head-left">
+                  <span class="q-num">ข้อ 6</span>
+                  <span class="badge badge-MODIFIED">MODIFIED</span><span class="badge badge-star">✱</span>
+                </div>
+                <span class="q-src">ดัดแปลงจากหน้า 36 ((3x+4)/(x²−3x+2)) · 10 คะแนน</span>
+              </div>
+              <div class="q-body">
+                <div class="q-prompt">
+                <p>จงหา <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mo largeop="true">∫</mo><mrow><mn>3</mn></mrow><mrow><mn>4</mn></mrow></msubsup><mfrac><mrow><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>4</mn></mrow></mrow><mrow><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>2</mn></mrow></mrow></mfrac><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow></math></p>
+            </div>
+                
+              </div>
+              <div class="work-label">วิธีทำ</div>
+              <div class="work-lines"></div>
+            </div>
+            </div><div class="page-sheet">
+            <div class="q-card">
+              <div class="q-head">
+                <div class="q-head-left">
+                  <span class="q-num">ข้อ 7</span>
+                  <span class="badge badge-NEW">NEW</span>
+                </div>
+                <span class="q-src">ไม่มีโจทย์ต้นฉบับในไฟล์ · 10 คะแนน</span>
+              </div>
+              <div class="q-body">
+                <div class="q-prompt">
+                <p><strong>(ข้อละ 5 คะแนน)</strong> จงหา</p>
+                <p class="subq-row">
+                  <span>(ก) <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mo largeop="true">∫</mo><mrow><mn>1</mn></mrow><mrow><mi>e</mi></mrow></msubsup><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mrow><mi mathvariant="normal">ln</mi><mspace width="0.12em"/><mi>x</mi></mrow><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow></math></span>
+                  <span>(ข) <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo largeop="true">∫</mo><mi>x</mi><msup><mrow><mi mathvariant="normal">tan</mi></mrow><mrow><mrow><mo>−</mo><mn>1</mn></mrow></mrow></msup><mi>x</mi><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow></math></span>
+                </p>
+            </div>
+                
+              </div>
+              <div class="work-label">วิธีทำ</div>
+              <div class="work-lines"></div>
+            </div>
+            
+            <div class="q-card">
+              <div class="q-head">
+                <div class="q-head-left">
+                  <span class="q-num">ข้อ 8</span>
+                  <span class="badge badge-NEW">NEW</span>
+                </div>
+                <span class="q-src">ไม่มีโจทย์ต้นฉบับในไฟล์ · 10 คะแนน</span>
+              </div>
+              <div class="q-body">
+                <div class="q-prompt">
+                <p>(ก) ประมาณ <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mo largeop="true">∫</mo><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msubsup><mfrac><mrow><mrow><mi>d</mi><mi>x</mi></mrow></mrow><mrow><mi>x</mi></mrow></mfrac></mrow></math> ด้วย Trapezoidal และ Simpson เมื่อ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi><mo>=</mo><mn>4</mn></math> แล้วเทียบกับ <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">ln</mi><mspace width="0.12em"/><mn>2</mn></mrow><mo>≈</mo><mn>0.6931</mn></math> (5 คะแนน)</p>
+                <p>(ข) วัดความลึกของลำน้ำทุก ๆ 2 เมตรตลอดความกว้าง 12 เมตร ได้ 0, 1.8, 2.6, 3.1, 2.4, 1.2, 0 เมตร จงประมาณพื้นที่หน้าตัดด้วย Trapezoidal และ Simpson’s 1/3 Rule (5 คะแนน)</p>
+            </div>
+                
+              </div>
+              <div class="work-label">วิธีทำ</div>
+              <div class="work-lines"></div>
+            </div>
+            </div><div class="page-sheet">
+            <div class="q-card">
+              <div class="q-head">
+                <div class="q-head-left">
+                  <span class="q-num">ข้อ 9</span>
+                  <span class="badge badge-NEW">NEW</span>
+                </div>
+                <span class="q-src">ไม่มีโจทย์ต้นฉบับในไฟล์ · 10 คะแนน</span>
+              </div>
+              <div class="q-body">
+                <div class="q-prompt">
+                <p>จงพิจารณาการลู่เข้า และหาค่าถ้าลู่เข้า</p>
+                <p class="subq-row">
+                  <span>(ก) <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mo largeop="true">∫</mo><mrow><mo>−</mo><mi>∞</mi></mrow><mrow><mi>∞</mi></mrow></msubsup><mfrac><mrow><mrow><mi>d</mi><mi>x</mi></mrow></mrow><mrow><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>4</mn></mrow></mrow></mfrac></mrow></math> (4 คะแนน)</span>
+                  <span>(ข) <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mo largeop="true">∫</mo><mrow><mn>0</mn></mrow><mrow><mi>∞</mi></mrow></msubsup><mi>x</mi><msup><mrow><mi>e</mi></mrow><mrow><mrow><mo>−</mo><mn>2</mn><mi>x</mi></mrow></mrow></msup><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow></math> (4 คะแนน)</span>
+                </p>
+                <p>(ค) <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mo largeop="true">∫</mo><mrow><mn>1</mn></mrow><mrow><mi>∞</mi></mrow></msubsup><msup><mrow><mi>x</mi></mrow><mrow><mrow><mo>−</mo><mi>p</mi></mrow></mrow></msup><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow></math> ลู่เข้าเมื่อ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi></math> มีค่าใด (2 คะแนน)</p>
+            </div>
+                
+              </div>
+              <div class="work-label">วิธีทำ</div>
+              <div class="work-lines"></div>
+            </div>
+            
+            <div class="q-card">
+              <div class="q-head">
+                <div class="q-head-left">
+                  <span class="q-num">ข้อ 10</span>
+                  <span class="badge badge-NEW">NEW</span>
+                </div>
+                <span class="q-src">ไม่มีโจทย์ต้นฉบับในไฟล์ · 10 คะแนน</span>
+              </div>
+              <div class="q-body">
+                <div class="q-prompt">
+                <p>ให้ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>R</mi></math> เป็นบริเวณที่ปิดล้อมด้วย <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi><mo>=</mo><msqrt><mrow><mi>x</mi></mrow></msqrt></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi><mo>=</mo><mi>x</mi><mo>−</mo><mn>2</mn></math> และแกน <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math></p>
+                <p>(ก) หาพื้นที่ของ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>R</mi></math> โดยอินทิเกรตเทียบ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi></math> (6 คะแนน)</p>
+                <p>(ข) ตรวจคำตอบโดยอินทิเกรตเทียบ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math> (4 คะแนน)</p>
+            </div>
+                <div class="q-svg"><svg viewBox="0 0 235 165" width="235" height="165" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Leelawadee UI', Tahoma, sans-serif;">
+<rect x="0" y="0" width="235" height="165" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+<path d="M53.4,116.6 L57.0,104.7 L60.5,99.8 L64.1,96.0 L67.7,92.8 L71.3,89.9 L74.8,87.4 L78.4,85.1 L82.0,82.9 L85.5,80.8 L89.1,78.9 L92.7,77.0 L96.2,75.3 L99.8,73.6 L103.4,72.0 L107.0,70.4 L110.5,68.9 L114.1,67.4 L117.7,66.0 L121.2,64.6 L124.8,63.3 L128.4,61.9 L131.9,60.6 L135.5,59.4 L139.1,58.2 L142.7,57.0 L146.2,55.8 L149.8,54.6 L153.4,53.5 L156.9,52.4 L160.5,51.3 L164.1,50.2 L167.6,49.1 L171.2,48.1 L174.8,47.0 L178.4,46.0 L181.9,45.0 L185.5,44.0 L189.1,43.1 L192.6,42.1 L192.6,42.1 L184.9,50.4 L177.2,58.7 L169.4,66.9 L161.7,75.2 L154.0,83.5 L146.2,91.8 L138.5,100.1 L130.8,108.4 L123.0,116.6 Z" fill="#38bdf8" fill-opacity="0.28"/>
+<line x1="36.0" y1="116.6" x2="217.0" y2="116.6" stroke="#334155" stroke-width="1.2"/>
+<line x1="53.4" y1="139.0" x2="53.4" y2="16.0" stroke="#334155" stroke-width="1.2"/>
+<polygon points="217.0,116.6 212.0,113.8 212.0,119.4" fill="#334155"/>
+<polygon points="53.4,16.0 50.6,21.0 56.2,21.0" fill="#334155"/>
+<text x="215.0" y="111.6" font-size="9" fill="#334155" font-style="italic">x</text>
+<text x="58.4" y="22.0" font-size="9" fill="#334155" font-style="italic">y</text>
+<line x1="123.0" y1="113.6" x2="123.0" y2="119.6" stroke="#475569" stroke-width="1"/>
+<text x="123.0" y="128.6" font-size="8.5" fill="#475569" text-anchor="middle">2</text>
+<line x1="192.6" y1="113.6" x2="192.6" y2="119.6" stroke="#475569" stroke-width="1"/>
+<text x="192.6" y="128.6" font-size="8.5" fill="#475569" text-anchor="middle">4</text>
+<line x1="50.4" y1="42.1" x2="56.4" y2="42.1" stroke="#475569" stroke-width="1"/>
+<text x="47.4" y="45.1" font-size="8.5" fill="#475569" text-anchor="end">2</text>
+<polyline points="53.4,116.6 56.9,104.8 60.4,100.0 63.8,96.2 67.3,93.1 70.8,90.3 74.3,87.8 77.8,85.5 81.2,83.3 84.7,81.3 88.2,79.4 91.7,77.5 95.2,75.8 98.7,74.1 102.1,72.5 105.6,71.0 109.1,69.5 112.6,68.0 116.1,66.6 119.5,65.3 123.0,63.9 126.5,62.6 130.0,61.4 133.5,60.1 136.9,58.9 140.4,57.7 143.9,56.5 147.4,55.4 150.9,54.3 154.3,53.2 157.8,52.1 161.3,51.0 164.8,50.0 168.3,48.9 171.8,47.9 175.2,46.9 178.7,45.9 182.2,44.9 185.7,44.0 189.2,43.0 192.6,42.1 196.1,41.2 199.6,40.3 203.1,39.3 206.6,38.5" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<polyline points="105.6,135.3 110.9,129.6 116.2,123.9 121.6,118.2 126.9,112.5 132.2,106.8 137.5,101.1 142.8,95.4 148.1,89.8 153.4,84.1 158.7,78.4 164.1,72.7 169.4,67.0 174.7,61.3 180.0,55.6 185.3,49.9 190.6,44.2 195.9,38.6 201.2,32.9 206.6,27.2" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+<circle cx="53.4" cy="116.6" r="2.7" fill="#0f172a"/><text x="49.4" y="127.6" font-size="8.5" font-weight="600" fill="#0f172a" text-anchor="end">(0,0)</text>
+<circle cx="123.0" cy="116.6" r="2.7" fill="#0f172a"/><text x="123.0" y="128.6" font-size="8.5" font-weight="600" fill="#0f172a" text-anchor="middle">(2,0)</text>
+<circle cx="192.6" cy="42.1" r="2.7" fill="#0f172a"/><text x="197.6" y="39.1" font-size="8.5" font-weight="600" fill="#0f172a" text-anchor="start">(4,2)</text>
+<text x="95" y="42" font-size="8.5" fill="#2563eb" font-weight="600">y = √x</text>
+<text x="165" y="102" font-size="8.2" fill="#dc2626">y = x − 2</text>
+<text x="115" y="96" font-size="11" fill="#0369a1" font-weight="700">R</text>
+</svg></div>
+              </div>
+              <div class="work-label">วิธีทำ</div>
+              <div class="work-lines"></div>
+            </div>
+            </div><div class="page-sheet">
+            <div class="q-card">
+              <div class="q-head">
+                <div class="q-head-left">
+                  <span class="q-num">ข้อ 11</span>
+                  <span class="badge badge-TUTORIAL">TUTORIAL</span>
+                </div>
+                <span class="q-src">โจทย์ติวเพิ่มเติม: กำลังสองสมบูรณ์ & เศษส่วนย่อยซ้ำ · 10 คะแนน</span>
+              </div>
+              <div class="q-body">
+                <div class="q-prompt">
+                <p><strong>(ข้อละ 5 คะแนน)</strong> จงหา</p>
+                <p class="subq-row">
+                  <span>(ก) <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo largeop="true">∫</mo><mfrac><mrow><mrow><mn>2</mn><mi>x</mi><mo>+</mo><mn>5</mn></mrow></mrow><mrow><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>5</mn></mrow></mrow></mfrac><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow></math></span>
+                  <span>(ข) <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo largeop="true">∫</mo><mfrac><mrow><mrow><mi>x</mi><mo>+</mo><mn>3</mn></mrow></mrow><mrow><mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><msup><mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mrow><mrow><mn>2</mn></mrow></msup></mrow></mrow></mfrac><mspace width="0.22em"/><mi>d</mi><mi>x</mi></mrow></math></span>
+                </p>
+            </div>
+                
+              </div>
+              <div class="work-label">วิธีทำ</div>
+              <div class="work-lines"></div>
+            </div>
+            
+            <div class="q-card">
+              <div class="q-head">
+                <div class="q-head-left">
+                  <span class="q-num">ข้อ 12</span>
+                  <span class="badge badge-TUTORIAL">TUTORIAL</span>
+                </div>
+                <span class="q-src">โจทย์ติวเพิ่มเติม แนวจารย์ฝากมา [T-1] ระดับข้อสอบจริง · 10 คะแนน</span>
+              </div>
+              <div class="q-body">
+                <div class="q-prompt">
+                <p>ให้ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>R</mi></math> เป็นบริเวณที่ปิดล้อมด้วยเส้นตรง <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mn>0</mn></math> (ด้านซ้าย), <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mn>2</mn></math> (ด้านขวา), แกน <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math> (ด้านล่าง) และขอบบนประกอบด้วยเส้นตรง <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi><mo>=</mo><mn>2</mn><mo>−</mo><mi>x</mi></math> (<math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>1</mn></math>) กับเส้นโค้ง <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi><mo>=</mo><msup><mrow><mi>e</mi></mrow><mrow><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mrow></msup></math> (<math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>2</mn></math>)</p>
+                <p>(ก) หาพื้นที่ของ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>R</mi></math> โดยอินทิเกรตเทียบ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math> (5 คะแนน)</p>
+                <p>(ข) เขียนพื้นที่ของ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>R</mi></math> ในรูปอินทิกรัลเทียบ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi></math> และตรวจคำตอบ (5 คะแนน)</p>
+            </div>
+                <div class="q-svg"><svg viewBox="0 0 235 185" width="235" height="185" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Leelawadee UI', Tahoma, sans-serif;">
+<rect x="0" y="0" width="235" height="185" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+<path d="M63.1,64.3 L69.9,68.6 L76.6,72.9 L83.3,77.2 L90.0,81.5 L96.7,85.8 L103.4,90.1 L110.1,94.4 L116.8,98.7 L123.5,103.0 L123.5,103.0 L126.0,101.3 L128.5,99.6 L131.0,97.8 L133.5,96.0 L136.1,94.0 L138.6,92.0 L141.1,89.9 L143.6,87.7 L146.1,85.4 L148.6,83.0 L151.1,80.5 L153.7,77.9 L156.2,75.2 L158.7,72.3 L161.2,69.4 L163.7,66.3 L166.2,63.1 L168.7,59.8 L171.2,56.3 L173.8,52.7 L176.3,48.9 L178.8,45.0 L181.3,40.8 L183.8,36.6 L183.8,141.6 L63.1,141.6 Z" fill="#2dd4bf" fill-opacity="0.28"/>
+<line x1="36.0" y1="141.6" x2="217.0" y2="141.6" stroke="#334155" stroke-width="1.2"/>
+<line x1="63.1" y1="159.0" x2="63.1" y2="16.0" stroke="#334155" stroke-width="1.2"/>
+<polygon points="217.0,141.6 212.0,138.8 212.0,144.4" fill="#334155"/>
+<polygon points="63.1,16.0 60.4,21.0 66.0,21.0" fill="#334155"/>
+<text x="215.0" y="136.6" font-size="9" fill="#334155" font-style="italic">x</text>
+<text x="68.2" y="22.0" font-size="9" fill="#334155" font-style="italic">y</text>
+<line x1="123.5" y1="138.6" x2="123.5" y2="144.6" stroke="#475569" stroke-width="1"/>
+<text x="123.5" y="153.6" font-size="8.5" fill="#475569" text-anchor="middle">1</text>
+<line x1="183.8" y1="138.6" x2="183.8" y2="144.6" stroke="#475569" stroke-width="1"/>
+<text x="183.8" y="153.6" font-size="8.5" fill="#475569" text-anchor="middle">2</text>
+<line x1="60.1" y1="103.0" x2="66.2" y2="103.0" stroke="#475569" stroke-width="1"/>
+<text x="57.1" y="106.0" font-size="8.5" fill="#475569" text-anchor="end">1</text>
+<polyline points="51.1,56.6 58.4,61.3 65.7,66.0 73.1,70.7 80.4,75.4 87.7,80.0 95.0,84.7 102.4,89.4 109.7,94.1 117.0,98.8 124.3,103.5 131.7,108.2 139.0,112.9 146.3,117.6 153.7,122.3" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+<polyline points="93.3,118.2 96.7,116.8 100.2,115.3 103.6,113.8 107.0,112.2 110.5,110.5 113.9,108.6 117.3,106.7 120.8,104.7 124.2,102.5 127.6,100.2 131.1,97.8 134.5,95.2 137.9,92.5 141.4,89.6 144.8,86.6 148.2,83.4 151.7,79.9 155.1,76.3 158.5,72.5 162.0,68.5 165.4,64.2 168.8,59.6 172.3,54.8 175.7,49.8 179.1,44.4 182.6,38.7 186.0,32.7 189.4,26.3 192.9,19.5" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<line x1="183.8" y1="141.6" x2="183.8" y2="36.6" stroke="#475569" stroke-width="1.3" stroke-dasharray="3.5,2.5"/>
+<circle cx="63.1" cy="64.3" r="2.7" fill="#0f172a"/><text x="57.1" y="60.3" font-size="8.5" font-weight="600" fill="#0f172a" text-anchor="end">(0, 2)</text>
+<circle cx="123.5" cy="103.0" r="2.7" fill="#0f172a"/><text x="123.5" y="95.0" font-size="8.5" font-weight="600" fill="#0f172a" text-anchor="middle">(1, 1)</text>
+<circle cx="183.8" cy="36.6" r="2.7" fill="#0f172a"/><text x="188.8" y="39.6" font-size="8.5" font-weight="600" fill="#0f172a" text-anchor="start">(2, e)</text>
+<text x="72" y="64" font-size="8" fill="#dc2626">y = 2 − x</text>
+<text x="134" y="38" font-size="8.2" fill="#2563eb" font-weight="600">y = eˣ⁻¹</text>
+<text x="115" y="132" font-size="11" fill="#0f766e" font-weight="700">R</text>
+</svg></div>
+              </div>
+              <div class="work-label">วิธีทำ</div>
+              <div class="work-lines"></div>
+            </div>
+            </div>
+</body>
+</html>
