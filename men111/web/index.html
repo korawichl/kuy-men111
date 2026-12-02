@@ -3,15 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MEN111 Visual Cram — สรุปสไลด์เตรียมสอบ 6 ชั่วโมง</title>
+  <title>MEN111 Visual Cram — สรุปสไลด์ & ข้อสอบจำลอง</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="neon-marquee-bar" title="เอาเมาส์ชี้เพื่อหยุดอ่านได้นะอุ๊ด">
+    <div class="neon-marquee-track">
+      ⚡ สู้โว้ยยย อุ๊ด!! ข้อสอบ MEN111 มันก็แค่ก้อนอะตอม อย่าไปยอม!! ⚡
+      <span class="neon-sep">★</span>
+      🔥 อุ๊ดทำได้!! อ่านจบ 7 บท + ลุยข้อสอบจำลอง เกรด A วิ่งมาหาแน่นอน ลุยยย!! 🔥
+      <span class="neon-sep">★</span>
+      🚀 ใจอุ๊ดแกร่งกว่า Martensite ชุบแข็ง! อ่านทีละสไลด์ เดี๋ยวก็จบ!! 🚀
+      <span class="neon-sep">★</span>
+      💎 ห้ามท้อนะอุ๊ด! Isostrain / Isostress / Tg / Tm ต้องเป็นของเรา!! 💎
+    </div>
+  </div>
+
   <div class="layout">
     <aside class="sidebar">
       <div class="brand">
         <h1>MEN111 Visual Study</h1>
-        <p>สรุปสไลด์ต่อสไลด์ (ครบทั้ง 7 บท)</p>
+        <p>สรุปสไลด์ + ข้อสอบจำลอง (ครบ 7 บท)</p>
+      </div>
+
+      <div class="mode-switch">
+        <button class="mode-btn active" id="modeReadBtn">📖 อ่านสไลด์</button>
+        <button class="mode-btn" id="modeQuizBtn">📝 ข้อสอบ (70 ข้อ)</button>
       </div>
 
       <div class="timer-box">
@@ -27,7 +44,7 @@
 
       <div class="progress-wrap">
         <div style="display:flex; justify-content:space-between;">
-          <span>ความคืบหน้าทั้งหมด</span>
+          <span id="progressLabel">ความคืบหน้าทั้งหมด</span>
           <strong id="progressText">0 / 0</strong>
         </div>
         <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
@@ -48,6 +65,7 @@
       </div>
 
       <div class="chapter-header" id="chapterHeader"></div>
+      <div id="quizScoreContainer"></div>
       <div class="slides-grid" id="slidesGrid"></div>
     </main>
   </div>
@@ -58,12 +76,15 @@
   </div>
 
   <script src="data.js"></script>
+  <script src="quiz_data.js"></script>
   <script>
     const state = {
+      mode: "read", // "read" | "quiz"
       chapterId: CHAPTERS[0].id,
       filter: "all",
       query: "",
       done: JSON.parse(localStorage.getItem("men111_done") || "{}"),
+      quizAns: JSON.parse(localStorage.getItem("men111_quiz") || "{}"),
       theme: localStorage.getItem("men111_theme") || "light",
       secondsLeft: parseInt(localStorage.getItem("men111_timer") || String(6 * 3600), 10),
       timerRunning: false,
@@ -75,9 +96,14 @@
     }
 
     const $ = (id) => document.getElementById(id);
+    const CHOICE_LABELS = ["ก.", "ข.", "ค.", "ง."];
 
     function saveDone() {
       localStorage.setItem("men111_done", JSON.stringify(state.done));
+    }
+
+    function saveQuiz() {
+      localStorage.setItem("men111_quiz", JSON.stringify(state.quizAns));
     }
 
     function updateTimerUI() {
@@ -126,17 +152,46 @@
     });
     if (state.theme === "dark") $("themeToggle").textContent = "☀️ โหมดสว่าง";
 
+    $("modeReadBtn").addEventListener("click", () => {
+      state.mode = "read";
+      $("modeReadBtn").classList.add("active");
+      $("modeQuizBtn").classList.remove("active");
+      $("searchInput").style.display = "";
+      document.querySelectorAll("[data-filter]").forEach(b => b.style.display = "");
+      renderAll();
+    });
+
+    $("modeQuizBtn").addEventListener("click", () => {
+      state.mode = "quiz";
+      $("modeQuizBtn").classList.add("active");
+      $("modeReadBtn").classList.remove("active");
+      $("searchInput").style.display = "none";
+      document.querySelectorAll("[data-filter]").forEach(b => b.style.display = "none");
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
     function renderSidebar() {
-      let totalSlides = 0;
+      let totalItems = 0;
       let totalDone = 0;
 
       const listEl = $("chapterList");
       listEl.innerHTML = "";
 
       CHAPTERS.forEach((ch) => {
-        const chTotal = ch.slides.length;
-        const chDone = ch.slides.filter((_, idx) => state.done[`${ch.id}_${idx}`]).length;
-        totalSlides += chTotal;
+        let chTotal = 0;
+        let chDone = 0;
+
+        if (state.mode === "read") {
+          chTotal = ch.slides.length;
+          chDone = ch.slides.filter((_, idx) => state.done[`${ch.id}_${idx}`]).length;
+        } else {
+          const qs = QUIZ_DATA[ch.id] || [];
+          chTotal = qs.length;
+          chDone = qs.filter((q, idx) => state.quizAns[`${ch.id}_${idx}`] === q.ans).length;
+        }
+
+        totalItems += chTotal;
         totalDone += chDone;
 
         const btn = document.createElement("button");
@@ -146,7 +201,7 @@
             <span>${ch.shortTitle}</span>
             <span style="font-size:0.75rem; color:var(--text-muted)">${chDone}/${chTotal}</span>
           </div>
-          <div class="chapter-meta">${ch.timeBudget} · ${ch.totalPages} สไลด์</div>
+          <div class="chapter-meta">${state.mode === "read" ? `${ch.timeBudget} · ${ch.totalPages} สไลด์` : `ข้อสอบจำลอง ${chTotal} ข้อ (ถูก ${chDone})`}</div>
         `;
         btn.addEventListener("click", () => {
           state.chapterId = ch.id;
@@ -158,14 +213,100 @@
         listEl.appendChild(btn);
       });
 
-      $("progressText").textContent = `${totalDone} / ${totalSlides} กลุ่มสไลด์`;
-      const pct = totalSlides ? Math.round((totalDone / totalSlides) * 100) : 0;
+      $("progressLabel").textContent = state.mode === "read" ? "ความคืบหน้าทั้งหมด" : "คะแนนรวมทุกบท";
+      $("progressText").textContent = state.mode === "read"
+        ? `${totalDone} / ${totalItems} กลุ่มสไลด์`
+        : `${totalDone} / ${totalItems} คะแนน`;
+      const pct = totalItems ? Math.round((totalDone / totalItems) * 100) : 0;
       $("progressFill").style.width = `${pct}%`;
     }
 
+    function renderQuizMode(ch) {
+      const qs = QUIZ_DATA[ch.id] || [];
+      $("chapterHeader").innerHTML = `
+        <h2>📝 ข้อสอบจำลอง: ${ch.title}</h2>
+        <p>ทั้งหมด ${qs.length} ข้อ — กดเลือกคำตอบเพื่อตรวจและดูคำอธิบายทันที</p>
+      `;
+
+      let answered = 0;
+      let correct = 0;
+      qs.forEach((q, idx) => {
+        const picked = state.quizAns[`${ch.id}_${idx}`];
+        if (picked !== undefined) {
+          answered++;
+          if (picked === q.ans) correct++;
+        }
+      });
+
+      $("quizScoreContainer").innerHTML = `
+        <div class="quiz-score-bar">
+          <div>
+            <strong>ทำไปแล้ว:</strong> ${answered} / ${qs.length} ข้อ
+            &nbsp;|&nbsp;
+            <strong style="color:var(--ok)">ได้คะแนน: ${correct} / ${qs.length}</strong>
+          </div>
+          <button class="btn" id="resetChapterQuiz">🔄 ทำข้อสอบบทนี้ใหม่</button>
+        </div>
+      `;
+
+      $("resetChapterQuiz").addEventListener("click", () => {
+        qs.forEach((_, idx) => delete state.quizAns[`${ch.id}_${idx}`]);
+        saveQuiz();
+        renderAll();
+      });
+
+      const grid = $("slidesGrid");
+      grid.innerHTML = "";
+
+      qs.forEach((item, idx) => {
+        const key = `${ch.id}_${idx}`;
+        const picked = state.quizAns[key];
+        const isAnswered = picked !== undefined;
+
+        const card = document.createElement("article");
+        card.className = "quiz-card";
+
+        const choicesHtml = item.choices.map((c, cIdx) => {
+          let cls = "quiz-choice";
+          if (isAnswered) {
+            if (cIdx === item.ans) cls += " correct";
+            else if (cIdx === picked) cls += " wrong";
+          }
+          return `<button class="${cls}" data-cidx="${cIdx}" ${isAnswered ? "disabled" : ""}><strong>${CHOICE_LABELS[cIdx]}</strong> ${c}</button>`;
+        }).join("");
+
+        const expHtml = isAnswered
+          ? `<div class="quiz-exp"><strong>${picked === item.ans ? "✅ ถูกต้อง!" : "❌ ยังไม่ถูก!"}</strong> ${item.exp}</div>`
+          : "";
+
+        card.innerHTML = `
+          <p class="quiz-q">ข้อ ${idx + 1}. ${item.q}</p>
+          <div class="quiz-choices">${choicesHtml}</div>
+          ${expHtml}
+        `;
+
+        card.querySelectorAll(".quiz-choice").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.quizAns[key] = parseInt(btn.getAttribute("data-cidx"), 10);
+            saveQuiz();
+            renderAll();
+          });
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
     function renderMain() {
-      const q = state.query.trim().toLowerCase();
       const ch = CHAPTERS.find((c) => c.id === state.chapterId);
+
+      if (state.mode === "quiz") {
+        renderQuizMode(ch);
+        return;
+      }
+
+      $("quizScoreContainer").innerHTML = "";
+      const q = state.query.trim().toLowerCase();
 
       if (q) {
         $("chapterHeader").innerHTML = `
