@@ -7,16 +7,8 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="neon-marquee-bar" title="เอาเมาส์ชี้เพื่อหยุดอ่านได้นะอุ๊ด">
-    <div class="neon-marquee-track">
-      ⚡ สู้โว้ยยย อุ๊ด!! ข้อสอบ MEN111 มันก็แค่ก้อนอะตอม อย่าไปยอม!! ⚡
-      <span class="neon-sep">★</span>
-      🔥 อุ๊ดทำได้!! อ่านจบ 7 บท + ลุยข้อสอบจำลอง เกรด A วิ่งมาหาแน่นอน ลุยยย!! 🔥
-      <span class="neon-sep">★</span>
-      🚀 ใจอุ๊ดแกร่งกว่า Martensite ชุบแข็ง! อ่านทีละสไลด์ เดี๋ยวก็จบ!! 🚀
-      <span class="neon-sep">★</span>
-      💎 ห้ามท้อนะอุ๊ด! Isostrain / Isostress / Tg / Tm ต้องเป็นของเรา!! 💎
-    </div>
+  <div class="neon-marquee-bar" title="เอาเมาส์ชี้เพื่อหยุดอ่านได้นะอู๊ด">
+    <div class="neon-marquee-track" id="marqueeTrack"></div>
   </div>
 
   <div class="layout">
@@ -77,7 +69,11 @@
 
   <script src="data.js"></script>
   <script src="quiz_data.js"></script>
+  <script src="marquee_data.js"></script>
   <script>
+    if (typeof MARQUEE_QUOTES !== "undefined" && document.getElementById("marqueeTrack")) {
+      document.getElementById("marqueeTrack").innerHTML = MARQUEE_QUOTES.join(' <span class="neon-sep">★</span> ');
+    }
     const state = {
       mode: "read", // "read" | "quiz"
       chapterId: CHAPTERS[0].id,
