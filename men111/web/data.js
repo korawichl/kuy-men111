@@ -949,5 +949,271 @@ const CHAPTERS = [
         ]
       }
     ]
+  },
+  {
+    id: "ch05",
+    folder: "05",
+    shortTitle: "ทวน · Metals & Alloys",
+    title: "Metals and Alloys (โลหะและโลหะผสม)",
+    subtitle: "เหล็กกล้า (AISI/SAE, Stainless), เหล็กหล่อ 4 ชนิด และโลหะนอกกลุ่มเหล็ก (Al, Cu, Mg, Ti, Ni)",
+    timeBudget: "ทบทวนเพิ่มเติม",
+    totalPages: 47,
+    slides: [
+      {
+        page: 1, pageEnd: 3,
+        title: "ภาพรวมบท Metals and Alloys",
+        points: [
+          "สมดุล 3 ด้านของโลหะ: Strength (ความแข็งแรง) – Formability (ขึ้นรูปได้) – Processability (แปรรูปได้)",
+          "เป้าหมาย: Classify (จำแนก) → Explain (อธิบายโครงสร้าง) → Compare (เทียบ) → Select (เลือกใช้งาน)"
+        ]
+      },
+      {
+        page: 4,
+        title: "Ferrous vs Non-Ferrous Metals",
+        hot: true, note: true,
+        points: [
+          "Ferrous (มีเหล็กเป็นหลัก): Steels (เหล็กกล้า) และ Cast Irons (เหล็กหล่อ)",
+          "Non-Ferrous (ไม่ใช่เหล็ก/เหล็กผสมน้อย): Aluminum, Copper, Magnesium, Titanium, Nickel — เด่นเรื่องเบา นำไฟฟ้า หรือทนกัดกร่อน"
+        ]
+      },
+      {
+        page: 5,
+        title: "ปริมาณคาร์บอนแยก Steels กับ Cast Irons",
+        hot: true, note: true,
+        points: [
+          "Steels (เหล็กกล้า): ~0.02–2.1 wt% C",
+          "Cast Irons (เหล็กหล่อ): ~2.1–4.3 wt% C (+ Silicon ช่วยเกิดแกรไฟต์)",
+          "ยิ่ง C เพิ่ม → ความแข็งและความแข็งแรงเพิ่ม แต่ความเหนียวและความเชื่อมได้ลดลง"
+        ],
+        hook: "จำเส้นแบ่ง 2.1% C: น้อยกว่า = เหล็กกล้า | มากกว่า = เหล็กหล่อ"
+      },
+      {
+        page: 6,
+        title: "รหัสเหล็กกล้า AISI / SAE (เช่น 1045)",
+        hot: true,
+        points: [
+          "2 ตัวหน้า (10xx) = ตระกูล Plain-carbon steel",
+          "2 ตัวหลัง (45) = ปริมาณคาร์บอนโดยประมาณ 0.45 wt% C",
+          "รหัสบอกเฉพาะส่วนผสมเคมี ยังไม่บอกสภาพการอบชุบ (โครงสร้าง Ferrite ขาว + Pearlite ดำ)"
+        ]
+      },
+      {
+        page: 7,
+        title: "โน้ตปฏิกิริยาเฟส: Eutectic / Eutectoid / Peritectic",
+        note: true,
+        points: [
+          "Eutectic: L ⇌ S₁ + S₂ (เช่น L ⇌ γ + Fe₃C)",
+          "Eutectoid: S₁ ⇌ S₂ + S₃ (เช่น γ ⇌ α + Fe₃C [Cementite])",
+          "Peritectic: L + S₁ ⇌ S₂ (เช่น L + δ ⇌ γ)"
+        ]
+      },
+      {
+        page: 8,
+        title: "สมดุล Ferrite – Pearlite – Cementite",
+        note: true,
+        points: [
+          "Low carbon (เหนียวสุด) → Medium carbon → High carbon (แข็งสุด ค่าความชันสูงสุด)",
+          "Pearlite = ชั้นสลับของ Ferrite + Cementite; ยิ่ง C เพิ่ม สัดส่วน Pearlite ยิ่งเพิ่ม"
+        ]
+      },
+      {
+        page: 9,
+        title: "Low-Carbon Steel (< 0.25 wt% C)",
+        points: [
+          "มี Ferrite เป็นหลัก → เหนียว ขึ้นรูปง่าย เชื่อมง่าย",
+          "เพิ่มความแข็งแรงด้วย Cold working (เช่น ตัวถังรถ กระป๋อง ลวด เหล็กโครงสร้าง)"
+        ]
+      },
+      {
+        page: 10,
+        title: "Medium-Carbon Steel (0.25–0.60 wt% C)",
+        hot: true, note: true,
+        points: [
+          "สมดุลความแข็งแรงและความเหนียว (เช่น เพลา เฟือง ชิ้นส่วนรถไฟ)",
+          "กระบวนการ: Heat (เป็น Austenite) → Quench (เย็นเร็วจัด ได้ Martensite แข็งแต่เปราะ) → Temper (ได้ Tempered Martensite)"
+        ]
+      },
+      {
+        page: 11,
+        title: "High-Carbon Steel (0.60–1.0 wt% C)",
+        note: true,
+        points: [
+          "โครงสร้าง Pearlite / Cementite มาก → แข็งมาก ทนสึกหรอดี แต่เปราะ (Ductility ต่ำ)",
+          "ใช้งาน: สปริง ลวดรับแรงสูง มีดตัด (Cutting tools)"
+        ]
+      },
+      {
+        page: 12, pageEnd: 13,
+        title: "ตัวอย่างรหัส AISI-SAE & โค้ดสีโรงงาน",
+        points: [
+          "1020 (แผ่น/ทั่วไป), 1045 (เพลา/เฟือง), 1080 (สปริง/ลวด); เกรดเดียวกันสมบัติเปลี่ยนได้ตาม Heat treatment",
+          "สีที่แต้มปลายแท่งเหล็กเป็นรหัสเฉพาะของแต่ละร้าน ไม่ใช่มาตรฐานสากล (ต้องเช็ก Certificate)"
+        ]
+      },
+      {
+        page: 14, pageEnd: 15,
+        title: "ข้อจำกัด Plain-Carbon Steel & ธาตุผสม (Alloying Elements)",
+        note: true,
+        points: [
+          "เหล็กคาร์บอนธรรมดาชุบแข็งทะลุชิ้นหนาไม่ได้ ทนกัดกร่อน/อุณหภูมิต่ำไม่ดี → ต้องเติมธาตุผสม:",
+          "Cr (ป้องกันกัดกร่อน/ทนสึก), Ni (เพิ่มความเหนียว/เสถียร Austenite), Mo (เพิ่มความแข็ง/ทนร้อน), V (ทำให้เกรนละเอียด)"
+        ]
+      },
+      {
+        page: 16,
+        title: "Stainless Steel: ฟิล์ม Cr₂O₃ ซ่อมตัวเองได้",
+        hot: true, note: true,
+        points: [
+          "ต้องมีโครเมียมอย่างน้อย ~10.5 wt% Cr เพื่อสร้างฟิล์ม Passive (Cr₂O₃) บางๆ ป้องกันสนิม",
+          "ฟิล์มซ่อมตัวเองได้เมื่อมี O₂ แต่แพ้คลอไรด์ (Cl⁻) หรือซอกอับ O₂"
+        ]
+      },
+      {
+        page: 17, pageEnd: 18,
+        title: "Stainless Steel 3 ตระกูล (Ferritic / Martensitic / Austenitic)",
+        hot: true, note: true,
+        points: [
+          "Ferritic (BCC): Cr สูง, แม่เหล็กดูดติด, ชุบแข็งไม่ได้ → ท่อไอเสีย เครื่องใช้ไฟฟ้า",
+          "Martensitic: Cr + C สูง, ชุบแข็งได้, แข็งมาก → มีดผ่าตัด เพลา",
+          "Austenitic (FCC): Cr + Ni (Ni ทำให้ออสเทไนต์เสถียรที่อุณหภูมิห้อง), ไม่ดูดแม่เหล็ก, ทนกัดกร่อน/ขึ้นรูปดีสุด → ถังเคมี ท่อ"
+        ],
+        hook: "จำตระกูลแม่เหล็กไม่ดูด: Austenitic (เติม Ni, FCC) | ทำมีด: Martensitic"
+      },
+      {
+        page: 19, pageEnd: 21,
+        title: "Cast Iron (เหล็กหล่อ 2–4% C, 1–3% Si) & รูปแบบแกรไฟต์",
+        hot: true, note: true,
+        points: [
+          "C สูงช่วยลดจุดหลอมเหลว, Si ช่วยให้เกิดแกรไฟต์ (หล่อง่าย)",
+          "รูปร่างคาร์บอนเป็นตัวกำหนดสมบัติ: Flakes (Gray), Nodules (Ductile), Cementite (White), Temper carbon (Malleable)"
+        ]
+      },
+      {
+        page: 22,
+        title: "1. Gray Cast Iron (เหล็กหล่อเทา - Flakes)",
+        hot: true, note: true,
+        points: [
+          "แกรไฟต์เป็นเกล็ด (Flakes) → รับแรงดึงไม่ดี (เปราะ) แต่ซับแรงสั่นสะเทือนดีเยี่ยม และกลึงง่าย",
+          "ใช้งาน: ฐานเครื่องจักร เสื้อสูบ"
+        ]
+      },
+      {
+        page: 23,
+        title: "2. Ductile / Nodular Cast Iron (เหล็กหล่อเหนียว - Nodules)",
+        points: [
+          "เติม Mg/Ce ให้แกรไฟต์เป็นก้อนกลม → ลดจุดรวมความเค้น แข็งแรงและเหนียวขึ้นมาก",
+          "ใช้งาน: เพลาข้อเหวี่ยง เฟือง ท่อรับแรงดัน"
+        ]
+      },
+      {
+        page: 24,
+        title: "3. White Cast Iron (เหล็กหล่อขาว - Cementite)",
+        note: true,
+        points: [
+          "Si ต่ำ + เย็นตัวเร็ว → คาร์บอนอยู่ในรูป Fe₃C (Cementite) → แข็งมากๆ ทนเสียดสี แต่เปราะมาก",
+          "ใช้งาน: ลูกบอลบดแร่ แผ่นกันสึก (งานเสียดสีที่ไม่มีแรงกระแทก)"
+        ]
+      },
+      {
+        page: 25,
+        title: "4. Malleable Cast Iron (เหล็กหล่ออบเหนียว)",
+        note: true,
+        points: [
+          "เอา White iron มาอบอ่อนนานๆ (~700°C 30+ ชม.) ให้ Cementite สลายเป็น Temper carbon",
+          "ความเหนียวและความกลึงง่ายดีขึ้นมาก (ใช้ทำข้อต่อท่อ)"
+        ]
+      },
+      {
+        page: 26, pageEnd: 27,
+        title: "ผลของ Matrix & ตารางสรุปเหล็กหล่อ 4 ชนิด",
+        hot: true,
+        points: [
+          "Ferritic matrix (เหนียว/กลึงง่าย) vs Pearlitic matrix (แข็งแรง/ทนสึก)",
+          "สรุป: Gray (Flakes/ซับสั่น/ฐานเครื่อง), Ductile (Nodules/เหนียว/ข้อเหวี่ยง), White (Cementite/แข็งทนสึก), Malleable (Temper C/ข้อต่อท่อ)"
+        ]
+      },
+      {
+        page: 28, pageEnd: 29,
+        title: "Non-Ferrous: Aluminum (2.70 g/cm³)",
+        note: true,
+        points: [
+          "หนักประมาณ 1/3 ของเหล็ก, นำไฟฟ้า/ความร้อนสูง, มีฟิล์มออกไซด์กันสนิม, รีไซเคิลคุ้มค่า",
+          "ใช้งาน: โครงสร้างเครื่องบิน ฮีตซิงก์ สายไฟ กระป๋อง"
+        ]
+      },
+      {
+        page: 30, pageEnd: 32,
+        title: "Wrought vs Cast Al & รหัส 4 หลัก + Temper",
+        hot: true, note: true,
+        points: [
+          "Wrought (รีด/อัดรีด/ทุบขึ้นรูป) vs Cast (หล่อ)",
+          "รหัส 4 หลัก: 1xxx (บริสุทธิ์), 2xxx (Al-Cu), 3xxx (Al-Mn), 4xxx (Al-Si), 5xxx (Al-Mg), 6xxx (Al-Mg-Si), 7xxx (Al-Zn)",
+          "Temper: F (ตามผลิต), O (อบอ่อน), H (Strain hardened/ขึ้นรูปเย็น), T (อบชุบความร้อน เช่น T6 = Solution treat → Quench → Artificially age)"
+        ]
+      },
+      {
+        page: 33, pageEnd: 35,
+        title: "Al แบบอบชุบไม่ได้ (1,3,5) vs อบชุบได้ (2,6,7 - Precipitation Hardening)",
+        hot: true,
+        points: [
+          "1xxx, 3xxx (กระป๋อง), 5xxx (งานเรือ): เพิ่มความแข็งด้วย Solid solution + Cold work (รหัส H)",
+          "2xxx (เครื่องบิน), 6xxx (Extrusion), 7xxx (โครงเครื่องบินแกร่งสูง): อบชุบ Precipitation Hardening (เกิดตะกอนละเอียดขวาง Dislocation; ถ้า Overaging ตะกอนโตความแข็งแรงจะลด)"
+        ]
+      },
+      {
+        page: 36, pageEnd: 37,
+        title: "Cast Al (เติม Si) & กรณีศึกษาการเลือก Al",
+        note: true,
+        points: [
+          "เติม Silicon (Si) ใน Al หล่อเพื่อลดจุดหลอมและเพิ่มความไหลตัว (Fluidity) ช่วยให้หล่อชิ้นงานบางซับซ้อนได้",
+          "ตัวอย่างเลือกใช้: กระป๋อง (3xxx-H), อะลูมิเนียมเส้น (6061-T6), โครงเครื่องบิน (7xxx-T6), เสื้อเกียร์หล่อ (Al-Si)"
+        ]
+      },
+      {
+        page: 38, pageEnd: 41,
+        title: "Copper (FCC): ทองเหลือง (Brass) vs สัมฤทธิ์ (Bronze)",
+        hot: true, note: true,
+        points: [
+          "Cu เป็น FCC → เหนียวสูง ขึ้นรูปง่าย นำไฟฟ้า/ความร้อนดีเยี่ยม",
+          "ทองแดง + สังกะสี (Zn) = ทองเหลือง (Brass): Zn ต่ำ (α-brass, FCC) ดัดเย็นดี | Zn สูง (α+β) แข็งแรงขึ้น ดัดร้อนดี",
+          "ทองแดง + Sn / Al / Si = สัมฤทธิ์ (Bronze): Tin bronze (แบริ่ง), Al bronze (ใบพัดเรือทนน้ำทะเล), Si bronze (น็อตทนกัดกร่อน)"
+        ]
+      },
+      {
+        page: 42,
+        title: "Beryllium Copper",
+        points: [
+          "เติม Be เล็กน้อยทำให้ทำ Precipitation Hardening ได้ → ได้ทั้งความแข็งแรงสูงและนำไฟฟ้าดี",
+          "ใช้งาน: สปริงหน้าสัมผัสไฟฟ้า เครื่องมือไม่เกิดประกายไฟ (Non-sparking)"
+        ]
+      },
+      {
+        page: 43,
+        title: "Magnesium (1.74 g/cm³)",
+        note: true,
+        points: [
+          "โลหะโครงสร้างที่เบาที่สุด หล่อฉีด (Die-casting) ดีมาก (โครงเบาะ กล่องอิเล็กทรอนิกส์)",
+          "ข้อควรระวัง: น้ำโลหะไวไฟ/ออกซิไดซ์ง่าย ต้องควบคุมบรรยากาศขณะหลอม"
+        ]
+      },
+      {
+        page: 44,
+        title: "Titanium (4.5 g/cm³)",
+        hot: true, note: true,
+        points: [
+          "แข็งแรงจำเพาะสูงมาก ทนกัดกร่อนเยี่ยม (ฟิล์มออกไซด์เสถียร) เข้ากับร่างกายได้ดี → กระดูกเทียม ใบพัดเทอร์ไบน์",
+          "อุณหภูมิห้องเป็น α (HCP) → สูงกว่า 882°C เปลี่ยนเป็น β (BCC); ข้อจำกัด: ราคาแพง"
+        ]
+      },
+      {
+        page: 45, pageEnd: 47,
+        title: "Nickel Alloys & สรุปการเลือกใช้โลหะ (Case Study)",
+        hot: true, note: true,
+        points: [
+          "Ni-Cu (Monel): งานทะเล/เคมี | Ni-base Superalloy: ทนความร้อนและออกซิเดชันสูงมาก → ใบพัดเทอร์ไบน์",
+          "จับคู่ใช้งาน (Slide 46): ซับแรงสั่น (Gray cast iron), Extrusion เบา (6xxx Al), สปริงนำไฟฟ้า (Beryllium Cu), งานทะเล+เบา (Ti alloy), ใบพัดร้อนจัด (Ni superalloy)"
+        ]
+      }
+    ]
   }
 ];
