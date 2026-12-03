@@ -23,7 +23,7 @@
 
       <div class="mode-switch">
         <button class="mode-btn active" id="modeReadBtn">📖 อ่านสไลด์</button>
-        <button class="mode-btn" id="modeQuizBtn">📝 ข้อสอบ (70 ข้อ)</button>
+        <button class="mode-btn" id="modeQuizBtn">📝 ข้อสอบ (350 ข้อ)</button>
       </div>
 
       <div class="timer-box">
@@ -82,7 +82,14 @@
   </div>
 
   <script src="data.js"></script>
-  <script src="quiz_data.js"></script>
+  <script>window.QUIZ_DATA = {};</script>
+  <script src="quiz/ch04.js"></script>
+  <script src="quiz/ch06.js"></script>
+  <script src="quiz/ch07.js"></script>
+  <script src="quiz/ch01.js"></script>
+  <script src="quiz/ch02.js"></script>
+  <script src="quiz/ch03.js"></script>
+  <script src="quiz/ch05.js"></script>
   <script src="marquee_data.js"></script>
   <script>
     (function initSeamlessTicker() {
