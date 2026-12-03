@@ -66,8 +66,19 @@
   </div>
 
   <div class="lightbox" id="lightbox">
-    <button class="lightbox-close" id="lightboxClose">×</button>
-    <img id="lightboxImg" src="" alt="Slide zoom" />
+    <div class="lightbox-topbar">
+      <div>
+        <span id="lightboxTitle"></span>
+        <span id="lightboxCounter" style="margin-left:10px; color:#fbbf24;"></span>
+      </div>
+      <button class="lightbox-close" id="lightboxClose">×</button>
+    </div>
+    <div class="lightbox-stage" id="lightboxStage">
+      <button class="lightbox-nav lightbox-prev" id="lightboxPrev" title="สไลด์ก่อนหน้า">‹</button>
+      <img id="lightboxImg" src="" alt="Slide zoom" />
+      <button class="lightbox-nav lightbox-next" id="lightboxNext" title="สไลด์ถัดไป">›</button>
+    </div>
+    <div class="lightbox-thumbs" id="lightboxThumbs"></div>
   </div>
 
   <script src="data.js"></script>
@@ -401,11 +412,14 @@
         const hookHtml = slide.hook ? `<div class="memory-hook"><strong>💡 จำง่าย:</strong> ${slide.hook}</div>` : "";
         const pageLabel = slide.pageEnd && slide.pageEnd !== slide.page ? `Slide ${slide.page}–${slide.pageEnd}` : `Slide ${slide.page}`;
 
+        const pageCount = slide.pageEnd && slide.pageEnd > slide.page ? (slide.pageEnd - slide.page + 1) : 1;
+        const zoomLabel = pageCount > 1 ? `คลิกดูทั้งหมด ${pageCount} สไลด์` : "คลิกเพื่อขยาย";
+
         card.innerHTML = `
           <div class="slide-img-wrap" data-src="${imgSrc}">
             <img src="${imgSrc}" alt="${slide.title}" loading="lazy" />
             <span class="slide-num-pill">${q ? chapter.shortTitle + " · " : ""}${pageLabel}</span>
-            <span class="zoom-hint">คลิกเพื่อขยาย</span>
+            <span class="zoom-hint">${zoomLabel}</span>
           </div>
           <div class="slide-body">
             <div>
@@ -426,8 +440,7 @@
         `;
 
         card.querySelector(".slide-img-wrap").addEventListener("click", () => {
-          $("lightboxImg").src = imgSrc;
-          $("lightbox").classList.add("open");
+          openLightboxGallery(chapter.folder, slide.title, slide.page, slide.pageEnd || slide.page);
         });
 
         card.querySelector(".done-toggle").addEventListener("click", () => {
@@ -459,12 +472,76 @@
       renderMain();
     });
 
+    const gallery = { folder: "01", title: "", start: 1, end: 1, current: 1 };
+
+    function renderLightbox() {
+      const pNum = String(gallery.current).padStart(2, "0");
+      $("lightboxImg").src = `slides/${gallery.folder}/slide_${pNum}.jpg`;
+      $("lightboxTitle").textContent = gallery.title;
+      const total = gallery.end - gallery.start + 1;
+      const idx = gallery.current - gallery.start + 1;
+      $("lightboxCounter").textContent = total > 1 ? `หน้า ${gallery.current} (${idx}/${total})` : `หน้า ${gallery.current}`;
+      $("lightboxPrev").disabled = gallery.current <= gallery.start;
+      $("lightboxNext").disabled = gallery.current >= gallery.end;
+      $("lightboxPrev").style.display = total > 1 ? "flex" : "none";
+      $("lightboxNext").style.display = total > 1 ? "flex" : "none";
+
+      const thumbsEl = $("lightboxThumbs");
+      thumbsEl.innerHTML = "";
+      if (total > 1) {
+        for (let p = gallery.start; p <= gallery.end; p++) {
+          const b = document.createElement("button");
+          b.className = "lightbox-thumb-btn" + (p === gallery.current ? " active" : "");
+          b.textContent = `หน้า ${p}`;
+          b.addEventListener("click", () => {
+            gallery.current = p;
+            renderLightbox();
+          });
+          thumbsEl.appendChild(b);
+        }
+      }
+    }
+
+    function openLightboxGallery(folder, title, start, end) {
+      gallery.folder = folder;
+      gallery.title = title;
+      gallery.start = start;
+      gallery.end = Math.max(start, end);
+      gallery.current = start;
+      renderLightbox();
+      $("lightbox").classList.add("open");
+    }
+
+    $("lightboxPrev").addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (gallery.current > gallery.start) { gallery.current--; renderLightbox(); }
+    });
+    $("lightboxNext").addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (gallery.current < gallery.end) { gallery.current++; renderLightbox(); }
+    });
+
+    let touchStartX = 0;
+    $("lightboxStage").addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    $("lightboxStage").addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(dx) > 40) {
+        if (dx < 0 && gallery.current < gallery.end) { gallery.current++; renderLightbox(); }
+        else if (dx > 0 && gallery.current > gallery.start) { gallery.current--; renderLightbox(); }
+      }
+    }, { passive: true });
+
     $("lightboxClose").addEventListener("click", () => $("lightbox").classList.remove("open"));
     $("lightbox").addEventListener("click", (e) => {
-      if (e.target === $("lightbox")) $("lightbox").classList.remove("open");
+      if (e.target === $("lightbox") || e.target === $("lightboxStage")) $("lightbox").classList.remove("open");
     });
     document.addEventListener("keydown", (e) => {
+      if (!$("lightbox").classList.contains("open")) return;
       if (e.key === "Escape") $("lightbox").classList.remove("open");
+      else if (e.key === "ArrowLeft" && gallery.current > gallery.start) { gallery.current--; renderLightbox(); }
+      else if (e.key === "ArrowRight" && gallery.current < gallery.end) { gallery.current++; renderLightbox(); }
     });
 
     updateTimerUI();
