@@ -66,5 +66,10 @@ const MARQUEE_QUOTES = [
   "🔥 เหล็กหล่อ 4 ชนิด: Gray (Flakes ซับสั่น/ฐานเครื่อง) | Ductile (Nodules+Mg/Ce เหนียว/ข้อเหวี่ยง) | White (Cementite แข็งทนสึก) | Malleable (อบหล่อขาว)",
   "🔥 อะลูมิเนียม (2.70 g/cm³): 1xxx/3xxx/5xxx อบชุบไม่ได้ (ใช้ Cold work รหัส H) | 2xxx/6xxx/7xxx อบชุบ Precipitation Hardening ได้ (รหัส T6); หล่อ Al เติม Si ช่วยไหลตัว",
   "📌 ทองแดง (FCC เหนียว): Cu + Zn = ทองเหลือง (Brass) | Cu + Sn/Al/Si = สัมฤทธิ์ (Bronze) | Beryllium Cu = แข็งแรง+นำไฟฟ้า",
-  "📌 Mg (1.74 g/cm³ เบาสุด หลอมไวไฟ) | Ti (4.5 g/cm³ กระดูกเทียม α-HCP→β-BCC ที่ 882°C) | Ni-base Superalloy (ใบพัดเทอร์ไบน์ทนร้อนสูง)"
+  "📌 Mg (1.74 g/cm³ เบาสุด หลอมไวไฟ) | Ti (4.5 g/cm³ กระดูกเทียม α-HCP→β-BCC ที่ 882°C) | Ni-base Superalloy (ใบพัดเทอร์ไบน์ทนร้อนสูง)",
+  "📝 Lab 6 (Rolling): a = g sinθ/(1+n) | n=0(ไถล), 2/5(ทรงกลมตัน), 1/2(ทรงกระบอกตัน), 1(ทรงกระบอกกลวง) | กราฟ t² vs s → a = 2/Slope",
+  "📝 Lab 7 (SHM): T = 2π√((m + ms/3)/k) | กราฟ T² vs m → k = 4π²/Slope | ms = 3kc/(4π²) | %Error(ms) = %Error(k) + %Error(c)",
+  "📝 Lab 8 (Resonance): ท่อปลายปิด 1 ด้าน n=1,3,5... | L₁ + e = v/(4f) | กราฟ L₁ vs 1/f → v = 4×Slope | End correction e = -c",
+  "📝 Lab 9 (Ideal Gas): Isothermal (T คงที่) P(V+V₀) = nRT | กราฟ 1/P vs V → n = 1/(Slope×R×T) | R = 8.31 J/mol·K, T ต้องเป็น Kelvin!",
+  "📝 Lab 10 (Cooling): ln(T-Ta) = -kt + ln(T₀-Ta) | กราฟ ln(T-Ta) vs t → k = -Slope | Δ(T-Ta) = ΔT + ΔTa | Error ทุกตัวปัด 1 sig fig!"
 ];

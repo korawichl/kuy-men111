@@ -1215,5 +1215,246 @@ const CHAPTERS = [
         ]
       }
     ]
+  },
+  {
+    id: "lab06",
+    folder: "lab06",
+    shortTitle: "Lab 6 · Rolling Motion",
+    title: "PHY 191 Lab 6: Rolling Motion",
+    subtitle: "ความเร่งของวัตถุกลิ้งลงพื้นเอียง, ค่า n ตามรูปร่าง, กราฟ t² vs s และการรายงาน Error",
+    timeBudget: "PHY 191 · 10 สไลด์",
+    totalPages: 10,
+    slides: [
+      {
+        page: 1, pageEnd: 2,
+        title: "วัตถุประสงค์ Lab 6: Rolling Motion",
+        points: [
+          "ศึกษาความเร่งของวัตถุที่กลิ้งลงตามพื้นเอียง (Acceleration of a rolling body downhill)"
+        ]
+      },
+      {
+        page: 3, pageEnd: 4,
+        title: "สูตรความเร่งบนพื้นเอียง & ค่า n ตามรูปร่างวัตถุ",
+        hot: true, formula: true,
+        points: [
+          "ไถลไร้แรงเสียดทาน (n = 0): a = g sin θ",
+          "กลิ้งลงพื้นเอียง: a = (g sin θ) / (1 + n)",
+          "จำค่า n: ทรงกลมตัน (Solid sphere) = 2/5 | ทรงกระบอกตัน (Solid cylinder) = 1/2 | ทรงกระบอกกลวงบาง (Thin hollow cylinder) = 1"
+        ],
+        hook: "ยิ่ง n น้อย ยิ่งกลิ้งเร็ว: ไถล (0) > ทรงกลมตัน (2/5) > ทรงกระบอกตัน (1/2) > ทรงกระบอกกลวง (1)"
+      },
+      {
+        page: 5, pageEnd: 6,
+        title: "สมการการเคลื่อนที่ & การพล็อตกราฟหา a",
+        hot: true, formula: true,
+        points: [
+          "ปล่อยจากหยุดนิ่ง (u = 0): s = ½ a t² → จัดรูปเชิงเส้น: t² = (2/a) s",
+          "พล็อตกราฟ: แกน Y = t² (s²), แกน X = s (m)",
+          "Slope = 2/a → ดังนั้น a = 2 / Slope"
+        ],
+        hook: "กราฟ Lab 6: แกน Y = t², แกน X = s → a = 2 / Slope"
+      },
+      {
+        page: 7, pageEnd: 10,
+        title: "การคำนวณค่าคลาดเคลื่อน (Error) & การรายงานผล",
+        hot: true, formula: true,
+        points: [
+          "ค่าเฉลี่ย ± (Max - Min)/2, แปลงเป็น % error ก่อนนำไปยกกำลัง: %Error(t²) = 2 × %Error(t)",
+          "ความชัน: Slope = Best slope ± (Max slope - Min slope)/2",
+          "a = 2 / Slope (ใช้ %Error เดียวกับ Slope) และปัดค่า Error ให้มีเลขนัยสำคัญ 1 ตัว (1 sig fig) เสมอ!"
+        ],
+        hook: "Error มีเลขนัยสำคัญ 1 ตัว (เช่น ± 0.05) และทศนิยมของค่าหลักต้องตรงกับ Error (เช่น 0.39 ± 0.05 m/s²)"
+      }
+    ]
+  },
+  {
+    id: "lab07",
+    folder: "lab07",
+    shortTitle: "Lab 7 · SHM (Spring)",
+    title: "PHY 191 Lab 7: Simple Harmonic Motion",
+    subtitle: "การเคลื่อนที่แบบฮาร์มอนิกอย่างง่าย, ค่าคงที่สปริง k, มวลสปริง ms และกราฟ T² vs m",
+    timeBudget: "PHY 191 · 12 สไลด์",
+    totalPages: 12,
+    slides: [
+      {
+        page: 1, pageEnd: 2,
+        title: "วัตถุประสงค์ Lab 7: Simple Harmonic Motion",
+        points: [
+          "วิเคราะห์การสั่นแบบ SHM ของระบบมวลติดสปริง เพื่อหาค่าคงที่สปริง (k) และมวลของสปริง (ms)"
+        ]
+      },
+      {
+        page: 3, pageEnd: 5,
+        title: "กฎของฮุก (Hooke's Law) & คาบการสั่นที่มีมวลสปริง",
+        hot: true, formula: true,
+        points: [
+          "แรงดึงกลับ: Fs = -kx = m(d²x/dt²) → ω = √(k/m)",
+          "คาบอุดมคติ: T = 2π √(m/k)",
+          "เมื่อคิดมวลสปริง (ms): T = 2π √((m + ms/3) / k) (ใช้ 1/3 ของมวลสปริง!)"
+        ],
+        hook: "มวลสปริงคิดแค่ 1 ใน 3: m_eff = m + ms/3"
+      },
+      {
+        page: 6,
+        title: "การพล็อตกราฟ T² vs m เพื่อหา k และ ms",
+        hot: true, formula: true,
+        points: [
+          "สมการเชิงเส้น: T² = (4π²/k) m + (4π² ms)/(3k)",
+          "แกน Y = T² (s²), แกน X = m (kg)",
+          "Slope = 4π²/k → k = 4π² / Slope",
+          "จุดตัดแกน Y (c) = (4π² ms)/(3k) → ms = (3 k c) / (4π²)"
+        ],
+        hook: "Slope หา k (4π²/Slope) | จุดตัดแกน Y หา ms (3kc/4π²)"
+      },
+      {
+        page: 7, pageEnd: 12,
+        title: "การคำนวณ Error ของ k และ ms (1 Sig Fig)",
+        hot: true, formula: true,
+        points: [
+          "%Error(T²) = 2 × %Error(T) (เช่น 2 × 3.57% = 7.14%)",
+          "%Error(k) = %Error(Slope) เพราะ 4π² เป็นค่าคงที่",
+          "%Error(ms) = %Error(k) + %Error(c) (คูณ/หารเอา %Error มาบวกกัน!) และปัด Error เป็น 1 sig fig"
+        ],
+        hook: "ms = 3kc/4π² มีทั้ง k และ c คูณกัน → เอา %Error(k) + %Error(c) มาบวกกัน"
+      }
+    ]
+  },
+  {
+    id: "lab08",
+    folder: "lab08",
+    shortTitle: "Lab 8 · Resonance Tube",
+    title: "PHY 191 Lab 8: Resonance Tube",
+    subtitle: "การสั่นพ้องในท่อปลายปิด 1 ด้าน, End Correction (e) และอัตราเร็วเสียงในอากาศ (v)",
+    timeBudget: "PHY 191 · 11 สไลด์",
+    totalPages: 11,
+    slides: [
+      {
+        page: 1, pageEnd: 2,
+        title: "วัตถุประสงค์ Lab 8: Resonance Tube",
+        points: [
+          "ศึกษาการสั่นพ้องของคลื่นเสียงในท่อปลายปิด 1 ด้าน และหาอัตราเร็วเสียงในอากาศ (v)"
+        ]
+      },
+      {
+        page: 3, pageEnd: 4,
+        title: "ทฤษฎีท่อปลายปิด 1 ด้าน & End Correction (e)",
+        hot: true, formula: true,
+        points: [
+          "ท่อปลายเปิด 1 ด้าน ปิด 1 ด้าน: λ = 4L / n สำหรับ n = 1, 3, 5, ... (เลขคี่เท่านั้น!)",
+          "โหมดแรก (n = 1): Antinode เกิดเลยปากท่อออกไปเล็กน้อยระยะ e → L₁ + e = λ/4",
+          "จาก v = fλ จะได้ L₁ + e = v / (4f)"
+        ],
+        hook: "ท่อปลายปิด 1 ด้านมีเฉพาะฮาร์มอนิกเลขคี่ (1, 3, 5,...) และ Antinode เลยปากท่อไประยะ e"
+      },
+      {
+        page: 5,
+        title: "การพล็อตกราฟ L₁ vs 1/f เพื่อหา v และ e",
+        hot: true, formula: true,
+        points: [
+          "สมการเชิงเส้น: L₁ = (v/4)(1/f) - e",
+          "แกน Y = L₁ (m), แกน X = 1/f (s)",
+          "Slope = v/4 → v = 4 × Slope",
+          "จุดตัดแกน Y (c) = -e → e = -c (ค่า c จะติดลบ ทำให้ e เป็นบวก)"
+        ],
+        hook: "v = 4 × Slope | e = -c (อย่าลืมเครื่องหมายลบ!)"
+      },
+      {
+        page: 6, pageEnd: 11,
+        title: "การคำนวณ v, e และ Error (1 Sig Fig)",
+        hot: true,
+        points: [
+          "%Error(v) = %Error(Slope) (4 เป็นค่าคงที่)",
+          "ตัวอย่าง: v = 338.84 ± 35.04 → ปัด Error เป็น 1 sig fig → รายงาน v = 340 ± 40 m/s",
+          "ตัวอย่าง: e = 1.6 ± 1.4 → รายงาน e = 2 ± 1 cm"
+        ]
+      }
+    ]
+  },
+  {
+    id: "lab09",
+    folder: "lab09",
+    shortTitle: "Lab 9 · Ideal Gas",
+    title: "PHY 191 Lab 9: Ideal Gas (Isothermal Process)",
+    subtitle: "กฎของบอยล์, PV = nRT, ปริมาตรคงค้าง V₀ และกราฟ 1/P vs V",
+    timeBudget: "PHY 191 · 8 สไลด์",
+    totalPages: 8,
+    slides: [
+      {
+        page: 1, pageEnd: 3,
+        title: "วัตถุประสงค์ & กฎแก๊สอุดมคติ",
+        hot: true, formula: true,
+        points: [
+          "Boyle's Law (T คงที่): P ลดลงเมื่อ V เพิ่มขึ้น",
+          "Charles & Gay-Lussac (P คงที่): V เพิ่มขึ้นเมื่อ T เพิ่มขึ้น",
+          "PV = nRT (R = 8.31 J/mol·K, T ต้องเป็นหน่วย Kelvin!)"
+        ],
+        hook: "Isothermal = อุณหภูมิ T คงที่ (กฎของบอยล์) และต้องเปลี่ยน °C เป็น Kelvin (+ 273)"
+      },
+      {
+        page: 4,
+        title: "สมการเชิงเส้นเมื่อมีปริมาตร V₀ & การพล็อตกราฟ",
+        hot: true, formula: true,
+        points: [
+          "มีอากาศส่วนหนึ่งอยู่ในท่อต่อและกล่อง (V₀ คงที่): P(V + V₀) = nRT",
+          "จัดรูป: 1/P = (1/(nRT)) V + V₀/(nRT)",
+          "แกน Y = 1/P (Pa⁻¹), แกน X = V (m³)",
+          "Slope = 1 / (nRT) → n = 1 / (Slope × R × T)"
+        ],
+        hook: "ระวังแกน! Y = 1/P, X = V → n = 1 / (Slope × R × T)"
+      },
+      {
+        page: 5, pageEnd: 8,
+        title: "ตัวอย่างคำนวณจำนวนโมล (n) & การรายงานผล",
+        hot: true,
+        points: [
+          "T = 25.0°C = 298 K, R = 8.31 J/mol·K",
+          "%Error(n) = %Error(Slope) (เมื่อ R, T คงที่)",
+          "ปัด Error เป็น 1 sig fig: 3.204 ± 0.229 × 10⁻³ → 3.2 ± 0.2 × 10⁻³ mol"
+        ]
+      }
+    ]
+  },
+  {
+    id: "lab10",
+    folder: "lab10",
+    shortTitle: "Lab 10 · Cooling Law",
+    title: "PHY 191 Lab 10: Newton's Law of Cooling",
+    subtitle: "กฎการเย็นตัวของนิวตัน, กราฟ ln(T - Ta) vs t และการหาค่า k",
+    timeBudget: "PHY 191 · 7 สไลด์",
+    totalPages: 7,
+    slides: [
+      {
+        page: 1, pageEnd: 3,
+        title: "ทฤษฎีกฎการเย็นตัวของนิวตัน",
+        hot: true, formula: true,
+        points: [
+          "อัตราการเย็นตัวแปรผันตรงกับผลต่างอุณหภูมิระหว่างวัตถุ (T) กับสิ่งแวดล้อม (Ta): dQ/dt ∝ (T - Ta) เมื่อผลต่างไม่มาก",
+          "T = Ta + (T₀ - Ta)e⁻ᵏᵗ",
+          "รูปเชิงเส้น: ln(T - Ta) = -kt + ln(T₀ - Ta) (k = cooling coefficient)"
+        ]
+      },
+      {
+        page: 4,
+        title: "การพล็อตกราฟ ln(T - Ta) vs t เพื่อหาค่า k",
+        hot: true, formula: true,
+        points: [
+          "แกน Y = ln(T - Ta), แกน X = t (min)",
+          "Slope = -k (ความชันติดลบ!) → k = -Slope",
+          "จุดตัดแกน Y (c) = ln(T₀ - Ta)"
+        ],
+        hook: "กราฟเอียงลง Slope ติดลบ → k = -Slope (หน่วย min⁻¹)"
+      },
+      {
+        page: 5, pageEnd: 7,
+        title: "การคำนวณ Error ของ (T - Ta) และ ln(T - Ta)",
+        hot: true, formula: true,
+        points: [
+          "ผลต่างอุณหภูมิ: Δ(T - Ta) = ΔT + ΔTa (บวก/ลบ เอา Absolute error มาบวกกัน!)",
+          "Error ของลอการิทึม: Δln(T - Ta) = [ln(Max) - ln(Min)] / 2",
+          "ปัด Error ของ k ให้มี 1 sig fig: 0.0413 ± 0.0048 → 0.041 ± 0.005 min⁻¹"
+        ],
+        hook: "Error ของ T-Ta ให้เอา ΔT+ΔTa มาบวกกัน แล้วหา Error ของ ln จาก [ln(Max)-ln(Min)]/2"
+      }
+    ]
   }
 ];
