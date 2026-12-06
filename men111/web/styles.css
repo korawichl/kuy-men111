@@ -669,3 +669,34 @@ body {
   background: var(--accent-soft);
   font-size: 0.88rem;
 }
+
+/* Subject Switcher */
+.subject-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.subject-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  padding: 9px 8px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+  font-family: inherit;
+  transition: 0.15s ease;
+  text-align: center;
+}
+
+.subject-btn:hover {
+  border-color: var(--accent);
+}
+
+.subject-btn.active {
+  background: #1e293b;
+  color: #fbbf24;
+  border-color: #d97706;
+}

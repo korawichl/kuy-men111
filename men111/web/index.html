@@ -17,13 +17,18 @@
   <div class="layout">
     <aside class="sidebar">
       <div class="brand">
-        <h1>MEN111 Visual Study</h1>
-        <p>สรุปสไลด์ + ข้อสอบจำลอง (ครบ 7 บท)</p>
+        <h1 id="brandTitle">MEN 111 Visual Study</h1>
+        <p id="brandSub">Engineering Materials · 7 บท</p>
+      </div>
+
+      <div class="subject-switch">
+        <button class="subject-btn active" id="subjMenBtn">🧱 MEN 111</button>
+        <button class="subject-btn" id="subjPhyBtn">🔬 PHY 191 Lab</button>
       </div>
 
       <div class="mode-switch">
         <button class="mode-btn active" id="modeReadBtn">📖 อ่านสไลด์</button>
-        <button class="mode-btn" id="modeQuizBtn">📝 ข้อสอบ (450 ข้อ)</button>
+        <button class="mode-btn" id="modeQuizBtn">📝 ข้อสอบ (350 ข้อ)</button>
       </div>
 
       <div class="timer-box">
@@ -97,19 +102,30 @@
   <script src="quiz/lab10.js"></script>
   <script src="marquee_data.js"></script>
   <script>
-    (function initSeamlessTicker() {
+    let tickerOffset = 0;
+    function rebuildTicker(subject) {
       const track = document.getElementById("marqueeTrack");
-      const bar = document.getElementById("tickerBar");
-      if (!track || typeof MARQUEE_QUOTES === "undefined" || !MARQUEE_QUOTES.length) return;
-
-      MARQUEE_QUOTES.forEach((txt) => {
+      if (!track || typeof MARQUEE_QUOTES === "undefined") return;
+      const filtered = MARQUEE_QUOTES.filter(txt =>
+        subject === "phy191" ? txt.startsWith("📝 Lab ") : !txt.startsWith("📝 Lab ")
+      );
+      track.innerHTML = "";
+      tickerOffset = 0;
+      filtered.forEach((txt) => {
         const span = document.createElement("span");
         span.className = "ticker-item";
         span.textContent = txt;
         track.appendChild(span);
       });
+    }
 
-      let offset = 0;
+    (function initSeamlessTicker() {
+      const track = document.getElementById("marqueeTrack");
+      const bar = document.getElementById("tickerBar");
+      if (!track || typeof MARQUEE_QUOTES === "undefined" || !MARQUEE_QUOTES.length) return;
+
+      rebuildTicker("men111");
+
       let paused = false;
       let lastTime = performance.now();
       const speedPxPerSec = 58;
@@ -124,22 +140,23 @@
         const dt = Math.min((now - lastTime) / 1000, 0.1);
         lastTime = now;
         if (!paused) {
-          offset += speedPxPerSec * dt;
+          tickerOffset += speedPxPerSec * dt;
           const first = track.firstElementChild;
           if (first) {
             const firstWidth = first.offsetWidth + gap;
-            if (offset >= firstWidth) {
-              offset -= firstWidth;
+            if (tickerOffset >= firstWidth) {
+              tickerOffset -= firstWidth;
               track.appendChild(first);
             }
           }
-          track.style.transform = `translate3d(-${offset}px, 0, 0)`;
+          track.style.transform = `translate3d(-${tickerOffset}px, 0, 0)`;
         }
         requestAnimationFrame(step);
       }
       requestAnimationFrame(step);
     })();
     const state = {
+      subject: localStorage.getItem("men111_subject") || "men111", // "men111" | "phy191"
       mode: "read", // "read" | "quiz"
       chapterId: CHAPTERS[0].id,
       filter: "all",
@@ -151,6 +168,28 @@
       timerRunning: false,
       timerInterval: null
     };
+
+    function getSubjectChapters() {
+      return CHAPTERS.filter(c => state.subject === "phy191" ? c.id.startsWith("lab") : !c.id.startsWith("lab"));
+    }
+
+    function applySubject(subj) {
+      state.subject = subj;
+      localStorage.setItem("men111_subject", subj);
+      const list = getSubjectChapters();
+      if (!list.some(c => c.id === state.chapterId)) {
+        state.chapterId = list[0].id;
+      }
+      $("subjMenBtn").classList.toggle("active", subj === "men111");
+      $("subjPhyBtn").classList.toggle("active", subj === "phy191");
+      $("brandTitle").textContent = subj === "men111" ? "MEN 111 Visual Study" : "PHY 191 Lab Study";
+      $("brandSub").textContent = subj === "men111" ? "Engineering Materials · 7 บท" : "General Physics Lab I · Lab 6–10";
+      const totalQs = list.reduce((sum, c) => sum + ((QUIZ_DATA[c.id] || []).length), 0);
+      $("modeQuizBtn").textContent = `📝 ข้อสอบ (${totalQs} ข้อ)`;
+      rebuildTicker(subj);
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
 
     if (state.theme === "dark") {
       document.documentElement.setAttribute("data-theme", "dark");
@@ -232,6 +271,9 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
+    $("subjMenBtn").addEventListener("click", () => applySubject("men111"));
+    $("subjPhyBtn").addEventListener("click", () => applySubject("phy191"));
+
     function renderSidebar() {
       let totalItems = 0;
       let totalDone = 0;
@@ -239,7 +281,7 @@
       const listEl = $("chapterList");
       listEl.innerHTML = "";
 
-      CHAPTERS.forEach((ch) => {
+      getSubjectChapters().forEach((ch) => {
         let chTotal = 0;
         let chDone = 0;
 
@@ -382,7 +424,7 @@
       }
 
       const items = [];
-      const sourceChapters = q ? CHAPTERS : [ch];
+      const sourceChapters = q ? getSubjectChapters() : [ch];
 
       sourceChapters.forEach((c) => {
         c.slides.forEach((s, idx) => {
@@ -557,7 +599,7 @@
     });
 
     updateTimerUI();
-    renderAll();
+    applySubject(state.subject);
   </script>
 </body>
 </html>
